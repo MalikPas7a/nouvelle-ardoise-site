@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7F0F28">
+<title>APB · Check-list d'ouverture</title>
+<style>
+  :root{
+    --lie:#7F0F28; --lie-fonce:#490917; --or:#D99125; --or-pale:#f4e3c3;
+    --fond:#faf6f0; --carte:#ffffff; --texte:#1d1416; --doux:#6f6265; --trait:#e8dfd6;
+    --ok:#2f6b3f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--fond);color:var(--texte);
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  header{background:var(--lie);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
+  .wrap{max-width:720px;margin:0 auto}
+  .marque{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+  h1{font:600 26px/1.15 Georgia,"Times New Roman",serif;margin:8px 0 6px}
+  .dates{font-size:14px;opacity:.9}
+  .compte{display:inline-block;margin-top:10px;background:rgba(255,255,255,.12);border:1px solid rgba(217,145,37,.6);
+    color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .progres{margin-top:14px;height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+  .progres i{display:block;height:100%;width:0;background:var(--or);transition:width .4s ease}
+  .progres-txt{font-size:13px;margin-top:6px;opacity:.9}
+
+  .filtres{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.96);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  .filtres .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+  .filtres .wrap::-webkit-scrollbar{display:none}
+  .puce{flex:none;border:1px solid var(--trait);background:#fff;color:var(--texte);border-radius:999px;
+    padding:8px 14px;font:500 14px/1 inherit;cursor:pointer;min-height:36px}
+  .puce[aria-pressed="true"]{background:var(--lie);border-color:var(--lie);color:#fff}
+
+  main .wrap{padding:6px 14px}
+  .aide{font-size:13px;color:var(--doux);margin:12px 2px 4px}
+  section{background:var(--carte);border:1px solid var(--trait);border-radius:14px;margin:14px 0;overflow:hidden}
+  .s-tete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--trait)}
+  .s-tete h2{margin:0;font:600 18px/1.2 Georgia,"Times New Roman",serif;color:var(--lie)}
+  .s-tete .resp{display:block;font:500 12px/1.3 inherit;color:var(--doux);margin-top:3px;font-family:-apple-system,sans-serif}
+  .s-tete .cpt{flex:none;font-size:13px;color:var(--doux);font-variant-numeric:tabular-nums}
+  ul{list-style:none;margin:0;padding:0}
+  li{border-top:1px solid var(--trait)}
+  li:first-child{border-top:0}
+  .ligne{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+  .coche{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid #c9bcb0;background:#fff;
+    display:grid;place-items:center;cursor:pointer;margin-top:1px;transition:background .15s,border-color .15s}
+  .coche svg{width:18px;height:18px;opacity:0;transition:opacity .15s}
+  li.fait .coche{background:var(--ok);border-color:var(--ok)}
+  li.fait .coche svg{opacity:1}
+  .corps{flex:1;min-width:0}
+  .lib{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+  li.fait .lib{color:var(--doux);text-decoration:line-through;text-decoration-color:#b9aca3}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-size:12.5px;line-height:1;border-radius:999px;padding:5px 9px;background:#f3eee8;color:#4b3f42}
+  .tag.qui{background:var(--or-pale);color:#6b4a10;font-weight:600}
+  .tag.qui.vide{background:#fbe9ec;color:var(--lie);font-weight:600}
+  .tag.bloq{background:#a32235;color:#fff;font-weight:600;line-height:1.35;border-radius:8px;padding:6px 9px}
+  .tag.sugg{background:#fff;border:1px dashed #cdbfb3;color:var(--doux)}
+  .edit{display:none;padding:0 14px 14px 56px}
+  li.ouvert .edit{display:block}
+  .edit label{display:block;font-size:12px;color:var(--doux);margin:8px 0 4px}
+  .edit input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;background:#fff}
+  .noms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .noms button{border:1px solid var(--trait);background:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:13.5px;cursor:pointer}
+  .noms button.on{background:var(--lie);color:#fff;border-color:var(--lie)}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .btn{border:0;border-radius:10px;padding:11px 16px;font:600 15px/1 inherit;cursor:pointer}
+  .btn.ok{background:var(--lie);color:#fff}
+  .btn.ghost{background:#f3eee8;color:var(--texte)}
+  .btn.suppr{background:none;color:#a32235;margin-left:auto;padding-left:6px;padding-right:6px}
+  .ajout{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--trait)}
+  .ajout input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;background:#fbf8f4}
+  .ajout button{flex:none}
+  .etat{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    background:var(--texte);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+  .etat.vu{opacity:1}
+  .vide-msg{padding:16px;color:var(--doux);font-size:14px}
+  footer{font-size:12.5px;color:var(--doux);text-align:center;padding:10px 18px 24px}
+  :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marque">Atelier Paris Burger · Genève</div>
+    <h1>Check-list de préparation à l'ouverture</h1>
+    <div class="dates">Pré-ouverture jeudi 17.12 au soir · Ouverture officielle samedi 19.12</div>
+    <div class="compte" id="compte"></div>
+    <div class="progres" aria-hidden="true"><i id="barre"></i></div>
+    <div class="progres-txt" id="progresTxt">Chargement…</div>
+  </div>
+</header>
+
+<nav class="filtres" aria-label="Filtrer">
+  <div class="wrap" id="filtres"></div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <p class="aide">Cochez ce qui est fait. Touchez une tâche pour mettre un responsable, une échéance, un point bloquant ou la corriger. Tout le monde voit les changements.</p>
+    <div id="liste"></div>
+  </div>
+</main>
+<footer>Liste partagée par lien. Merci de signaler tout point qui peut retarder l'ouverture.</footer>
+<div class="etat" id="etat" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const URL_API = "https://nixwciqgygpjvaqsgrfw.supabase.co/rest/v1/apb_checklist";
+  const CLE = "sb_publishable_daoqnnfzjQ02V_ROwc9Erg_EOQ5-uwA";
+  const H = { apikey: CLE, "Content-Type": "application/json" };
+
+  const POSTES = [
+    {n:1,  t:"Encaissement", r:"Responsable : Charles"},
+    {n:2,  t:"Administration", r:"Responsable du restaurant"},
+    {n:3,  t:"Bar", r:"Responsable du bar"},
+    {n:4,  t:"Cuisine", r:"Responsable de cuisine"},
+    {n:5,  t:"Tenues et hygiène", r:"Responsable de cuisine"},
+    {n:6,  t:"Vente à emporter", r:"Responsable des achats"},
+    {n:7,  t:"Salle et sanitaires", r:"Responsable de salle"},
+    {n:8,  t:"Déchets et huiles usagées", r:"Responsable du restaurant"},
+    {n:9,  t:"Desserts", r:"Responsable des achats"},
+    {n:10, t:"Communication et ouverture", r:"Responsable : Malik"},
+    {n:11, t:"Validation avant ouverture", r:"Toute l'équipe"}
+  ];
+  const NOMS = ["Tony","JC","Charles","AP","Lan","Malik","Toute l'équipe"];
+
+  let taches = [];
+  let filtre = "tout";
+  let ouvert = null;       // id de la tâche en édition
+  let enCours = 0;         // écritures en vol
+
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs = {}, ...enfants) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of enfants) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  };
+
+  let minuteurEtat;
+  function dire(msg, ms = 2200) {
+    const e = $("#etat"); e.textContent = msg; e.classList.add("vu");
+    clearTimeout(minuteurEtat); minuteurEtat = setTimeout(() => e.classList.remove("vu"), ms);
+  }
+
+  async function api(methode, query = "", corps) {
+    enCours++;
+    try {
+      const r = await fetch(URL_API + query, {
+        method: methode,
+        headers: methode === "GET" ? H : { ...H, Prefer: "return=representation" },
+        body: corps ? JSON.stringify(corps) : undefined
+      });
+      if (!r.ok) throw new Error(r.status);
+      return r.status === 204 ? null : r.json();
+    } finally { enCours--; }
+  }
+
+  async function charger(silencieux) {
+    if (enCours > 0 || ouvert) return;           // ne pas écraser une saisie
+    try {
+      const data = await api("GET", "?select=*&order=section.asc,ord.asc,created_at.asc");
+      taches = data; rendre();
+    } catch (e) { if (!silencieux) dire("Pas de connexion. Réessayez dans un instant."); }
+  }
+
+  function compteur() {
+    const cible = new Date("2026-12-17T18:00:00+01:00");
+    const j = Math.ceil((cible - new Date()) / 86400000);
+    $("#compte").textContent = j > 1 ? `J-${j} avant la pré-ouverture` : j === 1 ? "Pré-ouverture demain" : j === 0 ? "Pré-ouverture ce soir" : "C'est ouvert";
+  }
+
+  function rendreFiltres() {
+    const qui = new Set(taches.map(t => (t.qui || "").trim()).filter(Boolean));
+    const liste = [["tout","Tout"],["reste","Pas fait"],["bloq","Bloqué"],["vide","Sans nom"]];
+    [...NOMS, ...[...qui].filter(q => !NOMS.includes(q)).sort()].forEach(n => { if (qui.has(n)) liste.push(["p:" + n, n]); });
+    const box = $("#filtres"); box.textContent = "";
+    for (const [v, lib] of liste) {
+      box.append(el("button", { class: "puce", type: "button", "aria-pressed": String(filtre === v),
+        onclick: () => { filtre = v; rendre(); window.scrollTo({top: document.querySelector("main").offsetTop - 60}); } }, lib));
+    }
+  }
+
+  function garde(t) {
+    if (filtre === "reste") return !t.done;
+    if (filtre === "vide") return !t.qui;
+    if (filtre === "bloq") return !!t.bloquant && !t.done;
+    if (filtre.startsWith("p:")) return (t.qui || "") === filtre.slice(2);
+    return true;
+  }
+
+  const SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function ligneTache(t) {
+    const li = el("li", { class: (t.done ? "fait " : "") + (ouvert === t.id ? "ouvert" : "") });
+    const coche = el("button", { class: "coche", type: "button", role: "checkbox", "aria-checked": String(t.done),
+      "aria-label": (t.done ? "Décocher : " : "Cocher : ") + t.label, onclick: () => basculer(t) });
+    coche.innerHTML = SVG_OK;
+
+    const meta = el("div", { class: "meta" },
+      el("span", { class: "tag qui" + (t.qui ? "" : " vide") }, t.qui ? "👤 " + t.qui : "👤 à attribuer"),
+      t.delai ? el("span", { class: "tag" }, "📅 " + t.delai) : null,
+      t.bloquant ? el("span", { class: "tag bloq" }, "⚠ " + t.bloquant) : null,
+      t.suggestion ? el("span", { class: "tag sugg" }, "Ajout proposé") : null
+    );
+    const corps = el("div", { class: "corps" },
+      el("button", { class: "lib", type: "button", "aria-expanded": String(ouvert === t.id),
+        onclick: () => { ouvert = ouvert === t.id ? null : t.id; rendre(); } }, t.label),
+      meta);
+    li.append(el("div", { class: "ligne" }, coche, corps));
+
+    if (ouvert === t.id) {
+      const inLib = el("input", { value: t.label, maxlength: "300", "aria-label": "Tâche" });
+      const inQui = el("input", { value: t.qui || "", maxlength: "60", placeholder: "Prénom", "aria-label": "Qui" });
+      const inDel = el("input", { value: t.delai || "", maxlength: "40", placeholder: "Ex. lundi 14.12", "aria-label": "Échéance" });
+      const inBlo = el("input", { value: t.bloquant || "", maxlength: "300", placeholder: "Ce qui empêche d'avancer (vide si rien)", "aria-label": "Point bloquant" });
+      const noms = el("div", { class: "noms" });
+      const majNoms = () => { noms.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.textContent === inQui.value.trim())); };
+      NOMS.forEach(n => noms.append(el("button", { type: "button", onclick: () => { inQui.value = inQui.value.trim() === n ? "" : n; majNoms(); } }, n)));
+      inQui.addEventListener("input", majNoms); majNoms();
+      li.append(el("div", { class: "edit" },
+        el("label", {}, "Tâche"), inLib,
+        el("label", {}, "Qui s'en occupe"), noms, el("div", { style: "height:6px" }), inQui,
+        el("label", {}, "Échéance"), inDel,
+        el("label", {}, "Point bloquant"), inBlo,
+        el("div", { class: "actions" },
+          el("button", { class: "btn ok", type: "button", onclick: () => enregistrer(t, inLib.value, inQui.value, inDel.value, inBlo.value) }, "Enregistrer"),
+          el("button", { class: "btn ghost", type: "button", onclick: () => { ouvert = null; rendre(); } }, "Annuler"),
+          el("button", { class: "btn suppr", type: "button", onclick: e => { if (e.currentTarget.dataset.sur) supprimer(t); else { e.currentTarget.dataset.sur = "1"; e.currentTarget.textContent = "Confirmer ?"; } } }, "Supprimer")
+        )));
+    }
+    return li;
+  }
+
+  function rendre() {
+    compteur(); rendreFiltres();
+    const total = taches.length, faits = taches.filter(t => t.done).length;
+    $("#barre").style.width = total ? (faits / total * 100) + "%" : "0";
+    $("#progresTxt").textContent = `${faits} / ${total} tâches faites`;
+    const box = $("#liste"); box.textContent = "";
+    let rien = true;
+    for (const p of POSTES) {
+      const toutes = taches.filter(t => t.section === p.n);
+      const vues = toutes.filter(garde);
+      if (filtre !== "tout" && !vues.length) continue;
+      rien = false;
+      const ul = el("ul");
+      vues.forEach(t => ul.append(ligneTache(t)));
+      const sec = el("section", { "aria-labelledby": "p" + p.n },
+        el("div", { class: "s-tete" },
+          el("div", {}, el("h2", { id: "p" + p.n }, `${p.n}. ${p.t}`), el("span", { class: "resp" }, p.r)),
+          el("span", { class: "cpt" }, `${toutes.filter(t => t.done).length}/${toutes.length}`)),
+        ul);
+      if (filtre === "tout") {
+        const inp = el("input", { placeholder: "Ajouter une tâche…", maxlength: "300", "aria-label": "Ajouter une tâche dans " + p.t,
+          onkeydown: e => { if (e.key === "Enter") ajouter(p.n, inp); } });
+        sec.append(el("div", { class: "ajout" }, inp, el("button", { class: "btn ok", type: "button", onclick: () => ajouter(p.n, inp) }, "Ajouter")));
+      }
+      box.append(sec);
+    }
+    if (rien) box.append(el("p", { class: "vide-msg" }, "Rien à afficher avec ce filtre."));
+  }
+
+  async function basculer(t) {
+    t.done = !t.done; rendre();
+    try { await api("PATCH", "?id=eq." + t.id, { done: t.done }); dire(t.done ? "Coché ✓" : "Décoché"); }
+    catch (e) { t.done = !t.done; rendre(); dire("Pas enregistré : vérifiez la connexion."); }
+  }
+
+  async function enregistrer(t, lib, qui, delai, bloq) {
+    lib = lib.trim(); qui = qui.trim(); delai = delai.trim(); bloq = bloq.trim();
+    if (!lib) { dire("La tâche ne peut pas être vide."); return; }
+    const avant = { ...t };
+    Object.assign(t, { label: lib, qui: qui || null, delai: delai || null, bloquant: bloq || null });
+    ouvert = null; rendre();
+    try { await api("PATCH", "?id=eq." + t.id, { label: t.label, qui: t.qui, delai: t.delai, bloquant: t.bloquant }); dire("Enregistré"); }
+    catch (e) { Object.assign(t, avant); rendre(); dire("Pas enregistré : vérifiez la connexion."); }
+  }
+
+  async function supprimer(t) {
+    const idx = taches.indexOf(t); taches.splice(idx, 1); ouvert = null; rendre();
+    try { await api("DELETE", "?id=eq." + t.id); dire("Supprimé"); }
+    catch (e) { taches.splice(idx, 0, t); rendre(); dire("Pas supprimé : vérifiez la connexion."); }
+  }
+
+  async function ajouter(section, inp) {
+    const lib = inp.value.trim(); if (!lib) return;
+    inp.value = "";
+    const ord = Math.max(0, ...taches.filter(t => t.section === section).map(t => t.ord)) + 10;
+    try {
+      const [n] = await api("POST", "", { section, label: lib, ord });
+      taches.push(n); rendre(); dire("Ajouté");
+    } catch (e) { inp.value = lib; dire("Pas ajouté : vérifiez la connexion."); }
+  }
+
+  charger();
+  setInterval(() => { if (!document.hidden) charger(true); }, 8000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(true); });
+})();
+</script>
+</body>
+</html>
