@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#7F0F28">
+<title>APB · Suivi influenceurs</title>
+<style>
+  :root{
+    --lie:#7F0F28; --lie-fonce:#490917; --or:#D99125; --or-pale:#f4e3c3;
+    --fond:#faf6f0; --carte:#ffffff; --texte:#1d1416; --doux:#6f6265; --trait:#e8dfd6;
+    --ok:#2f6b3f; --ok-pale:#e3efe6; --bleu:#2d5a8a; --bleu-pale:#e5edf6; --orange:#a5560f; --orange-pale:#fbecd9;
+    --rouge:#a32235; --rouge-pale:#fbe9ec; --gris-pale:#f1ece6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--fond);color:var(--texte);
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  a{color:var(--lie)}
+  header{background:var(--lie);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 16px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .marque{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+  h1{font:600 26px/1.15 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+  .sous{font-size:14px;opacity:.9}
+  .villes{display:flex;gap:8px;margin-top:14px}
+  .ville{border:1px solid rgba(217,145,37,.7);background:transparent;color:#fff;border-radius:999px;
+    padding:9px 16px;font:600 15px/1 inherit;cursor:pointer;min-height:40px}
+  .ville[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:var(--lie-fonce)}
+  .chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+  .chiffre{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+  .chiffre b{display:block;font:600 22px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+  .chiffre span{font-size:12.5px;opacity:.85}
+
+  .barre{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.96);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  .barre .wrap{display:flex;gap:8px;align-items:center;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
+  .barre .wrap::-webkit-scrollbar{display:none}
+  .puce{flex:none;border:1px solid var(--trait);background:#fff;color:var(--texte);border-radius:999px;
+    padding:8px 13px;font:500 14px/1 inherit;cursor:pointer;min-height:36px;white-space:nowrap}
+  .puce[aria-pressed="true"]{background:var(--lie);border-color:var(--lie);color:#fff}
+  .puce small{opacity:.7;font-variant-numeric:tabular-nums}
+  .ajouter{margin-left:auto;background:var(--lie);color:#fff;border-color:var(--lie);font-weight:600}
+
+  main .wrap{padding:6px 14px}
+  .aide{font-size:13px;color:var(--doux);margin:12px 2px 4px}
+  .colonnes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:10px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;overflow:hidden}
+  .c-tete{display:flex;gap:10px;align-items:flex-start;padding:14px 14px 8px;cursor:pointer;width:100%;
+    background:none;border:0;text-align:left;font:inherit;color:inherit}
+  .c-nom{flex:1;min-width:0}
+  .c-nom strong{display:block;font:600 17px/1.25 Georgia,"Times New Roman",serif;color:var(--lie)}
+  .c-nom span{font-size:13px;color:var(--doux)}
+  .etat{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .e-gris{background:var(--gris-pale);color:#5b5052}
+  .e-bleu{background:var(--bleu-pale);color:var(--bleu)}
+  .e-violet{background:#efe7f6;color:#5d3a82}
+  .e-orange{background:var(--orange-pale);color:var(--orange)}
+  .e-vert{background:var(--ok-pale);color:var(--ok)}
+  .e-rouge{background:var(--rouge-pale);color:var(--rouge)}
+  .c-corps{padding:0 14px 12px}
+  .liens{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+  .lien{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;text-decoration:none;border:1px solid var(--trait);
+    border-radius:999px;padding:6px 10px;color:var(--texte);background:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prix{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0}
+  .prix div span{display:block;font-size:11.5px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  .prix b{font-variant-numeric:tabular-nums}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-size:12.5px;line-height:1;border-radius:999px;padding:5px 9px;background:#f3eee8;color:#4b3f42}
+  .tag.or{background:var(--or-pale);color:#6b4a10;font-weight:600}
+  .suite{font-size:14px;margin-top:8px;padding:8px 10px;background:#fbf8f4;border-radius:10px}
+  .suite span{display:block;font-size:11.5px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  .relance{color:var(--rouge);font-weight:600}
+  .vide-msg{padding:20px 16px;color:var(--doux);font-size:15px;background:#fff;border:1px dashed var(--trait);border-radius:14px;margin-top:14px}
+
+  /* Fiche à modifier */
+  dialog{border:0;border-radius:18px;padding:0;width:min(640px,100vw - 20px);max-height:calc(100dvh - 20px);background:var(--fond);color:var(--texte)}
+  dialog::backdrop{background:rgba(29,20,22,.5)}
+  .f-tete{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--lie);color:#fff;padding:14px 16px}
+  .f-tete h2{flex:1;margin:0;font:600 19px/1.2 Georgia,serif}
+  .fermer{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
+  form{padding:6px 16px 16px}
+  fieldset{border:0;margin:0;padding:10px 0;border-bottom:1px solid var(--trait)}
+  legend{font:600 12px/1 inherit;letter-spacing:.1em;text-transform:uppercase;color:var(--or);padding:8px 0 4px}
+  .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .plein{grid-column:1/-1}
+  label.ch{display:block;font-size:12.5px;color:var(--doux)}
+  label.ch input,label.ch select,label.ch textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;
+    border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--texte)}
+  textarea{min-height:84px;resize:vertical}
+  .choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .choix label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--trait);background:#fff;border-radius:999px;
+    padding:8px 12px;font-size:14px;cursor:pointer;min-height:38px}
+  .choix input{accent-color:var(--lie);width:18px;height:18px;margin:0}
+  .choix label:has(input:checked){border-color:var(--lie);background:#fbeef1}
+  .f-pied{position:sticky;bottom:0;display:flex;gap:8px;background:var(--fond);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--trait)}
+  .btn{border:0;border-radius:10px;padding:12px 18px;font:600 15px/1 inherit;cursor:pointer}
+  .btn.ok{background:var(--lie);color:#fff;flex:1}
+  .btn.ghost{background:#efe8e1;color:var(--texte)}
+  .notion{font-size:13px;margin-left:auto;align-self:center}
+
+  .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    background:var(--texte);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;z-index:20}
+  .toast.vu{opacity:1}
+  footer{font-size:12.5px;color:var(--doux);text-align:center;padding:16px 18px 24px}
+  :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+  @media (max-width:560px){
+    h1{font-size:23px}
+    .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .colonnes{grid-template-columns:1fr}
+    .grille{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marque">Atelier Paris Burger · Nouvelle Ardoise</div>
+    <h1>Suivi des influenceurs</h1>
+    <div class="sous" id="sous"></div>
+    <div class="villes" role="group" aria-label="Ville">
+      <button class="ville" data-ville="Genève" aria-pressed="false">Genève</button>
+      <button class="ville" data-ville="Madrid" aria-pressed="false">Madrid</button>
+    </div>
+    <div class="chiffres" id="chiffres"></div>
+  </div>
+</header>
+
+<nav class="barre" aria-label="Filtrer par état">
+  <div class="wrap" id="filtres"></div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <p class="aide">Touchez une fiche pour tout modifier : état, prix, budget, format, contrepartie, commentaires. Les changements partent directement dans Notion, et la page se met à jour toute seule chaque minute.</p>
+    <div id="liste"></div>
+  </div>
+</main>
+
+<dialog id="fiche" aria-labelledby="f-titre">
+  <div class="f-tete">
+    <h2 id="f-titre">Fiche</h2>
+    <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
+  </div>
+  <form id="form" method="dialog"></form>
+  <div class="f-pied">
+    <button class="btn ghost" type="button" id="annuler">Annuler</button>
+    <button class="btn ok" type="button" id="enregistrer">Enregistrer</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>Page privée, partagée par lien. Merci de ne pas la transférer.</footer>
+
+<script>
+(() => {
+  const API = "https://nixwciqgygpjvaqsgrfw.supabase.co/functions/v1/influenceurs-apb";
+  const CLE = "F5kY1JU9Ri8-ydMF3EtOfF81";
+  const ETATS = [
+    ["À contacter","e-gris"],["Contacté","e-bleu"],["A répondu","e-violet"],["En négociation","e-orange"],
+    ["Validé","e-vert"],["Venu / publié","e-vert"],["Refusé","e-rouge"],["Pas de réponse","e-gris"]
+  ];
+  const COULEUR = Object.fromEntries(ETATS);
+  const SOUS = {
+    "Genève": "Pré-ouverture jeudi 17.12 au soir · Ouverture officielle samedi 19.12 · Halal",
+    "Madrid": "Dark kitchen, livraison seulement · Prix en euros"
+  };
+  const OPTIONS = {
+    "Canal": ["DM Instagram","E-mail","WhatsApp","Téléphone","Formulaire","Agence"],
+    "Devise": ["CHF","EUR"],
+    "Mis à jour par": ["Malik","Muse","Claude"],
+    "Plateformes": ["Instagram","TikTok","YouTube","Snapchat"],
+    "Format": ["Réel","Story","Post","TikTok"]
+  };
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const nombre = n => (n === "" || n === null || n === undefined) ? "" : Number(n).toLocaleString("fr-CH");
+  const dateFr = d => d ? new Date(d + (d.length === 10 ? "T12:00:00" : "")).toLocaleDateString("fr-CH",{day:"2-digit",month:"2-digit"}) : "";
+  const today = () => new Date().toISOString().slice(0,10);
+
+  let ville = (location.hash || "").toLowerCase().includes("madrid") ? "Madrid" : "Genève";
+  let filtre = "Tous";
+  let lignes = [];
+  let courante = null;
+  let occupe = false;
+
+  function toast(t, ms = 2200){ const e = $("#toast"); e.textContent = t; e.classList.add("vu"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("vu"), ms); }
+
+  async function api(methode, corps, query = ""){
+    const r = await fetch(API + query, { method: methode, headers: { "x-cle": CLE, "Content-Type": "application/json" }, body: corps ? JSON.stringify(corps) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.erreur || ("Erreur " + r.status));
+    return d;
+  }
+
+  async function charger(silencieux){
+    if (occupe) return;
+    try {
+      const d = await api("GET", null, "?ville=" + encodeURIComponent(ville));
+      lignes = d.lignes || [];
+      afficher();
+    } catch (e) {
+      if (!silencieux) $("#liste").innerHTML = `<div class="vide-msg">Impossible de lire le suivi pour l'instant (${esc(e.message)}). Réessayez dans un moment.</div>`;
+    }
+  }
+
+  function afficher(){
+    document.querySelectorAll(".ville").forEach(b => b.setAttribute("aria-pressed", b.dataset.ville === ville));
+    $("#sous").textContent = SOUS[ville];
+    const devise = ville === "Madrid" ? "€" : "CHF";
+    const n = e => lignes.filter(l => l["État"] === e).length;
+    const contactes = lignes.filter(l => l["État"] && l["État"] !== "À contacter").length;
+    const budget = lignes.reduce((s,l) => s + (Number(l["Budget accordé"]) || 0), 0);
+    $("#chiffres").innerHTML = [
+      [contactes + " / " + lignes.length, "contactés"],
+      [n("En négociation") + n("A répondu"), "en discussion"],
+      [n("Validé") + n("Venu / publié"), "validés"],
+      [nombre(budget) + " " + devise, "budget accordé"]
+    ].map(([b,s]) => `<div class="chiffre"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+
+    const puces = ["Tous", ...ETATS.map(e => e[0]).filter(e => n(e))];
+    if (!puces.includes(filtre)) filtre = "Tous";
+    $("#filtres").innerHTML = puces.map(p => `<button class="puce" data-f="${esc(p)}" aria-pressed="${p === filtre}">${esc(p)} <small>${p === "Tous" ? lignes.length : n(p)}</small></button>`).join("")
+      + `<button class="puce ajouter" id="ajouter">+ Ajouter</button>`;
+
+    const vues = lignes.filter(l => filtre === "Tous" || l["État"] === filtre);
+    // Ordre de lecture : ce qui avance en premier (validé, négociation), puis le reste.
+    const rang = e => ({"En négociation":0,"A répondu":1,"Validé":2,"Venu / publié":3,"Contacté":4,"À contacter":5,"Pas de réponse":6,"Refusé":7}[e] ?? 8);
+    vues.sort((a,b) => rang(a["État"]) - rang(b["État"]) || String(a["Créateur"]).localeCompare(String(b["Créateur"]), "fr"));
+
+    if (!vues.length){ $("#liste").innerHTML = `<div class="vide-msg">Aucun créateur ici pour l'instant. Touchez « + Ajouter » pour en créer un.</div>`; return; }
+    $("#liste").innerHTML = `<div class="colonnes">${vues.map(carte).join("")}</div>`;
+  }
+
+  function carte(l){
+    const dev = l["Devise"] || (ville === "Madrid" ? "EUR" : "CHF");
+    const liens = [];
+    if (l["Compte"]) liens.push(`<a class="lien" href="${esc(l["Compte"])}" target="_blank" rel="noopener">↗ ${esc(l["Compte"].replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`);
+    if (l["E-mail"]) liens.push(`<a class="lien" href="mailto:${esc(l["E-mail"])}">✉ ${esc(l["E-mail"])}</a>`);
+    if (l["Téléphone"]) liens.push(`<a class="lien" href="tel:${esc(String(l["Téléphone"]).replace(/\s/g,""))}">☎ ${esc(l["Téléphone"])}</a>`);
+    const prix = [];
+    const a = v => v !== "" && v !== null && v !== undefined;
+    if (a(l["Prix demandé"])) prix.push(`<div><span>Prix demandé</span><b>${nombre(l["Prix demandé"])} ${esc(dev)}</b></div>`);
+    if (a(l["Budget accordé"])) prix.push(`<div><span>Budget accordé</span><b>${nombre(l["Budget accordé"])} ${esc(dev)}</b></div>`);
+    if (l["Abonnés"]) prix.push(`<div><span>Abonnés</span><b>${nombre(l["Abonnés"])}</b></div>`);
+    const tags = [];
+    (l["Format"] || []).forEach(f => tags.push(`<span class="tag">${esc(f)}</span>`));
+    if (l["Prix négocié"]) tags.push(`<span class="tag or">Prix négocié</span>`);
+    if (l["Jeu concours"]) tags.push(`<span class="tag or">Jeu concours</span>`);
+    if (l["Collaboration"]) tags.push(`<span class="tag or">Collab</span>`);
+    if (l["Contrepartie"]) tags.push(`<span class="tag">Contrepartie : ${esc(l["Contrepartie"])}</span>`);
+    if (l["Date de venue"]) tags.push(`<span class="tag">Venue ${dateFr(l["Date de venue"])}</span>`);
+    if (l["Date de publication"]) tags.push(`<span class="tag">Publication ${dateFr(l["Date de publication"])}</span>`);
+    const relance = l["Relancer le"] && l["Relancer le"] <= today() && !["Validé","Venu / publié","Refusé"].includes(l["État"]);
+    const sousTitre = [l["Canal"], l["Dernier contact"] ? "dernier contact " + dateFr(l["Dernier contact"]) : ""].filter(Boolean).join(" · ");
+    return `<article class="carte">
+      <button class="c-tete" data-id="${esc(l.id)}" aria-label="Modifier ${esc(l["Créateur"])}">
+        <div class="c-nom"><strong>${esc(l["Créateur"] || "Sans nom")}</strong><span>${esc(sousTitre)}</span></div>
+        <span class="etat ${COULEUR[l["État"]] || "e-gris"}">${esc(l["État"] || "À contacter")}</span>
+      </button>
+      <div class="c-corps">
+        ${liens.length ? `<div class="liens">${liens.join("")}</div>` : ""}
+        ${prix.length ? `<div class="prix">${prix.join("")}</div>` : ""}
+        ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
+        ${l["Prochaine action"] || relance ? `<div class="suite"><span>Prochaine action</span>${relance ? `<span class="relance">À relancer (${dateFr(l["Relancer le"])})</span>` : ""}${esc(l["Prochaine action"] || "")}</div>` : ""}
+      </div>
+    </article>`;
+  }
+
+  // ----- Fiche -----
+  const champ = (nom, type = "text", plein = false, extra = "") =>
+    `<label class="ch${plein ? " plein" : ""}">${esc(nom)}<input type="${type}" name="${esc(nom)}" ${extra}></label>`;
+  const liste = (nom, opts, plein = false) =>
+    `<label class="ch${plein ? " plein" : ""}">${esc(nom)}<select name="${esc(nom)}"><option value="">—</option>${opts.map(o => `<option>${esc(o)}</option>`).join("")}</select></label>`;
+  const cases = (nom, opts) =>
+    `<div class="plein"><span class="ch" style="font-size:12.5px;color:var(--doux)">${esc(nom)}</span><div class="choix">${opts.map(o => `<label><input type="checkbox" name="${esc(nom)}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div></div>`;
+  const coche = nom => `<label><input type="checkbox" name="${esc(nom)}" data-seul="1">${esc(nom)}</label>`;
+  const zone = (nom, plein = true) => `<label class="ch${plein ? " plein" : ""}">${esc(nom)}<textarea name="${esc(nom)}"></textarea></label>`;
+
+  function construireForm(){
+    $("#form").innerHTML = `
+      <fieldset><legend>Créateur</legend><div class="grille">
+        ${champ("Créateur","text",true,'required autocomplete="off"')}
+        ${liste("État", ETATS.map(e => e[0]))}
+        ${liste("Ville", ["Genève","Madrid"])}
+        ${champ("Compte","url",true,'placeholder="https://www.instagram.com/…" inputmode="url"')}
+        ${cases("Plateformes", OPTIONS["Plateformes"])}
+        ${champ("Abonnés","number",false,'inputmode="numeric" min="0"')}
+        ${liste("Canal", OPTIONS["Canal"])}
+        ${champ("E-mail","email",false,'autocomplete="off"')}
+        ${champ("Téléphone","tel",false,'autocomplete="off"')}
+      </div></fieldset>
+      <fieldset><legend>Argent</legend><div class="grille">
+        ${champ("Prix demandé","number",false,'inputmode="decimal" min="0" step="any"')}
+        ${champ("Budget accordé","number",false,'inputmode="decimal" min="0" step="any"')}
+        ${liste("Devise", OPTIONS["Devise"])}
+        <div class="plein"><div class="choix">${coche("Prix négocié")}</div></div>
+        ${champ("Contrepartie","text",true,'placeholder="Repas offert, invitation, cash…"')}
+      </div></fieldset>
+      <fieldset><legend>Contenu</legend><div class="grille">
+        ${cases("Format", OPTIONS["Format"])}
+        <div class="plein"><div class="choix">${coche("Jeu concours")}${coche("Collaboration")}</div></div>
+        ${champ("Disponibilité","text",true)}
+        ${champ("Date de venue","date")}
+        ${champ("Date de publication","date")}
+      </div></fieldset>
+      <fieldset><legend>Suivi</legend><div class="grille">
+        ${champ("Dernier contact","date")}
+        ${champ("Relancer le","date")}
+        ${champ("Prochaine action","text",true)}
+        ${zone("Commentaires")}
+        ${liste("Mis à jour par", OPTIONS["Mis à jour par"])}
+      </div></fieldset>`;
+  }
+
+  function ouvrir(l){
+    courante = l;
+    construireForm();
+    $("#f-titre").textContent = l ? l["Créateur"] : "Nouveau créateur";
+    const f = $("#form");
+    const v = l || { "Ville": ville, "État": "À contacter", "Devise": ville === "Madrid" ? "EUR" : "CHF", "Mis à jour par": "Malik" };
+    f.querySelectorAll("[name]").forEach(el => {
+      const val = v[el.name];
+      if (el.type === "checkbox" && el.dataset.seul) el.checked = !!val;
+      else if (el.type === "checkbox") el.checked = Array.isArray(val) && val.includes(el.value);
+      else el.value = (val === null || val === undefined) ? "" : String(val).slice(0, el.type === "date" ? 10 : undefined);
+    });
+    $("#fiche").showModal();
+    if (!l) f.querySelector('[name="Créateur"]').focus();
+  }
+
+  function lireForm(){
+    const f = $("#form"); const o = {};
+    f.querySelectorAll("[name]").forEach(el => {
+      if (el.type === "checkbox" && el.dataset.seul) o[el.name] = el.checked;
+      else if (el.type === "checkbox"){ o[el.name] = o[el.name] || []; if (el.checked) o[el.name].push(el.value); }
+      else o[el.name] = el.value.trim();
+    });
+    return o;
+  }
+
+  async function enregistrer(){
+    const champs = lireForm();
+    if (!champs["Créateur"]){ toast("Il faut au moins un nom."); return; }
+    // N'envoyer que ce qui a changé, pour ne pas écraser une mise à jour de Muse faite entre-temps.
+    let envoi = champs;
+    if (courante){
+      envoi = {};
+      for (const [k,v] of Object.entries(champs)){
+        const avant = courante[k];
+        const a = Array.isArray(avant) ? [...avant].sort().join("|") : (avant === null || avant === undefined ? "" : String(avant).slice(0, typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? 10 : undefined));
+        const b = Array.isArray(v) ? [...v].sort().join("|") : String(v);
+        if (typeof v === "boolean" ? !!avant !== v : a !== b) envoi[k] = v;
+      }
+      if (!Object.keys(envoi).length){ $("#fiche").close(); return; }
+    }
+    occupe = true; $("#enregistrer").disabled = true; $("#enregistrer").textContent = "Enregistrement…";
+    try {
+      const d = courante ? await api("PATCH", { id: courante.id, champs: envoi }) : await api("POST", { champs: envoi });
+      const i = lignes.findIndex(x => x.id === d.ligne.id);
+      if (d.ligne["Ville"] !== ville) lignes = lignes.filter(x => x.id !== d.ligne.id);
+      else if (i >= 0) lignes[i] = d.ligne; else lignes.push(d.ligne);
+      $("#fiche").close(); afficher(); toast("Enregistré dans Notion");
+    } catch (e) { toast("Pas enregistré : " + e.message, 4000); }
+    finally { occupe = false; $("#enregistrer").disabled = false; $("#enregistrer").textContent = "Enregistrer"; }
+  }
+
+  // ----- Événements -----
+  document.addEventListener("click", e => {
+    const v = e.target.closest(".ville");
+    if (v){ ville = v.dataset.ville; filtre = "Tous"; history.replaceState(null, "", "#" + (ville === "Madrid" ? "madrid" : "geneve")); lignes = []; $("#liste").innerHTML = `<div class="vide-msg">Chargement…</div>`; afficher(); charger(); return; }
+    const p = e.target.closest(".puce[data-f]");
+    if (p){ filtre = p.dataset.f; afficher(); return; }
+    if (e.target.closest("#ajouter")){ ouvrir(null); return; }
+    const c = e.target.closest(".c-tete");
+    if (c){ ouvrir(lignes.find(l => l.id === c.dataset.id)); return; }
+  });
+  $("#fermer").onclick = $("#annuler").onclick = () => $("#fiche").close();
+  $("#enregistrer").onclick = enregistrer;
+  $("#fiche").addEventListener("click", e => { if (e.target === $("#fiche")) $("#fiche").close(); });
+
+  $("#liste").innerHTML = `<div class="vide-msg">Chargement…</div>`;
+  afficher(); charger();
+  setInterval(() => { if (!document.hidden && !$("#fiche").open) charger(true); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#fiche").open) charger(true); });
+})();
+</script>
+</body>
+</html>
