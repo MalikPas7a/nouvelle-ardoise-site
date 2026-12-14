@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#7F0F28">
-<title>APB · Suivi influenceurs</title>
+<title>APB · Suivi des influenceurs Genève et Madrid</title>
+<meta name="description" content="Suivi privé des influenceurs contactés pour Atelier Paris Burger, à Genève et à Madrid.">
+<meta property="og:title" content="APB · Suivi des influenceurs">
 <style>
   :root{
     --lie:#7F0F28; --lie-fonce:#490917; --or:#D99125; --or-pale:#f4e3c3;
@@ -22,38 +24,44 @@
   a{color:var(--lie)}
   header{background:var(--lie);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 16px}
   .wrap{max-width:1180px;margin:0 auto}
-  .marque{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+  .marque{font:600 13px/1.2 -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#EDB458}
   h1{font:600 26px/1.15 Georgia,"Times New Roman",serif;margin:8px 0 4px}
-  .sous{font-size:14px;opacity:.9}
-  .villes{display:flex;gap:8px;margin-top:14px}
+  .sous{font-size:15px;opacity:.92}
+  .villes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
   .ville{border:1px solid rgba(217,145,37,.7);background:transparent;color:#fff;border-radius:999px;
-    padding:9px 16px;font:600 15px/1 inherit;cursor:pointer;min-height:40px}
+    padding:9px 18px;font:600 16px/1 inherit;cursor:pointer;min-height:44px}
   .ville[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:var(--lie-fonce)}
   .chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-  .chiffre{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+  .chiffre{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;min-height:66px}
   .chiffre b{display:block;font:600 22px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
-  .chiffre span{font-size:12.5px;opacity:.85}
+  .chiffre span{font-size:14px;opacity:.9}
 
   .barre{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.96);backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
-  .barre .wrap{display:flex;gap:8px;align-items:center;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
-  .barre .wrap::-webkit-scrollbar{display:none}
+  .barre .wrap{padding:10px 14px}
+  .outils{display:flex;gap:8px;align-items:center}
+  .recherche{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--trait);border-radius:999px;background:#fff;color:var(--texte);min-height:44px}
+  .maj{flex:none;border:1px solid var(--trait);background:#fff;color:var(--texte);border-radius:999px;padding:0 14px;font:500 14px/1 inherit;min-height:44px;cursor:pointer}
+  #filtres{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .puce{flex:none;border:1px solid var(--trait);background:#fff;color:var(--texte);border-radius:999px;
-    padding:8px 13px;font:500 14px/1 inherit;cursor:pointer;min-height:36px;white-space:nowrap}
+    padding:8px 13px;font:500 15px/1 inherit;cursor:pointer;min-height:44px;white-space:nowrap}
   .puce[aria-pressed="true"]{background:var(--lie);border-color:var(--lie);color:#fff}
-  .puce small{opacity:.7;font-variant-numeric:tabular-nums}
-  .ajouter{margin-left:auto;background:var(--lie);color:#fff;border-color:var(--lie);font-weight:600}
+  .puce small{opacity:.75;font-size:14px;font-variant-numeric:tabular-nums}
+  .puce.alerte:not([aria-pressed="true"]){border-color:#e7b9c1;color:var(--rouge)}
+  .ajouter{margin-left:auto;border:0;background:#fff;color:var(--lie);border-radius:999px;padding:9px 18px;font:700 16px/1 inherit;min-height:44px;cursor:pointer}
 
   main .wrap{padding:6px 14px}
-  .aide{font-size:13px;color:var(--doux);margin:12px 2px 4px}
+  .aide{font-size:14px;color:var(--doux);margin:12px 2px 4px}
+  #liste{min-height:70vh}
   .colonnes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:10px}
   .carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;overflow:hidden}
   .c-tete{display:flex;gap:10px;align-items:flex-start;padding:14px 14px 8px;cursor:pointer;width:100%;
     background:none;border:0;text-align:left;font:inherit;color:inherit}
   .c-nom{flex:1;min-width:0}
   .c-nom strong{display:block;font:600 17px/1.25 Georgia,"Times New Roman",serif;color:var(--lie)}
-  .c-nom span{font-size:13px;color:var(--doux)}
-  .etat{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .c-nom span{font-size:14px;color:var(--doux)}
+  .modif{flex:none;align-self:center;font-size:14px;font-weight:600;color:var(--lie);white-space:nowrap}
+  .etat{flex:none;font-size:13.5px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
   .e-gris{background:var(--gris-pale);color:#5b5052}
   .e-bleu{background:var(--bleu-pale);color:var(--bleu)}
   .e-violet{background:#efe7f6;color:#5d3a82}
@@ -62,17 +70,23 @@
   .e-rouge{background:var(--rouge-pale);color:var(--rouge)}
   .c-corps{padding:0 14px 12px}
   .liens{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
-  .lien{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;text-decoration:none;border:1px solid var(--trait);
-    border-radius:999px;padding:6px 10px;color:var(--texte);background:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lien{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;min-height:44px;text-decoration:none;border:1px solid var(--trait);
+    border-radius:999px;padding:6px 14px;color:var(--texte);background:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prix{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0}
-  .prix div span{display:block;font-size:11.5px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  .prix div span{display:block;font-size:13px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
   .prix b{font-variant-numeric:tabular-nums}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .tag{font-size:12.5px;line-height:1;border-radius:999px;padding:5px 9px;background:#f3eee8;color:#4b3f42}
+  .tag{font-size:13.5px;line-height:1;border-radius:999px;padding:5px 9px;background:#f3eee8;color:#4b3f42}
   .tag.or{background:var(--or-pale);color:#6b4a10;font-weight:600}
   .suite{font-size:14px;margin-top:8px;padding:8px 10px;background:#fbf8f4;border-radius:10px}
-  .suite span{display:block;font-size:11.5px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  .suite span{display:block;font-size:13px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
   .relance{color:var(--rouge);font-weight:600}
+  .rapide{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--doux)}
+  .rapide select{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--texte);min-height:44px}
+  .rapide select{font-weight:600}
+  .rapide select.e-gris{background:var(--gris-pale);color:#5b5052}.rapide select.e-bleu{background:var(--bleu-pale);color:var(--bleu)}
+  .rapide select.e-violet{background:#efe7f6;color:#5d3a82}.rapide select.e-orange{background:var(--orange-pale);color:var(--orange)}
+  .rapide select.e-vert{background:var(--ok-pale);color:var(--ok)}.rapide select.e-rouge{background:var(--rouge-pale);color:var(--rouge)}
   .vide-msg{padding:20px 16px;color:var(--doux);font-size:15px;background:#fff;border:1px dashed var(--trait);border-radius:14px;margin-top:14px}
 
   /* Fiche à modifier */
@@ -80,23 +94,23 @@
   dialog::backdrop{background:rgba(29,20,22,.5)}
   .f-tete{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--lie);color:#fff;padding:14px 16px}
   .f-tete h2{flex:1;margin:0;font:600 19px/1.2 Georgia,serif}
-  .fermer{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}
+  .fermer{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
   form{padding:6px 16px 16px}
   fieldset{border:0;margin:0;padding:10px 0;border-bottom:1px solid var(--trait)}
-  legend{font:600 12px/1 inherit;letter-spacing:.1em;text-transform:uppercase;color:var(--or);padding:8px 0 4px}
+  legend{font:600 13px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#8a5a0f;padding:8px 0 4px}
   .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .plein{grid-column:1/-1}
-  label.ch{display:block;font-size:12.5px;color:var(--doux)}
+  label.ch{display:block;font-size:14px;color:var(--doux)}
   label.ch input,label.ch select,label.ch textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;
     border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--texte)}
   textarea{min-height:84px;resize:vertical}
   .choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
   .choix label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--trait);background:#fff;border-radius:999px;
-    padding:8px 12px;font-size:14px;cursor:pointer;min-height:38px}
+    padding:8px 14px;font-size:15px;cursor:pointer;min-height:44px}
   .choix input{accent-color:var(--lie);width:18px;height:18px;margin:0}
   .choix label:has(input:checked){border-color:var(--lie);background:#fbeef1}
   .f-pied{position:sticky;bottom:0;display:flex;gap:8px;background:var(--fond);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--trait)}
-  .btn{border:0;border-radius:10px;padding:12px 18px;font:600 15px/1 inherit;cursor:pointer}
+  .btn{border:0;border-radius:10px;padding:14px 18px;font:600 16px/1 inherit;cursor:pointer;min-height:48px}
   .btn.ok{background:var(--lie);color:#fff;flex:1}
   .btn.ghost{background:#efe8e1;color:var(--texte)}
   .notion{font-size:13px;margin-left:auto;align-self:center}
@@ -104,9 +118,21 @@
   .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
     background:var(--texte);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center;z-index:20}
   .toast.vu{opacity:1}
-  footer{font-size:12.5px;color:var(--doux);text-align:center;padding:16px 18px 24px}
+  details.plus{border-bottom:1px solid var(--trait)}
+  details.plus summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--lie);min-height:44px;list-style:none}
+  details.plus summary::-webkit-details-marker{display:none}
+  details.plus summary::before{content:"+ "}
+  details.plus[open] summary::before{content:"− "}
+  .historique{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--trait);border-radius:10px;padding:10px 12px;margin-top:4px;max-height:180px;overflow:auto;color:#3d3335}
+  .qui{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .qui button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--trait);background:#fff;font:600 16px/1 inherit;cursor:pointer}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{font-size:13px;color:var(--doux);text-align:center;padding:16px 18px 24px}
   :focus-visible{outline:3px solid var(--or);outline-offset:2px}
   @media (max-width:560px){
+    #filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -14px 0;padding:0 14px;
+      -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    #filtres::-webkit-scrollbar{display:none}
     h1{font-size:23px}
     .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
     .colonnes{grid-template-columns:1fr}
@@ -124,21 +150,37 @@
     <div class="villes" role="group" aria-label="Ville">
       <button class="ville" data-ville="Genève" aria-pressed="false">Genève</button>
       <button class="ville" data-ville="Madrid" aria-pressed="false">Madrid</button>
+      <button class="ajouter" type="button" id="ajouter">+ Ajouter un créateur</button>
     </div>
     <div class="chiffres" id="chiffres"></div>
   </div>
 </header>
 
 <nav class="barre" aria-label="Filtrer par état">
-  <div class="wrap" id="filtres"></div>
+  <div class="wrap">
+    <div class="outils">
+      <label class="sr" for="cherche">Chercher un créateur</label>
+      <input class="recherche" id="cherche" type="search" placeholder="Chercher un nom…" autocomplete="off" enterkeyhint="search">
+      <button class="maj" type="button" id="actualiser" title="Recharger les données">Actualiser</button>
+    </div>
+    <div id="filtres"></div>
+  </div>
 </nav>
 
 <main>
   <div class="wrap">
-    <p class="aide">Touchez une fiche pour tout modifier : état, prix, budget, format, contrepartie, commentaires. Les changements partent directement dans Notion, et la page se met à jour toute seule chaque minute.</p>
+    <p class="aide" id="aide">Changez l'état directement sur la fiche, ou touchez le nom pour tout modifier. Tout est enregistré dans Notion. <span id="fraicheur"></span></p>
     <div id="liste"></div>
   </div>
 </main>
+
+<dialog id="quiest" aria-labelledby="q-titre">
+  <div class="f-tete"><h2 id="q-titre">Qui êtes-vous ?</h2></div>
+  <div style="padding:16px">
+    <p style="margin:0">Votre nom est noté à chaque modification, pour savoir qui a fait quoi. On ne vous le demande qu'une fois.</p>
+    <div class="qui"><button type="button" data-qui="Malik">Malik</button><button type="button" data-qui="Tony">Tony</button><button type="button" data-qui="Équipe APB">Autre</button></div>
+  </div>
+</dialog>
 
 <dialog id="fiche" aria-labelledby="f-titre">
   <div class="f-tete">
@@ -171,7 +213,7 @@
   const OPTIONS = {
     "Canal": ["DM Instagram","E-mail","WhatsApp","Téléphone","Formulaire","Agence"],
     "Devise": ["CHF","EUR"],
-    "Mis à jour par": ["Malik","Muse","Claude"],
+    "Mis à jour par": ["Malik","Tony","Équipe APB","Muse","Claude"],
     "Plateformes": ["Instagram","TikTok","YouTube","Snapchat"],
     "Format": ["Réel","Story","Post","TikTok"]
   };
@@ -187,6 +229,11 @@
   let lignes = [];
   let courante = null;
   let occupe = false;
+  let recherche = "";
+  let qui = localStorage.getItem("apb-qui") || "";
+  let majA = null;
+  const relancer = l => l["Relancer le"] && l["Relancer le"] <= today() && !["Validé","Venu / publié","Refusé"].includes(l["État"]);
+  const sansAccent = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
   function toast(t, ms = 2200){ const e = $("#toast"); e.textContent = t; e.classList.add("vu"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("vu"), ms); }
 
@@ -202,6 +249,7 @@
     try {
       const d = await api("GET", null, "?ville=" + encodeURIComponent(ville));
       lignes = d.lignes || [];
+      majA = new Date();
       afficher();
     } catch (e) {
       if (!silencieux) $("#liste").innerHTML = `<div class="vide-msg">Impossible de lire le suivi pour l'instant (${esc(e.message)}). Réessayez dans un moment.</div>`;
@@ -222,26 +270,30 @@
       [nombre(budget) + " " + devise, "budget accordé"]
     ].map(([b,s]) => `<div class="chiffre"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
 
-    const puces = ["Tous", ...ETATS.map(e => e[0]).filter(e => n(e))];
+    const nRel = lignes.filter(relancer).length;
+    const puces = ["Tous", ...(nRel ? ["À relancer"] : []), ...ETATS.map(e => e[0]).filter(e => n(e))];
     if (!puces.includes(filtre)) filtre = "Tous";
-    $("#filtres").innerHTML = puces.map(p => `<button class="puce" data-f="${esc(p)}" aria-pressed="${p === filtre}">${esc(p)} <small>${p === "Tous" ? lignes.length : n(p)}</small></button>`).join("")
-      + `<button class="puce ajouter" id="ajouter">+ Ajouter</button>`;
+    const compte = p => p === "Tous" ? lignes.length : p === "À relancer" ? nRel : n(p);
+    $("#filtres").innerHTML = puces.map(p => `<button class="puce${p === "À relancer" ? " alerte" : ""}" data-f="${esc(p)}" aria-pressed="${p === filtre}">${esc(p)} <small>${compte(p)}</small></button>`).join("");
+    $("#fraicheur").textContent = majA ? "Dernière mise à jour : " + majA.toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"}) + "." : "";
 
-    const vues = lignes.filter(l => filtre === "Tous" || l["État"] === filtre);
+    const q = sansAccent(recherche.trim());
+    const vues = lignes.filter(l => (filtre === "Tous" || (filtre === "À relancer" ? relancer(l) : l["État"] === filtre))
+      && (!q || sansAccent([l["Créateur"], l["Compte"], l["E-mail"]].join(" ")).includes(q)));
     // Ordre de lecture : ce qui avance en premier (validé, négociation), puis le reste.
     const rang = e => ({"En négociation":0,"A répondu":1,"Validé":2,"Venu / publié":3,"Contacté":4,"À contacter":5,"Pas de réponse":6,"Refusé":7}[e] ?? 8);
     vues.sort((a,b) => rang(a["État"]) - rang(b["État"]) || String(a["Créateur"]).localeCompare(String(b["Créateur"]), "fr"));
 
-    if (!vues.length){ $("#liste").innerHTML = `<div class="vide-msg">Aucun créateur ici pour l'instant. Touchez « + Ajouter » pour en créer un.</div>`; return; }
+    if (!vues.length){ $("#liste").innerHTML = `<div class="vide-msg">${q ? "Aucun créateur ne correspond à « " + esc(recherche.trim()) + " »." : "Aucun créateur ici pour l'instant. Touchez « + Ajouter un créateur » pour en créer un."}</div>`; return; }
     $("#liste").innerHTML = `<div class="colonnes">${vues.map(carte).join("")}</div>`;
   }
 
   function carte(l){
     const dev = l["Devise"] || (ville === "Madrid" ? "EUR" : "CHF");
     const liens = [];
-    if (l["Compte"]) liens.push(`<a class="lien" href="${esc(l["Compte"])}" target="_blank" rel="noopener">↗ ${esc(l["Compte"].replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`);
-    if (l["E-mail"]) liens.push(`<a class="lien" href="mailto:${esc(l["E-mail"])}">✉ ${esc(l["E-mail"])}</a>`);
-    if (l["Téléphone"]) liens.push(`<a class="lien" href="tel:${esc(String(l["Téléphone"]).replace(/\s/g,""))}">☎ ${esc(l["Téléphone"])}</a>`);
+    if (l["Compte"]) liens.push(`<a class="lien" href="${esc(l["Compte"])}" target="_blank" rel="noopener">Voir le profil<span class="sr"> de ${esc(l["Créateur"])} (nouvel onglet)</span></a>`);
+    if (l["E-mail"]) liens.push(`<a class="lien" href="mailto:${esc(l["E-mail"])}" title="${esc(l["E-mail"])}">Écrire un e-mail</a>`);
+    if (l["Téléphone"]) liens.push(`<a class="lien" href="tel:${esc(String(l["Téléphone"]).replace(/\s/g,""))}">Appeler ${esc(l["Téléphone"])}</a>`);
     const prix = [];
     const a = v => v !== "" && v !== null && v !== undefined;
     if (a(l["Prix demandé"])) prix.push(`<div><span>Prix demandé</span><b>${nombre(l["Prix demandé"])} ${esc(dev)}</b></div>`);
@@ -255,18 +307,21 @@
     if (l["Contrepartie"]) tags.push(`<span class="tag">Contrepartie : ${esc(l["Contrepartie"])}</span>`);
     if (l["Date de venue"]) tags.push(`<span class="tag">Venue ${dateFr(l["Date de venue"])}</span>`);
     if (l["Date de publication"]) tags.push(`<span class="tag">Publication ${dateFr(l["Date de publication"])}</span>`);
-    const relance = l["Relancer le"] && l["Relancer le"] <= today() && !["Validé","Venu / publié","Refusé"].includes(l["État"]);
+    const relance = relancer(l);
     const sousTitre = [l["Canal"], l["Dernier contact"] ? "dernier contact " + dateFr(l["Dernier contact"]) : ""].filter(Boolean).join(" · ");
     return `<article class="carte">
-      <button class="c-tete" data-id="${esc(l.id)}" aria-label="Modifier ${esc(l["Créateur"])}">
+      <button class="c-tete" data-id="${esc(l.id)}">
         <div class="c-nom"><strong>${esc(l["Créateur"] || "Sans nom")}</strong><span>${esc(sousTitre)}</span></div>
-        <span class="etat ${COULEUR[l["État"]] || "e-gris"}">${esc(l["État"] || "À contacter")}</span>
+        <span class="modif">Modifier ›</span>
       </button>
       <div class="c-corps">
         ${liens.length ? `<div class="liens">${liens.join("")}</div>` : ""}
         ${prix.length ? `<div class="prix">${prix.join("")}</div>` : ""}
         ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
         ${l["Prochaine action"] || relance ? `<div class="suite"><span>Prochaine action</span>${relance ? `<span class="relance">À relancer (${dateFr(l["Relancer le"])})</span>` : ""}${esc(l["Prochaine action"] || "")}</div>` : ""}
+        <label class="rapide">État
+          <select class="etat-rapide ${COULEUR[l["État"]] || "e-gris"}" data-id="${esc(l.id)}">${ETATS.map(e => `<option${e[0] === (l["État"] || "À contacter") ? " selected" : ""}>${esc(e[0])}</option>`).join("")}</select>
+        </label>
       </div>
     </article>`;
   }
@@ -279,20 +334,17 @@
   const cases = (nom, opts) =>
     `<div class="plein"><span class="ch" style="font-size:12.5px;color:var(--doux)">${esc(nom)}</span><div class="choix">${opts.map(o => `<label><input type="checkbox" name="${esc(nom)}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div></div>`;
   const coche = nom => `<label><input type="checkbox" name="${esc(nom)}" data-seul="1">${esc(nom)}</label>`;
-  const zone = (nom, plein = true) => `<label class="ch${plein ? " plein" : ""}">${esc(nom)}<textarea name="${esc(nom)}"></textarea></label>`;
 
   function construireForm(){
+    const histo = courante && courante["Commentaires"] ? `<div class="plein"><span class="ch">Historique</span><div class="historique">${esc(courante["Commentaires"])}</div></div>` : "";
     $("#form").innerHTML = `
-      <fieldset><legend>Créateur</legend><div class="grille">
+      <fieldset><legend>L'essentiel</legend><div class="grille">
         ${champ("Créateur","text",true,'required autocomplete="off"')}
         ${liste("État", ETATS.map(e => e[0]))}
-        ${liste("Ville", ["Genève","Madrid"])}
-        ${champ("Compte","url",true,'placeholder="https://www.instagram.com/…" inputmode="url"')}
-        ${cases("Plateformes", OPTIONS["Plateformes"])}
-        ${champ("Abonnés","number",false,'inputmode="numeric" min="0"')}
-        ${liste("Canal", OPTIONS["Canal"])}
-        ${champ("E-mail","email",false,'autocomplete="off"')}
-        ${champ("Téléphone","tel",false,'autocomplete="off"')}
+        ${champ("Relancer le","date")}
+        ${champ("Prochaine action","text",true,'placeholder="Ex. : lui donner l\'heure de jeudi"')}
+        ${histo}
+        <label class="ch plein">Ajouter un commentaire<textarea name="nouveau" placeholder="Ce qui s'est dit, en une phrase. La date et votre nom sont ajoutés tout seuls."></textarea></label>
       </div></fieldset>
       <fieldset><legend>Argent</legend><div class="grille">
         ${champ("Prix demandé","number",false,'inputmode="decimal" min="0" step="any"')}
@@ -304,17 +356,20 @@
       <fieldset><legend>Contenu</legend><div class="grille">
         ${cases("Format", OPTIONS["Format"])}
         <div class="plein"><div class="choix">${coche("Jeu concours")}${coche("Collaboration")}</div></div>
-        ${champ("Disponibilité","text",true)}
         ${champ("Date de venue","date")}
         ${champ("Date de publication","date")}
       </div></fieldset>
-      <fieldset><legend>Suivi</legend><div class="grille">
+      <details class="plus"${courante ? "" : " open"}><summary>Coordonnées et détails</summary><div class="grille" style="padding-bottom:12px">
+        ${liste("Ville", ["Genève","Madrid"])}
+        ${liste("Canal", OPTIONS["Canal"])}
+        ${champ("Compte","url",true,'placeholder="https://www.instagram.com/…" inputmode="url"')}
+        ${champ("E-mail","email",false,'autocomplete="off"')}
+        ${champ("Téléphone","tel",false,'autocomplete="off"')}
+        ${cases("Plateformes", OPTIONS["Plateformes"])}
+        ${champ("Abonnés","number",false,'inputmode="numeric" min="0"')}
         ${champ("Dernier contact","date")}
-        ${champ("Relancer le","date")}
-        ${champ("Prochaine action","text",true)}
-        ${zone("Commentaires")}
-        ${liste("Mis à jour par", OPTIONS["Mis à jour par"])}
-      </div></fieldset>`;
+        ${champ("Disponibilité","text",true)}
+      </div></details>`;
   }
 
   function ouvrir(l){
@@ -329,6 +384,7 @@
       else if (el.type === "checkbox") el.checked = Array.isArray(val) && val.includes(el.value);
       else el.value = (val === null || val === undefined) ? "" : String(val).slice(0, el.type === "date" ? 10 : undefined);
     });
+    f.dataset.initial = JSON.stringify(lireForm());
     $("#fiche").showModal();
     if (!l) f.querySelector('[name="Créateur"]').focus();
   }
@@ -346,6 +402,12 @@
   async function enregistrer(){
     const champs = lireForm();
     if (!champs["Créateur"]){ toast("Il faut au moins un nom."); return; }
+    const nouveau = champs["nouveau"]; delete champs["nouveau"];
+    if (nouveau){
+      const d = new Date().toLocaleDateString("fr-CH",{day:"2-digit",month:"2-digit"});
+      const ligne = d + " – " + (qui ? qui + " : " : "") + nouveau;
+      champs["Commentaires"] = courante && courante["Commentaires"] ? courante["Commentaires"] + "\n" + ligne : ligne;
+    }
     // N'envoyer que ce qui a changé, pour ne pas écraser une mise à jour de Muse faite entre-temps.
     let envoi = champs;
     if (courante){
@@ -358,6 +420,7 @@
       }
       if (!Object.keys(envoi).length){ $("#fiche").close(); return; }
     }
+    if (qui) envoi["Mis à jour par"] = qui;
     occupe = true; $("#enregistrer").disabled = true; $("#enregistrer").textContent = "Enregistrement…";
     try {
       const d = courante ? await api("PATCH", { id: courante.id, champs: envoi }) : await api("POST", { champs: envoi });
@@ -376,15 +439,38 @@
     const p = e.target.closest(".puce[data-f]");
     if (p){ filtre = p.dataset.f; afficher(); return; }
     if (e.target.closest("#ajouter")){ ouvrir(null); return; }
+    if (e.target.closest("#actualiser")){ charger().then(() => toast("À jour")); return; }
+    const qb = e.target.closest("[data-qui]");
+    if (qb){ qui = qb.dataset.qui; localStorage.setItem("apb-qui", qui); $("#quiest").close(); toast("Merci " + (qui === "Équipe APB" ? "" : qui)); return; }
     const c = e.target.closest(".c-tete");
     if (c){ ouvrir(lignes.find(l => l.id === c.dataset.id)); return; }
   });
   $("#fermer").onclick = $("#annuler").onclick = () => $("#fiche").close();
   $("#enregistrer").onclick = enregistrer;
-  $("#fiche").addEventListener("click", e => { if (e.target === $("#fiche")) $("#fiche").close(); });
+  const modifie = () => $("#form").dataset.initial !== JSON.stringify(lireForm());
+  $("#fiche").addEventListener("click", e => {
+    if (e.target !== $("#fiche")) return;
+    if (modifie()) toast("Des changements ne sont pas enregistrés : touchez Enregistrer ou Annuler.", 3500);
+    else $("#fiche").close();
+  });
+  $("#fiche").addEventListener("cancel", e => { if (modifie()){ e.preventDefault(); toast("Des changements ne sont pas enregistrés : touchez Enregistrer ou Annuler.", 3500); } });
+  $("#cherche").addEventListener("input", e => { recherche = e.target.value; afficher(); });
+  $("#liste").addEventListener("change", async e => {
+    const sel = e.target.closest(".etat-rapide"); if (!sel) return;
+    const l = lignes.find(x => x.id === sel.dataset.id); if (!l) return;
+    const champs = { "État": sel.value, "Dernier contact": today() };
+    if (qui) champs["Mis à jour par"] = qui;
+    occupe = true; sel.disabled = true;
+    try {
+      const d = await api("PATCH", { id: l.id, champs });
+      Object.assign(l, d.ligne || champs); afficher(); toast("État enregistré : " + sel.value);
+    } catch (err) { sel.value = l["État"]; toast("Pas enregistré : " + err.message, 4000); }
+    finally { occupe = false; sel.disabled = false; }
+  });
 
   $("#liste").innerHTML = `<div class="vide-msg">Chargement…</div>`;
   afficher(); charger();
+  if (!qui) $("#quiest").showModal();
   setInterval(() => { if (!document.hidden && !$("#fiche").open) charger(true); }, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#fiche").open) charger(true); });
 })();
