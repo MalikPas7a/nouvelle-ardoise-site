@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#121416">
+<title>Invitation · Pré-ouverture Atelier Paris Burger</title>
+<meta name="description" content="Jeudi 17 décembre, 19h. Pré-ouverture privée d'Atelier Paris Burger à Genève, sur invitation.">
+<meta property="og:title" content="Invitation · Pré-ouverture Atelier Paris Burger">
+<meta property="og:description" content="Jeudi 17 décembre, 19h. Soirée privée, 30 places.">
+<meta property="og:image" content="https://nouvelleardoise.ch/invitation/apb-29583adb/img/partage.jpg">
+<link rel="icon" href="img/apb-mark-or.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500 600;font-display:swap;src:url(fonts/cormorant-garamond-latin.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(fonts/dm-sans-latin.woff2) format("woff2")}
+:root{
+  --merlot:#7F0F28; --cabsav:#490917; --or:#D99125; --nuit:#121416; --creme:#F9EDDC;
+  --creme-doux:rgba(249,237,220,.68); --trait:rgba(217,145,37,.28);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--nuit);color:var(--creme);font:16px/1.5 var(--sans);
+  -webkit-font-smoothing:antialiased}
+.page{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom))}
+.logo{display:block;width:min(260px,70%);height:auto;margin:0 auto}
+.carton{margin-top:28px;border:1px solid var(--trait);border-radius:4px;overflow:hidden;
+  background:linear-gradient(180deg,var(--cabsav) 0%,#2a0610 100%)}
+.photo{position:relative;aspect-ratio:4/3;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to bottom,transparent,var(--cabsav))}
+.texte{padding:6px 26px 30px;text-align:center}
+.sur{margin:0;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+h1{margin:14px 0 0;font:500 clamp(40px,11vw,54px)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--or)}
+.filet{width:44px;height:1px;background:var(--or);margin:22px auto;border:0}
+.quand{margin:0;font:600 24px/1.25 var(--serif)}
+.ou{margin:6px 0 0;color:var(--creme-doux);font-size:15px}
+.ou a{color:inherit;text-decoration-color:var(--trait);text-underline-offset:3px}
+.mot{margin:20px auto 0;max-width:34ch;color:var(--creme-doux);font-size:15px;text-wrap:pretty}
+.places{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px;border:1px solid var(--trait);
+  border-radius:999px;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--creme)}
+.places i{width:7px;height:7px;border-radius:50%;background:var(--or)}
+.places[hidden]{display:none}
+
+form{margin-top:26px;padding-top:24px;border-top:1px solid var(--trait);text-align:left;display:grid;gap:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--creme-doux);margin-bottom:6px}
+input[type=text],input[type=tel]{width:100%;min-height:50px;padding:12px 14px;font:16px/1.2 var(--sans);color:var(--creme);
+  background:rgba(18,20,22,.45);border:1px solid rgba(249,237,220,.22);border-radius:4px;transition:border-color .15s ease}
+input::placeholder{color:rgba(249,237,220,.35)}
+input:focus-visible{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+input[aria-invalid=true]{border-color:#e8798c}
+.case{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:1px solid rgba(249,237,220,.22);border-radius:4px;cursor:pointer;
+  font-size:15px;color:var(--creme);margin:0}
+.case input{width:20px;height:20px;accent-color:var(--or);margin:0;flex:none}
+.case:has(input:focus-visible){outline:2px solid var(--or);outline-offset:1px}
+button{min-height:54px;margin-top:4px;border:0;border-radius:4px;background:var(--or);color:var(--nuit);
+  font:700 16px/1 var(--sans);letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,filter .15s ease}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:progress}
+.erreur{margin:0;min-height:1.5em;font-size:14px;color:#f2a3b0}
+.rgpd{margin:0;font-size:12.5px;color:rgba(249,237,220,.5);text-align:center}
+
+.merci{margin-top:26px;padding-top:26px;border-top:1px solid var(--trait)}
+.merci h2{margin:0;font:500 34px/1.1 var(--serif)}
+.merci p{margin:10px auto 0;max-width:32ch;color:var(--creme-doux)}
+.merci a.cal{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:0 20px;
+  border:1px solid var(--or);border-radius:4px;color:var(--creme);text-decoration:none;font-weight:500}
+.merci a.cal:focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+[hidden]{display:none!important}
+
+.pied{margin-top:26px;text-align:center;font-size:13px;color:rgba(249,237,220,.5)}
+.pied a{color:inherit}
+
+.apparait{animation:monte .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes monte{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.apparait{animation:none}button{transition:none}}
+@media (max-width:360px){.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="img/apb-logotype.svg" alt="Atelier Paris Burger" width="260" height="17">
+
+  <article class="carton apparait">
+    <div class="photo"><img src="img/plat.webp" alt="Burger coupé, frites et sauce maison sur un plat argenté" width="600" height="800" fetchpriority="high"></div>
+    <div class="texte">
+      <p class="sur">Sur invitation</p>
+      <h1>Soirée de <em>pré‑ouverture</em></h1>
+      <hr class="filet">
+      <p class="quand">Jeudi 17 décembre · 19h</p>
+      <p class="ou"><a href="https://maps.apple.com/?q=Atelier+Paris+Burger&amp;address=Quai+Gustave-Ador+24,+1207+Gen%C3%A8ve" target="_blank" rel="noopener">Quai Gustave-Ador 24, Genève</a></p>
+      <p class="mot">Avant l'ouverture du samedi 19, on vous fait goûter nos burgers et notre sauce maison, avant tout le monde.</p>
+      <p class="places" id="places" hidden><i aria-hidden="true"></i><span id="places-txt"></span></p>
+
+      <form id="form" novalidate>
+        <div class="duo">
+          <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="80"></div>
+          <div><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="family-name" required maxlength="80"></div>
+        </div>
+        <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="079 123 45 67" required></div>
+        <label class="case"><input id="accompagne" name="accompagne" type="checkbox"> Je viens accompagné·e (+1)</label>
+        <button type="submit" id="envoyer">Confirmer ma venue</button>
+        <p class="erreur" id="erreur" role="alert"></p>
+        <p class="rgpd">Votre numéro sert uniquement à vous joindre pour cette soirée.</p>
+      </form>
+
+      <div class="merci" id="merci" hidden tabindex="-1">
+        <h2 id="merci-titre">C'est noté.</h2>
+        <p id="merci-txt">On vous attend jeudi 17 décembre à 19h, Quai Gustave-Ador 24.</p>
+        <a class="cal" id="cal" download="pre-ouverture-atelier-paris-burger.ics">Ajouter à mon calendrier</a>
+      </div>
+    </div>
+  </article>
+
+  <p class="pied">Une question ? <a href="tel:+41782133868">078 213 38 68</a></p>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  /* Accès aux données : uniquement les fonctions publiques de la base (aucune table lisible). */
+  const api = {
+    url: "https://nixwciqgygpjvaqsgrfw.supabase.co/rest/v1/rpc/",
+    cle: "sb_publishable_daoqnnfzjQ02V_ROwc9Erg_EOQ5-uwA",
+    async appeler(fonction, corps) {
+      const r = await fetch(this.url + fonction, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: this.cle, Authorization: "Bearer " + this.cle },
+        body: JSON.stringify(corps || {})
+      });
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    },
+    places() { return this.appeler("apb_invitation_places"); },
+    inscrire(invite) {
+      return this.appeler("apb_invitation_inscrire", {
+        p_nom: invite.nom, p_prenom: invite.prenom, p_tel: invite.tel, p_accompagne: invite.accompagne
+      });
+    }
+  };
+
+  const messages = {
+    champs: "Merci d'indiquer votre prénom et votre nom.",
+    tel: "Ce numéro de téléphone ne semble pas complet.",
+    deja: "Ce numéro est déjà inscrit : on vous attend jeudi.",
+    complet: "Désolé, la soirée est complète.",
+    complet_plus1: "Il ne reste qu'une place : décochez « accompagné·e » pour la prendre.",
+    reseau: "La connexion a échoué. Réessayez dans un instant."
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), bouton = $("envoyer"), erreur = $("erreur");
+
+  function afficherPlaces(restantes) {
+    if (typeof restantes !== "number") return;
+    $("places-txt").textContent = restantes === 0 ? "Complet"
+      : restantes === 1 ? "Dernière place" : restantes + " places restantes";
+    $("places").hidden = false;
+    if (restantes === 0) { form.hidden = true; }
+  }
+
+  function lireFormulaire() {
+    return {
+      prenom: $("prenom").value.trim(),
+      nom: $("nom").value.trim(),
+      tel: $("tel").value.trim(),
+      accompagne: $("accompagne").checked
+    };
+  }
+
+  function verifier(invite) {
+    const champs = { prenom: !invite.prenom, nom: !invite.nom, tel: invite.tel.replace(/\D/g, "").length < 9 };
+    Object.entries(champs).forEach(([id, faux]) => $(id).setAttribute("aria-invalid", faux));
+    if (champs.prenom || champs.nom) return "champs";
+    if (champs.tel) return "tel";
+    return null;
+  }
+
+  function lienCalendrier() {
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Atelier Paris Burger//Invitation//FR", "BEGIN:VEVENT",
+      "UID:pre-ouverture-apb-20261217@nouvelleardoise.ch", "DTSTAMP:20261214T000000Z",
+      "DTSTART;TZID=Europe/Zurich:20261217T190000", "DTEND;TZID=Europe/Zurich:20261217T213000",
+      "SUMMARY:Pré-ouverture Atelier Paris Burger", "LOCATION:Quai Gustave-Ador 24\\, Genève",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  }
+
+  function remercier(invite) {
+    form.hidden = true;
+    $("merci-titre").textContent = "C'est noté, " + invite.prenom + ".";
+    $("merci-txt").textContent = (invite.accompagne ? "On vous attend tous les deux" : "On vous attend")
+      + " jeudi 17 décembre à 19h, Quai Gustave-Ador 24.";
+    $("cal").href = lienCalendrier();
+    $("merci").hidden = false;
+    $("merci").focus();
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const invite = lireFormulaire();
+    const faute = verifier(invite);
+    erreur.textContent = faute ? messages[faute] : "";
+    if (faute) return;
+
+    bouton.disabled = true; bouton.textContent = "Envoi…";
+    try {
+      const rep = await api.inscrire(invite);
+      if (rep.ok) { remercier(invite); afficherPlaces(rep.restantes); return; }
+      afficherPlaces(rep.restantes);
+      erreur.textContent = rep.raison === "complet" && invite.accompagne && rep.restantes === 1
+        ? messages.complet_plus1 : (messages[rep.raison] || messages.reseau);
+      if (rep.raison === "complet" && rep.restantes === 0) form.hidden = false;
+    } catch {
+      erreur.textContent = messages.reseau;
+    } finally {
+      bouton.disabled = false; bouton.textContent = "Confirmer ma venue";
+    }
+  });
+
+  api.places().then((p) => afficherPlaces(p && p.restantes)).catch(() => {});
+})();
+</script>
+</body>
+</html>
