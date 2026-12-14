@@ -162,6 +162,7 @@
       <label class="sr" for="cherche">Chercher un créateur</label>
       <input class="recherche" id="cherche" type="search" placeholder="Chercher un nom…" autocomplete="off" enterkeyhint="search">
       <button class="maj" type="button" id="actualiser" title="Recharger les données">Actualiser</button>
+      <button class="maj" type="button" id="exporter" title="Télécharger le suivi et le total des dépenses (Genève et Madrid)">Exporter</button>
     </div>
     <div id="filtres"></div>
   </div>
@@ -432,6 +433,34 @@
     finally { occupe = false; $("#enregistrer").disabled = false; $("#enregistrer").textContent = "Enregistrer"; }
   }
 
+  // ----- Export (Excel / Numbers) : les deux villes + total des dépenses -----
+  async function exporter(){
+    toast("Préparation du fichier…");
+    try {
+      const [ge, ma] = await Promise.all(["Genève","Madrid"].map(v => api("GET", null, "?ville=" + encodeURIComponent(v))));
+      const tout = [...(ge.lignes || []), ...(ma.lignes || [])];
+      const cols = ["Ville","Créateur","État","Format","Prix demandé","Budget accordé","Devise","Prix négocié","Contrepartie","Date de venue","Date de publication","Dernier contact","Compte","E-mail","Commentaires"];
+      const cel = v => { const t = Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "oui" : "") : String(v ?? ""); return /[";\n]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
+      const L = [cols.join(";")];
+      tout.forEach(l => L.push(cols.map(c => cel(l[c])).join(";")));
+      const engages = ["Validé","Venu / publié"];
+      const somme = (dev, champ, filtreEtat) => tout.filter(l => (l["Devise"] || (l["Ville"] === "Madrid" ? "EUR" : "CHF")) === dev && (!filtreEtat || engages.includes(l["État"]))).reduce((s,l) => s + (Number(l[champ]) || 0), 0);
+      L.push("", "TOTAL DES DÉPENSES;;;;Montant;;Devise");
+      for (const dev of ["CHF","EUR"]){
+        L.push(`Budget accordé (total);;;;${somme(dev,"Budget accordé")};;${dev}`);
+        L.push(`Prix demandé des créateurs validés;;;;${somme(dev,"Prix demandé",true)};;${dev}`);
+      }
+      L.push(`Export du ${new Date().toLocaleString("fr-CH")};;;;${tout.length} créateurs`);
+      const blob = new Blob(["\ufeff" + L.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "APB-influenceurs-" + today() + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast("Fichier téléchargé");
+    } catch (e) { toast("Export impossible : " + e.message, 4000); }
+  }
+
   // ----- Événements -----
   document.addEventListener("click", e => {
     const v = e.target.closest(".ville");
@@ -439,6 +468,7 @@
     const p = e.target.closest(".puce[data-f]");
     if (p){ filtre = p.dataset.f; afficher(); return; }
     if (e.target.closest("#ajouter")){ ouvrir(null); return; }
+    if (e.target.closest("#exporter")){ exporter(); return; }
     if (e.target.closest("#actualiser")){ charger().then(() => toast("À jour")); return; }
     const qb = e.target.closest("[data-qui]");
     if (qb){ qui = qb.dataset.qui; localStorage.setItem("apb-qui", qui); $("#quiest").close(); toast("Merci " + (qui === "Équipe APB" ? "" : qui)); return; }
