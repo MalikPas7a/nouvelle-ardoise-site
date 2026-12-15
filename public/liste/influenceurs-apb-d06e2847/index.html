@@ -75,6 +75,17 @@
   .prix{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0}
   .prix div span{display:block;font-size:13px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
   .prix b{font-variant-numeric:tabular-nums}
+  .prix b.manque,.manquants{color:#9A5B00}
+  .manquants{font-size:13px;margin:6px 0}
+  .pastille{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px}
+  .p-vert{background:#E3F1E6;color:#1E5B2E}.p-orange{background:#FCEBD5;color:#7A4100}.p-rouge{background:#F8DDE1;color:#7F0F28}.p-gris{background:#ECEAE6;color:#4A4642}
+  .conseil{font-size:14px;margin-top:8px;padding:8px 10px;background:#FBF3E4;border-left:3px solid #D99125;border-radius:8px}
+  .conseil span{display:block;font-size:13px;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  #guide{max-width:640px}
+  .g-corps{padding:4px 18px 20px;font-size:15px;line-height:1.5;overflow:auto;max-height:calc(100dvh - 90px)}
+  .g-corps h3{font-size:15px;margin:16px 0 6px;color:var(--merlot,#7F0F28)}
+  .g-corps ul,.g-corps ol{padding-left:20px;margin:0}.g-corps li{margin:4px 0}.g-corps p{margin:6px 0}
+  .manquants span{color:var(--doux)}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   .tag{font-size:13.5px;line-height:1;border-radius:999px;padding:5px 9px;background:#f3eee8;color:#4b3f42}
   .tag.or{background:var(--or-pale);color:#6b4a10;font-weight:600}
@@ -162,6 +173,8 @@
       <label class="sr" for="cherche">Chercher un créateur</label>
       <input class="recherche" id="cherche" type="search" placeholder="Chercher un nom…" autocomplete="off" enterkeyhint="search">
       <button class="maj" type="button" id="actualiser" title="Recharger les données">Actualiser</button>
+      <button class="maj" type="button" id="ouvrir-guide">Guide</button>
+      <button class="maj" type="button" id="exporter" title="Télécharger le suivi et le total des dépenses (Genève et Madrid)">Exporter</button>
     </div>
     <div id="filtres"></div>
   </div>
@@ -178,7 +191,42 @@
   <div class="f-tete"><h2 id="q-titre">Qui êtes-vous ?</h2></div>
   <div style="padding:16px">
     <p style="margin:0">Votre nom est noté à chaque modification, pour savoir qui a fait quoi. On ne vous le demande qu'une fois.</p>
-    <div class="qui"><button type="button" data-qui="Malik">Malik</button><button type="button" data-qui="Tony">Tony</button><button type="button" data-qui="Équipe APB">Autre</button></div>
+    <div class="qui"><button type="button" data-qui="Malik">Malik</button><button type="button" data-qui="Tony">Tony</button><button type="button" data-qui="Léo">Léo</button><button type="button" data-qui="Équipe APB">Autre</button></div>
+  </div>
+</dialog>
+
+<dialog id="guide" aria-labelledby="g-titre">
+  <div class="f-tete">
+    <h2 id="g-titre">Guide : que proposer ?</h2>
+    <button class="fermer" type="button" data-ferme="guide" aria-label="Fermer">×</button>
+  </div>
+  <div class="g-corps">
+    <h3>1. Avant de répondre</h3>
+    <ul><li>Demander une capture des statistiques Instagram des 30 derniers jours (villes, pays, âge).</li>
+    <li>Moins de 40 % d'audience dans la ville : on ne paie pas, on invite seulement.</li>
+    <li>Regarder la pastille de prix sur la fiche.</li></ul>
+    <h3>2. Le repère prix</h3>
+    <p>Environ <b>10 CHF ou 10 € pour 1 000 abonnés</b> pour un réel ou un post. Une story vaut la moitié.</p>
+    <ul><li><span class="pastille p-vert">Prix correct</span> on peut accepter.</li>
+    <li><span class="pastille p-orange">À négocier</span> jusqu'à 2 fois le repère : plus de contenu pour le même prix, ou un concours en plus.</li>
+    <li><span class="pastille p-rouge">Trop cher</span> on contre-propose au repère, sinon invitation seulement.</li>
+    <li><span class="pastille p-gris">Stats d'abord</span> abonnés inconnus : pas de réponse sur le prix avant les stats.</li></ul>
+    <h3>3. Les 8 propositions</h3>
+    <ol class="props" type="A">
+      <li><b>Invitation dégustation</b> (pré-ouverture du jeudi 17.12, livraison à Madrid) contre 1 réel ou 3 stories. Créateurs food de moins de 15 000 abonnés.</li>
+      <li><b>Jeu concours « 2 menus à gagner »</b> : suivre APB et identifier un ami, participation gratuite, sans achat. Comptes qui font déjà des concours.</li>
+      <li><b>Code créateur</b> (son prénom) qui offre les frites ou la sauce. On compte les codes, et on paie au résultat. Madrid et gros comptes qui veulent du cash.</li>
+      <li><b>Relais de l'offre « 200 burgers à 2 francs »</b> en story avec le lien de réservation. Médias bons plans.</li>
+      <li><b>Réel en collaboration</b> signé avec le compte APB, visible chez eux et chez APB. On paie seulement si la pastille est verte.</li>
+      <li><b>Pack de 3 stories en direct</b> de la pré-ouverture : moins cher qu'un réel, effet « en ce moment ».</li>
+      <li><b>Défi trempage</b> : il goûte le burger trempé dans la sauce, avec un sondage en story.</li>
+      <li><b>Ambassadeur pour 1 mois</b> : 1 contenu par semaine contre les repas et une carte VIP. Pour les 1 ou 2 meilleurs.</li>
+    </ol>
+    <p><b>Presse et institutions</b> : on ne paie jamais. Invitation presse.</p>
+    <h3>4. Règles</h3>
+    <ul><li>Jamais d'alcool, ni à l'image ni dans le texte. Tenues correctes.</li>
+    <li>Aucun prix promis sans l'accord de Malik ou de Tony. Toujours la devise.</li>
+    <li>Tout noter dans la fiche, avec la date de publication.</li></ul>
   </div>
 </dialog>
 
@@ -207,16 +255,29 @@
   ];
   const COULEUR = Object.fromEntries(ETATS);
   const SOUS = {
-    "Genève": "Pré-ouverture jeudi 17.12 au soir · Ouverture officielle samedi 19.12 · Halal",
+    "Genève": "Pré-ouverture jeudi 17.12 au soir · Ouverture officielle samedi 19.12",
     "Madrid": "Dark kitchen, livraison seulement · Prix en euros"
   };
   const OPTIONS = {
     "Canal": ["DM Instagram","E-mail","WhatsApp","Téléphone","Formulaire","Agence"],
     "Devise": ["CHF","EUR"],
-    "Mis à jour par": ["Malik","Tony","Équipe APB","Muse","Claude"],
+    "Mis à jour par": ["Malik","Tony","Léo","Équipe APB","Muse","Claude"],
     "Plateformes": ["Instagram","TikTok","YouTube","Snapchat"],
-    "Format": ["Réel","Story","Post","TikTok"]
+    "Format": ["Réel","Story","Post","TikTok"],
+    "Stats vérifiées": ["Capture du créateur","Estimation outil"],
+    "Type de profil": ["Créateur food","Média bons plans","Lifestyle","Agence","Presse","Institution"]
   };
+  // Prix pour 1 000 abonnés (prix demandé, sinon budget accordé)
+  const ratio = l => { const p = Number(l["Budget accordé"] || l["Prix demandé"]), n = Number(l["Abonnés"]); return p > 0 && n > 0 ? Math.round(p / n * 1000 * 10) / 10 : ""; };
+  // Pastille prix : repère 10 pour 1 000 abonnés (réel / post), moitié pour une story seule
+  const verdict = l => {
+    const p = Number(l["Budget accordé"] || l["Prix demandé"]); if (!(p > 0)) return null;
+    if (!(Number(l["Abonnés"]) > 0)) return ["p-gris","Stats d'abord"];
+    const f = l["Format"] || [], storySeule = f.length && f.every(x => x === "Story");
+    const rep = storySeule ? 5 : 10, r = ratio(l);
+    return r <= rep ? ["p-vert","Prix correct"] : r <= rep * 2 ? ["p-orange","À négocier"] : ["p-rouge","Trop cher"];
+  };
+  const chiffres = t => String(t || "").replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/^0(\d{9})$/, "+41$1").replace(/\+/g, "");
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -293,12 +354,18 @@
     const liens = [];
     if (l["Compte"]) liens.push(`<a class="lien" href="${esc(l["Compte"])}" target="_blank" rel="noopener">Voir le profil<span class="sr"> de ${esc(l["Créateur"])} (nouvel onglet)</span></a>`);
     if (l["E-mail"]) liens.push(`<a class="lien" href="mailto:${esc(l["E-mail"])}" title="${esc(l["E-mail"])}">Écrire un e-mail</a>`);
+    const wa = chiffres(l["WhatsApp"] || l["Téléphone"]);
+    if (wa) liens.push(`<a class="lien" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp<span class="sr"> (nouvel onglet)</span></a>`);
     if (l["Téléphone"]) liens.push(`<a class="lien" href="tel:${esc(String(l["Téléphone"]).replace(/\s/g,""))}">Appeler ${esc(l["Téléphone"])}</a>`);
     const prix = [];
     const a = v => v !== "" && v !== null && v !== undefined;
     if (a(l["Prix demandé"])) prix.push(`<div><span>Prix demandé</span><b>${nombre(l["Prix demandé"])} ${esc(dev)}</b></div>`);
     if (a(l["Budget accordé"])) prix.push(`<div><span>Budget accordé</span><b>${nombre(l["Budget accordé"])} ${esc(dev)}</b></div>`);
-    if (l["Abonnés"]) prix.push(`<div><span>Abonnés</span><b>${nombre(l["Abonnés"])}</b></div>`);
+    prix.push(`<div><span>Abonnés</span><b${l["Abonnés"] ? "" : ' class="manque"'}>${l["Abonnés"] ? nombre(l["Abonnés"]) : "Manquant"}</b></div>`);
+    const r = ratio(l);
+    if (r !== "") prix.push(`<div><span>Pour 1 000 abonnés</span><b>${nombre(r)} ${esc(dev)}</b></div>`);
+    if (a(l["Audience locale (%)"])) prix.push(`<div><span>Audience locale</span><b>${nombre(l["Audience locale (%)"])} %${l["Stats vérifiées"] === "Estimation outil" ? " (estim.)" : ""}</b></div>`);
+    const manquants = [["Instagram", l["Compte"]], ["E-mail", l["E-mail"]], ["WhatsApp", l["WhatsApp"] || l["Téléphone"]]].filter(x => !x[1]).map(x => x[0]);
     const tags = [];
     (l["Format"] || []).forEach(f => tags.push(`<span class="tag">${esc(f)}</span>`));
     if (l["Prix négocié"]) tags.push(`<span class="tag or">Prix négocié</span>`);
@@ -308,16 +375,19 @@
     if (l["Date de venue"]) tags.push(`<span class="tag">Venue ${dateFr(l["Date de venue"])}</span>`);
     if (l["Date de publication"]) tags.push(`<span class="tag">Publication ${dateFr(l["Date de publication"])}</span>`);
     const relance = relancer(l);
+    const v = verdict(l);
     const sousTitre = [l["Canal"], l["Dernier contact"] ? "dernier contact " + dateFr(l["Dernier contact"]) : ""].filter(Boolean).join(" · ");
     return `<article class="carte">
       <button class="c-tete" data-id="${esc(l.id)}">
-        <div class="c-nom"><strong>${esc(l["Créateur"] || "Sans nom")}</strong><span>${esc(sousTitre)}</span></div>
+        <div class="c-nom"><strong>${esc(l["Créateur"] || "Sans nom")}</strong><span>${esc([l["Type de profil"], sousTitre].filter(Boolean).join(" · "))}</span></div>
         <span class="modif">Modifier ›</span>
       </button>
       <div class="c-corps">
         ${liens.length ? `<div class="liens">${liens.join("")}</div>` : ""}
-        ${prix.length ? `<div class="prix">${prix.join("")}</div>` : ""}
+        ${prix.length ? `<div class="prix">${prix.join("")}${v ? `<div><span>Repère</span><b class="pastille ${v[0]}">${v[1]}</b></div>` : ""}</div>` : ""}
+        ${l["Proposition conseillée"] ? `<div class="conseil"><span>Proposition conseillée</span>${esc(l["Proposition conseillée"])}</div>` : ""}
         ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
+        ${manquants.length ? `<p class="manquants">Manquant : ${manquants.join(", ")} <span>(à compléter via Modifier)</span></p>` : ""}
         ${l["Prochaine action"] || relance ? `<div class="suite"><span>Prochaine action</span>${relance ? `<span class="relance">À relancer (${dateFr(l["Relancer le"])})</span>` : ""}${esc(l["Prochaine action"] || "")}</div>` : ""}
         <label class="rapide">État
           <select class="etat-rapide ${COULEUR[l["État"]] || "e-gris"}" data-id="${esc(l.id)}">${ETATS.map(e => `<option${e[0] === (l["État"] || "À contacter") ? " selected" : ""}>${esc(e[0])}</option>`).join("")}</select>
@@ -343,6 +413,7 @@
         ${liste("État", ETATS.map(e => e[0]))}
         ${champ("Relancer le","date")}
         ${champ("Prochaine action","text",true,'placeholder="Ex. : lui donner l\'heure de jeudi"')}
+        <label class="ch plein">Proposition conseillée<textarea name="Proposition conseillée" placeholder="Voir le Guide : invitation, concours, code créateur…"></textarea></label>
         ${histo}
         <label class="ch plein">Ajouter un commentaire<textarea name="nouveau" placeholder="Ce qui s'est dit, en une phrase. La date et votre nom sont ajoutés tout seuls."></textarea></label>
       </div></fieldset>
@@ -362,11 +433,16 @@
       <details class="plus"${courante ? "" : " open"}><summary>Coordonnées et détails</summary><div class="grille" style="padding-bottom:12px">
         ${liste("Ville", ["Genève","Madrid"])}
         ${liste("Canal", OPTIONS["Canal"])}
+        ${liste("Type de profil", OPTIONS["Type de profil"])}
         ${champ("Compte","url",true,'placeholder="https://www.instagram.com/…" inputmode="url"')}
         ${champ("E-mail","email",false,'autocomplete="off"')}
         ${champ("Téléphone","tel",false,'autocomplete="off"')}
+        ${champ("WhatsApp","tel",false,'autocomplete="off" placeholder="+41 79 …"')}
         ${cases("Plateformes", OPTIONS["Plateformes"])}
         ${champ("Abonnés","number",false,'inputmode="numeric" min="0"')}
+        ${champ("Audience locale (%)","number",false,'inputmode="decimal" min="0" max="100" placeholder="Ex. 62"')}
+        ${champ("Pays principal audience","text",false,'placeholder="Suisse, France…"')}
+        ${liste("Stats vérifiées", OPTIONS["Stats vérifiées"])}
         ${champ("Dernier contact","date")}
         ${champ("Disponibilité","text",true)}
       </div></details>`;
@@ -432,6 +508,35 @@
     finally { occupe = false; $("#enregistrer").disabled = false; $("#enregistrer").textContent = "Enregistrer"; }
   }
 
+  // ----- Export (Excel / Numbers) : les deux villes + total des dépenses -----
+  async function exporter(){
+    toast("Préparation du fichier…");
+    try {
+      const [ge, ma] = await Promise.all(["Genève","Madrid"].map(v => api("GET", null, "?ville=" + encodeURIComponent(v))));
+      const tout = [...(ge.lignes || []), ...(ma.lignes || [])];
+      const cols = ["Ville","Créateur","État","Format","Prix demandé","Budget accordé","Devise","Abonnés","Prix pour 1 000 abonnés","Repère prix","Type de profil","Proposition conseillée","Audience locale (%)","Pays principal audience","Stats vérifiées","Prix négocié","Contrepartie","Date de venue","Date de publication","Dernier contact","Compte","E-mail","WhatsApp","Téléphone","Commentaires"];
+      const cel = v => { const t = Array.isArray(v) ? v.join(", ") : typeof v === "boolean" ? (v ? "oui" : "") : String(v ?? ""); return /[";\n]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
+      const L = [cols.join(";")];
+      const manque = ["Compte","E-mail","Abonnés"];
+      tout.forEach(l => L.push(cols.map(c => c === "Prix pour 1 000 abonnés" ? cel(ratio(l)) : c === "Repère prix" ? cel((verdict(l) || ["",""])[1]) : (manque.includes(c) && !l[c]) || (c === "WhatsApp" && !l[c] && !l["Téléphone"]) ? "Manquant" : cel(l[c])).join(";")));
+      const engages = ["Validé","Venu / publié"];
+      const somme = (dev, champ, filtreEtat) => tout.filter(l => (l["Devise"] || (l["Ville"] === "Madrid" ? "EUR" : "CHF")) === dev && (!filtreEtat || engages.includes(l["État"]))).reduce((s,l) => s + (Number(l[champ]) || 0), 0);
+      L.push("", "TOTAL DES DÉPENSES;;;;Montant;;Devise");
+      for (const dev of ["CHF","EUR"]){
+        L.push(`Budget accordé (total);;;;${somme(dev,"Budget accordé")};;${dev}`);
+        L.push(`Prix demandé des créateurs validés;;;;${somme(dev,"Prix demandé",true)};;${dev}`);
+      }
+      L.push(`Export du ${new Date().toLocaleString("fr-CH")};;;;${tout.length} créateurs`);
+      const blob = new Blob(["\ufeff" + L.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "APB-influenceurs-" + today() + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast("Fichier téléchargé");
+    } catch (e) { toast("Export impossible : " + e.message, 4000); }
+  }
+
   // ----- Événements -----
   document.addEventListener("click", e => {
     const v = e.target.closest(".ville");
@@ -439,6 +544,9 @@
     const p = e.target.closest(".puce[data-f]");
     if (p){ filtre = p.dataset.f; afficher(); return; }
     if (e.target.closest("#ajouter")){ ouvrir(null); return; }
+    if (e.target.closest("#exporter")){ exporter(); return; }
+    if (e.target.closest("#ouvrir-guide")){ $("#guide").showModal(); return; }
+    if (e.target.closest('[data-ferme="guide"]')){ $("#guide").close(); return; }
     if (e.target.closest("#actualiser")){ charger().then(() => toast("À jour")); return; }
     const qb = e.target.closest("[data-qui]");
     if (qb){ qui = qb.dataset.qui; localStorage.setItem("apb-qui", qui); $("#quiest").close(); toast("Merci " + (qui === "Équipe APB" ? "" : qui)); return; }
