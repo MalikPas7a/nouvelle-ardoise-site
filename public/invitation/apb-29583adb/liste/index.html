@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7F0F28">
+<title>Invités · Pré-ouverture APB</title>
+<link rel="icon" href="../img/apb-mark-or.svg" type="image/svg+xml">
+<style>
+:root{--lie:#7F0F28;--or:#D99125;--fond:#faf6f0;--texte:#1d1416;--doux:#6f6265;--trait:#e8dfd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--lie);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
+.marque{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+h1{font:600 24px/1.15 Georgia,serif;margin:8px 0 4px}
+.sous{font-size:14px;opacity:.9;margin:0}
+.jauge{height:8px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:14px;overflow:hidden}
+.jauge i{display:block;height:100%;width:0;background:var(--or);transition:width .4s ease}
+.chiffres{font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+.code{display:flex;gap:8px;margin-top:10px}
+.code input{flex:1;min-height:48px;padding:0 12px;font-size:16px;border:1px solid var(--trait);border-radius:10px}
+button,.btn{min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--lie);color:#fff;font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.clair{background:#fff;color:var(--lie);border:1px solid var(--trait)}
+.msg{color:#a32235;font-size:14px;min-height:1.4em}
+ol{list-style:none;margin:12px 0 0;padding:0;background:#fff;border:1px solid var(--trait);border-radius:14px;overflow:hidden}
+li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--trait)}
+li:first-child{border-top:0}
+.n{flex:none;width:26px;color:var(--doux);font-size:13px;font-variant-numeric:tabular-nums}
+.qui{flex:1;min-width:0}
+.qui b{display:block;font-weight:600}
+.qui small{color:var(--doux);font-size:13px}
+.plus{flex:none;font-size:12.5px;font-weight:600;background:#f4e3c3;color:#6b4a10;border-radius:99px;padding:4px 9px}
+.tel{flex:none;color:var(--lie);font-weight:600;text-decoration:none;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.vide{padding:22px;text-align:center;color:var(--doux)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">Atelier Paris Burger</div>
+  <h1>Invités de la pré-ouverture</h1>
+  <p class="sous">Jeudi 17 décembre · 19h · Quai Gustave-Ador 24</p>
+  <div id="resume" hidden>
+    <div class="jauge"><i id="jauge"></i></div>
+    <div class="chiffres" id="chiffres"></div>
+  </div>
+</header>
+<main>
+  <form id="acces">
+    <label for="code" style="font-weight:600">Code d'accès</label>
+    <div class="code"><input id="code" inputmode="text" autocomplete="off" autocapitalize="off"><button>Ouvrir</button></div>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <section id="contenu" hidden>
+    <ol id="liste"></ol>
+    <div class="outils">
+      <button type="button" class="btn clair" id="rafraichir">Actualiser</button>
+      <a class="btn clair" id="exporter" download="invites-pre-ouverture-apb.csv">Exporter (CSV)</a>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  "use strict";
+  const api = {
+    url: "https://nixwciqgygpjvaqsgrfw.supabase.co/rest/v1/rpc/apb_invitation_liste",
+    cle: "sb_publishable_daoqnnfzjQ02V_ROwc9Erg_EOQ5-uwA",
+    async liste(code) {
+      const r = await fetch(this.url, { method: "POST",
+        headers: { "Content-Type": "application/json", apikey: this.cle, Authorization: "Bearer " + this.cle },
+        body: JSON.stringify({ p_code: code }) });
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }
+  };
+  const $ = (id) => document.getElementById(id);
+  const MEMO = "apb-invitation-code";
+  const heure = (iso) => new Date(iso).toLocaleString("fr-CH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const telLisible = (t) => t.replace(/^\+41(\d{2})(\d{3})(\d{2})(\d{2})$/, "0$1 $2 $3 $4");
+
+  function csv(invites) {
+    const cell = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const lignes = [["Prénom", "Nom", "Téléphone", "Accompagné", "Inscrit le"]]
+      .concat(invites.map((i) => [i.prenom, i.nom, telLisible(i.tel), i.accompagne ? "oui" : "non", heure(i.cree_le)]));
+    return "data:text/csv;charset=utf-8,﻿" + encodeURIComponent(lignes.map((l) => l.map(cell).join(";")).join("\r\n"));
+  }
+
+  function afficher(d) {
+    const { capacite, restantes } = d.places, pris = capacite - restantes;
+    $("jauge").style.width = (pris / capacite * 100) + "%";
+    $("chiffres").textContent = pris + " personne" + (pris > 1 ? "s" : "") + " sur " + capacite
+      + " · " + d.invites.length + " inscription" + (d.invites.length > 1 ? "s" : "") + " · " + restantes + " place" + (restantes > 1 ? "s" : "") + " libre" + (restantes > 1 ? "s" : "");
+    $("resume").hidden = false;
+    const ol = $("liste"); ol.replaceChildren();
+    if (!d.invites.length) { const li = document.createElement("li"); li.className = "vide"; li.textContent = "Personne pour l'instant."; ol.append(li); }
+    d.invites.forEach((i, n) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="n"></span><span class="qui"><b></b><small></small></span><a class="tel"></a>';
+      li.querySelector(".n").textContent = n + 1;
+      li.querySelector("b").textContent = i.prenom + " " + i.nom;
+      li.querySelector("small").textContent = heure(i.cree_le);
+      const a = li.querySelector(".tel"); a.href = "tel:" + i.tel; a.textContent = telLisible(i.tel);
+      if (i.accompagne) { const s = document.createElement("span"); s.className = "plus"; s.textContent = "+1"; li.querySelector(".qui").after(s); }
+      ol.append(li);
+    });
+    $("exporter").href = csv(d.invites);
+    $("acces").hidden = true; $("contenu").hidden = false;
+  }
+
+  async function ouvrir(code) {
+    $("msg").textContent = "";
+    try {
+      const d = await api.liste(code);
+      if (!d.ok) { $("msg").textContent = "Code incorrect."; localStorage.removeItem(MEMO); $("acces").hidden = false; return; }
+      localStorage.setItem(MEMO, code); afficher(d);
+    } catch { $("msg").textContent = "Connexion impossible, réessayez."; }
+  }
+
+  $("acces").addEventListener("submit", (e) => { e.preventDefault(); ouvrir($("code").value.trim()); });
+  $("rafraichir").addEventListener("click", () => ouvrir(localStorage.getItem(MEMO) || ""));
+  const memo = localStorage.getItem(MEMO);
+  if (memo) ouvrir(memo);
+})();
+</script>
+</body>
+</html>
