@@ -1,0 +1,44 @@
+---
+// Les services en détail : Stratégie, Création, Développement (refonte du 20.12.2026). Aucun prix.
+import Studio from '../layouts/Studio.astro';
+import { SERVICES } from '../data/services.js';
+const title = 'Services · Stratégie, création, développement · Nouvelle Ardoise';
+const description = 'Stratégie, création et développement : ce que Nouvelle Ardoise fait pour lancer ou relancer une marque, un lieu ou un événement en Suisse romande.';
+const ld = SERVICES.map((s) => ({ '@type': 'Service', name: s.nom, description: s.detail, provider: { '@id': 'https://nouvelleardoise.ch/#agence' }, areaServed: 'Suisse romande' }));
+---
+<Studio title={title} description={description} page="services" ld={ld}>
+  <header class="sv-tete cadre">
+    <p class="surtitre">Services</p>
+    <h1>Trois métiers, une seule équipe.</h1>
+    <p>On peut tout prendre, du nom au jour de l’ouverture. Ou seulement ce qui manque.</p>
+  </header>
+  {SERVICES.map((s, i) => (
+    <section class="sv cadre" id={s.id} aria-labelledby={'t-' + s.id} data-apparait>
+      <span class="sv__n">0{i + 1}</span>
+      <div>
+        <h2 id={'t-' + s.id}>{s.nom}</h2>
+        <p class="sv__phrase">{s.phrase}</p>
+        <p class="sv__detail">{s.detail}</p>
+      </div>
+      <ul>{s.points.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  ))}
+  <section class="sv-preuve cadre">
+    <p>Tout ça, on l’a fait cette année pour <a href="/projets/atelier-paris-burger/">Atelier Paris Burger</a> et pour notre propre marque, <a href="/projets/pasta-mo/">Pasta Mo’</a>.</p>
+  </section>
+</Studio>
+<style>
+  .sv-tete { padding: clamp(36px, 7vw, 96px) 0 clamp(28px, 4vw, 56px); }
+  .sv-tete h1 { font-size: var(--t-xxl); letter-spacing: -.05em; line-height: .96; margin: 18px 0 22px; max-width: 14ch; }
+  .sv-tete p:last-child { font-size: var(--t-l); color: var(--gris); max-width: 40ch; }
+  .sv { display: grid; grid-template-columns: 80px 1.4fr 1fr; gap: 20px 40px; padding: 40px 0; border-top: 1px solid var(--trait); }
+  .sv__n { font-size: var(--t-xs); font-weight: 600; letter-spacing: .12em; color: #A9341A; padding-top: .9em; }
+  .sv h2 { font-size: var(--t-xl); margin-bottom: 14px; }
+  .sv__phrase { font-size: var(--t-l); margin-bottom: 12px; }
+  .sv__detail { color: var(--gris); max-width: 52ch; }
+  .sv ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; align-content: start; padding-top: .6em; }
+  .sv li { padding-bottom: 10px; border-bottom: 1px solid var(--papier-2); }
+  .sv-preuve { padding-top: 48px; border-top: 1px solid var(--trait); }
+  .sv-preuve p { font-size: var(--t-l); max-width: 44ch; }
+  @media (max-width: 760px) { .sv { grid-template-columns: 1fr; } }
+</style>
