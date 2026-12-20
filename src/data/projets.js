@@ -30,7 +30,7 @@ export const PROJETS = [
     une: apbUne,
     couverture: apbCouverture, couvertureAlt: 'Un burger croustillant d’Atelier Paris Burger et ses frites, sur un plat en métal posé sur le bois du comptoir',
     defi: 'Atelier Paris Burger arrivait à Genève avec un geste que personne ne connaissait ici : tremper son burger dans une sauce chaude. Personne ne pouvait encore le goûter. Il fallait donc le faire voir, le faire raconter par d’autres, puis faire venir les gens le jour de l’ouverture.',
-    banniere: { fond: '#490917', accent: '#D99125', logo: '/projets/logos/apb.svg', video: '/projets/video/apb-banniere.mp4', poster: '/projets/video/apb-banniere.jpg', image: apbTrempage },
+    banniere: { fond: '#490917', accent: '#D99125', logo: '/projets/logos/apb.svg', video: '/projets/video/apb-banniere.mp4', poster: '/projets/video/apb-banniere.jpg', image: apbTrempage, cadrage: '50% 18%' },
     chiffres: [
       { valeur: '17.12', libelle: 'soirée de pré-ouverture' },
       { valeur: '30', libelle: 'places à la soirée, sur invitation' },
@@ -38,7 +38,7 @@ export const PROJETS = [
       { valeur: '100', libelle: 'burgers réservés aux inscrits le jour J' },
     ],
     chapitres: [
-      { titre: 'La stratégie de lancement', texte: 'Un seul geste au centre de tout : tremper son burger dans la sauce Café de Paris. C’est la première image de chaque réel, de chaque post et de la carte. On comprend le concept en une seconde, sans texte.', media: { type: 'image', src: apbTrempage, alt: 'Une moitié de burger trempée dans la sauce Café de Paris, à côté des frites, sur un plat en métal' } },
+      { titre: 'La stratégie de lancement', texte: 'Un seul geste au centre de tout : tremper son burger dans la sauce Café de Paris. C’est la première image de chaque réel, de chaque post et de la carte. On comprend le concept en une seconde, sans texte.', media: { type: 'image', src: apbTrempage, alt: 'Les deux moitiés d’un cheeseburger posées dans la sauce Café de Paris, à côté des frites, sur un plat en métal' } },
       { titre: 'Le shooting', texte: 'Une journée dans le restaurant avec un photographe, un vidéaste et un drone au-dessus du Jet d’eau. Des photos pour la carte, le site et la livraison, et des heures de vidéo verticale pour les réseaux.', media: { type: 'image', src: apbCroustillant, alt: 'Un burger au poulet croustillant d’Atelier Paris Burger, salade et frites' } },
       { titre: 'Les réels', texte: 'Des réels courts et rythmés, montés avec les vrais sons de la cuisine : le couteau, la sauce, la plancha. En français pour Genève, en espagnol pour Madrid.', media: { type: 'video', src: '/projets/video/apb-reel.mp4', poster: '/projets/video/apb-reel.jpg', alt: 'Réel Atelier Paris Burger : la sauce versée, le burger coupé puis trempé' } },
       { titre: 'Les créateurs invités', texte: 'Une liste de créateurs food à Genève et à Madrid, contactés un par un et suivis dans un tableau partagé avec le client. Ils ont été invités à goûter avant tout le monde.', media: { type: 'image', src: apbDevanture, alt: 'L’entrée décorée d’Atelier Paris Burger le soir de la pré-ouverture, avec le logo sur la vitrine' } },

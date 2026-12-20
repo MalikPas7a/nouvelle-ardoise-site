@@ -18,7 +18,7 @@ const Titre = titre;
     {lien && <span class="banniere__cta">Voir l’étude de cas <span aria-hidden="true">→</span></span>}
   </div>
   <div class="banniere__visuel">
-    <Image class="banniere__photo" src={b.image} alt="" widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+    <Image class="banniere__photo" style={b.cadrage ? `object-position:${b.cadrage}` : undefined} src={b.image} alt="" widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
   </div>
 </Tag>
 
