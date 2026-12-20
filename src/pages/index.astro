@@ -68,6 +68,15 @@ const LIEUX = ['Genève', 'Jet d’eau', 'Meyrin Run', 'Corrida de Neuchâtel', 
         <h2 id="t-terrain">Tourné sur le terrain.</h2>
         <p>Pas de banque d’images. On filme les vrais plats, les vrais lieux, les vrais services, puis on monte des réels avec leurs propres sons.</p>
       </div>
+      <div class="terrain__impact" data-apparait>
+        <p class="terrain__impact-titre"><strong>Près d’1 million</strong><span>de vues cumulées sur TikTok, Instagram et Facebook pour le lancement d’Atelier Paris Burger, chez trois créateurs genevois.</span></p>
+        <ul class="terrain__impact-detail">
+          <li><b>277 000</b> vues pour la seule vidéo de Mike in Geneva</li>
+          <li><b>7 100</b> j’aime</li>
+          <li><b>2 400</b> partages sur TikTok</li>
+          <li><b>1 700</b> enregistrements</li>
+        </ul>
+      </div>
       <div class="terrain__reels">
         {REELS.map((r) => (
           <figure class="reel" data-apparait>
@@ -229,6 +238,13 @@ const LIEUX = ['Genève', 'Jet d’eau', 'Meyrin Run', 'Corrida de Neuchâtel', 
   .terrain__tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
   .terrain__tete h2 { font-size: var(--t-xl); }
   .terrain__tete p { color: #B9B6AE; max-width: 44ch; }
+  .terrain__impact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: clamp(20px, 3vw, 32px) 0; margin-bottom: clamp(32px, 5vw, 56px); border-top: 1px solid #3A4147; border-bottom: 1px solid #3A4147; }
+  .terrain__impact { display: block; }
+  .terrain__impact-titre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 0; }
+  .terrain__impact-detail { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 20px 0 0; padding: 0; color: #C7C3BA; font-size: var(--t-s, .95rem); }
+  .terrain__impact-detail b { color: #F4F1EA; font-weight: 650; font-variant-numeric: tabular-nums; margin-right: .3em; }
+  .terrain__impact strong { font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; color: var(--orange); }
+  .terrain__impact span { color: #C7C3BA; max-width: 40ch; font-size: var(--t-l); line-height: 1.35; }
   .terrain__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
   .reel { margin: 0; display: grid; gap: 14px; }
   .reel:nth-child(2) { margin-top: clamp(32px, 6vw, 96px); }
