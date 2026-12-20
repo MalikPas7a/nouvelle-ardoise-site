@@ -1,7 +1,6 @@
 ---
-// Bannière d'un projet : couleur et logo de la marque, phrase, métiers, vraie photo et réel en boucle (sans son).
+// Bannière d'un projet : couleur et logo de la marque, phrase, métiers, vraie photo du produit (pas de téléphone : choix de Malik 20.12).
 // Sert à l'accueil (lien vers l'étude de cas), en haut de l'étude de cas (titre h1, sans lien) et en « projet suivant ».
-// La vidéo ne joue que visible à l'écran, et jamais sous « mouvement réduit » (script dans Studio.astro).
 import { Image } from 'astro:assets';
 
 interface Props { p: any; titre?: 'h1' | 'h2' | 'h3'; lien?: boolean; eager?: boolean }
@@ -20,11 +19,6 @@ const Titre = titre;
   </div>
   <div class="banniere__visuel">
     <Image class="banniere__photo" src={b.image} alt="" widths={[600, 900, 1300]} sizes="(max-width: 860px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
-    <div class="telephone">
-      <video data-boucle muted loop playsinline preload="none" poster={b.poster} aria-label={`Réel ${p.client}`}>
-        <source src={b.video} type="video/mp4" />
-      </video>
-    </div>
   </div>
 </Tag>
 
@@ -41,17 +35,13 @@ const Titre = titre;
   .banniere__visuel { position: relative; overflow: hidden; display: grid; place-items: center; }
   .banniere__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); z-index: -1; }
   .banniere__visuel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--fond) 0%, transparent 35%); z-index: -1; }
-  .telephone { width: clamp(150px, 15vw, 214px); aspect-ratio: 9 / 16; border-radius: 26px; border: 5px solid #0E0F10; background: #0E0F10; overflow: hidden; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); transform: rotate(-3deg); transition: transform .8s var(--ease); }
-  .telephone video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .banniere--lien:hover .banniere__photo { transform: scale(1.04); }
-  .banniere--lien:hover .telephone { transform: rotate(0deg) translateY(-6px); }
   .banniere--lien:hover .banniere__cta span { transform: translateX(4px); }
   .banniere--lien:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
   @media (max-width: 860px) {
     .banniere { grid-template-columns: 1fr; min-height: 0; }
     .banniere__visuel { order: -1; aspect-ratio: 4 / 3; }
     .banniere__visuel::after { background: linear-gradient(0deg, var(--fond) 0%, transparent 40%); }
-    .telephone { width: 38%; }
-  }
-  @media (prefers-reduced-motion: reduce) { .banniere__photo, .telephone, .banniere__cta span { transition: none; } }
+    }
+  @media (prefers-reduced-motion: reduce) { .banniere__photo, .banniere__cta span { transition: none; } }
 </style>
