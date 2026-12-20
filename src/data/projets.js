@@ -18,7 +18,7 @@ export const PROJETS = [
   {
     id: 'atelier-paris-burger', lien: '/projets/atelier-paris-burger/',
     client: 'Atelier Paris Burger', lieu: 'Genève', annee: '2026',
-    phrase: 'Ouvrir un concept parisien à Genève.',
+    phrase: 'Lancer une nouvelle enseigne à Genève.',
     resume: 'Un burger qu’on trempe dans la sauce Café de Paris. On a bâti le lancement autour de ce geste : des réels, des créateurs invités, une soirée de pré-ouverture, puis l’ouverture.',
     etiquettes: ['Stratégie', 'Photo et vidéo', 'Réels', 'Influence', 'Événement'],
     une: apbMainGantee,
