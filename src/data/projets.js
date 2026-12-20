@@ -10,6 +10,7 @@ import apbUne from '../assets/projets/apb-une.jpg';
 import apbSalle from '../assets/projets/apb-salle.jpg';
 import pmEnseigne from '../assets/projets/pm-enseigne.jpg';
 import pmSauce from '../assets/projets/pm-sauce.jpg';
+import pmBox from '../assets/projets/pm-box-bolo.jpg';
 import pmService from '../assets/projets/pm-service.jpg';
 import apbTrempage from '../assets/projets/apb-sauce-trempage.jpg';
 import apbInvitation from '../assets/projets/apb-invitation.jpg';
@@ -53,10 +54,10 @@ export const PROJETS = [
     phrase: 'Une marque qu’on fait tourner nous-mêmes.',
     resume: 'Des pâtes fraîches servies en bol, sur les courses, les fêtes et en entreprise. On a tout construit, et on la vend chaque semaine : c’est notre laboratoire.',
     etiquettes: ['Identité', 'Stand', 'Commande en ligne', 'Traiteur', 'Réels'],
-    une: pmSauce,
+    une: pmBox,
     couverture: pmEnseigne, couvertureAlt: 'L’enseigne lumineuse Pasta Mo’ sous la tente du stand, le soir',
     defi: 'Créer de zéro une marque de street food italienne capable de servir des centaines de personnes en une soirée, et de vendre aussi le reste de la semaine.',
-    banniere: { fond: '#17120E', accent: '#E8B04B', logo: '/projets/logos/pasta-mo.svg', video: '/projets/video/pm-banniere.mp4', poster: '/projets/video/pm-banniere.jpg', image: pmSauce },
+    banniere: { fond: '#17120E', accent: '#E8B04B', logo: '/projets/logos/pasta-mo.svg', video: '/projets/video/pm-banniere.mp4', poster: '/projets/video/pm-banniere.jpg', image: pmBox, cadrage: '50% 45%' },
     chiffres: [
       { valeur: '3', libelle: 'grands rendez-vous cet hiver' },
       { valeur: '80', libelle: 'messages de prospection ciblée par jour' },
