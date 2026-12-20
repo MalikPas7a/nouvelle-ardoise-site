@@ -2,12 +2,13 @@
 // Uniquement des faits vérifiés et de vraies photos : tournage du 17.12 pour APB (aucune image générée), Roméo pour Pasta Mo'.
 // APB : à publier seulement avec l'accord écrit de Tony ; chiffres de l'ouverture à ajouter quand il les donne.
 // Pasta Mo' : aucune photo de Morgane.
-import apbBurgerSauce from '../assets/projets/apb-burger-sauce.jpg';
+import apbCouverture from '../assets/projets/apb-burger-couverture.jpg';
+import apbCroustillant from '../assets/projets/apb-burger-croustillant.jpg';
+import apbTable from '../assets/projets/apb-burger-table.jpg';
+import apbDevanture from '../assets/projets/apb-devanture-logo.jpg';
+import apbUne from '../assets/projets/apb-une.jpg';
 import apbMainGantee from '../assets/projets/apb-main-gantee.jpg';
 import apbSalle from '../assets/projets/apb-salle.jpg';
-import apbJetDeau from '../assets/projets/apb-jet-d-eau.jpg';
-import apbTrempageReel from '../assets/projets/apb-trempage-reel.jpg';
-import apbSauce from '../assets/projets/apb-sauce.jpg';
 import pmEnseigne from '../assets/projets/pm-enseigne.jpg';
 import pmSauce from '../assets/projets/pm-sauce.jpg';
 import pmPesto from '../assets/projets/pm-pesto.jpg';
@@ -21,8 +22,8 @@ export const PROJETS = [
     phrase: 'Lancer une nouvelle enseigne à Genève.',
     resume: 'Un burger qu’on trempe dans la sauce Café de Paris. On a bâti le lancement autour de ce geste : des réels, des créateurs invités, une soirée de pré-ouverture, puis l’ouverture.',
     etiquettes: ['Stratégie', 'Photo et vidéo', 'Réels', 'Influence', 'Événement'],
-    une: apbMainGantee,
-    couverture: apbBurgerSauce, couvertureAlt: 'Le burger Atelier Paris Burger coupé en deux, posé dans la sauce Café de Paris avec ses frites',
+    une: apbUne,
+    couverture: apbCouverture, couvertureAlt: 'Un burger croustillant d’Atelier Paris Burger et ses frites, sur un plat en métal posé sur le bois du comptoir',
     defi: 'Atelier Paris Burger arrivait à Genève avec un geste que personne ne connaissait ici : tremper son burger dans une sauce chaude. Personne ne pouvait encore le goûter. Il fallait donc le faire voir, le faire raconter par d’autres, puis faire venir les gens le jour de l’ouverture.',
     titreFait: 'La stratégie',
     fait: [
@@ -32,13 +33,13 @@ export const PROJETS = [
       { titre: 'La soirée de pré-ouverture', texte: 'Le jeudi 17 décembre au soir : 30 places, une page d’invitation avec inscription, les créateurs et les proches du restaurant. Le tournage s’est fait le jour même, dans la salle prête.' },
       { titre: 'L’ouverture', texte: 'Le samedi 19 décembre : 100 burgers réservés aux inscrits, qui montrent le QR code reçu par e-mail. Les autres découvrent le menu signature.' },
     ],
-    resultat: 'Pré-ouverture le jeudi 17 décembre, ouverture officielle le samedi 19 décembre 2026. Toutes les images de cette page viennent du tournage réel.',
+    resultat: 'Pré-ouverture le jeudi 17 décembre, ouverture officielle le samedi 19 décembre 2026. Toutes les photos de cette page viennent du shooting réel du restaurant.',
     galerie: [
-      { src: apbTrempageReel, alt: 'Une main sort une moitié de burger nappée de sauce Café de Paris' },
+      { src: apbCroustillant, alt: 'Un burger au poulet croustillant d’Atelier Paris Burger, salade et frites' },
+      { src: apbDevanture, alt: 'L’entrée décorée d’Atelier Paris Burger le soir de la pré-ouverture, avec le logo sur la vitrine' },
+      { src: apbMainGantee, alt: 'Une main gantée pose les deux moitiés du burger dans la sauce Café de Paris', large: true },
+      { src: apbTable, alt: 'Un cheeseburger aux jalapeños et ses frites servi à table' },
       { src: apbSalle, alt: 'La salle d’Atelier Paris Burger prête pour la pré-ouverture, tables en bois et chaises en métal' },
-      { src: apbMainGantee, alt: 'Une main gantée pose les deux moitiés du burger dans la sauce', large: true },
-      { src: apbSauce, alt: 'La sauce Café de Paris versée dans une saucière en métal' },
-      { src: apbJetDeau, alt: 'Le Jet d’eau de Genève filmé au drone, au-dessus de la rade' },
     ],
   },
   {
