@@ -58,7 +58,6 @@ export const PROJETS = [
     defi: 'Créer de zéro une marque de street food italienne capable de servir des centaines de personnes en une soirée, et de vendre aussi le reste de la semaine.',
     banniere: { fond: '#17120E', accent: '#E8B04B', logo: '/projets/logos/pasta-mo.svg', video: '/projets/video/pm-banniere.mp4', poster: '/projets/video/pm-banniere.jpg', image: pmSauce },
     chiffres: [
-      { valeur: '300', libelle: 'box servies à la Meyrin Run' },
       { valeur: '3', libelle: 'grands rendez-vous cet hiver' },
       { valeur: '80', libelle: 'messages de prospection ciblée par jour' },
       { valeur: '1', libelle: 'appli de commande, sur place et livrée le soir' },
@@ -71,6 +70,6 @@ export const PROJETS = [
       { titre: 'La prospection ciblée', texte: 'Des entreprises, des clubs et des organisateurs d’événements de Suisse romande, choisis un par un : jusqu’à 80 messages personnalisés par jour, puis des relances. Le but : remplir l’agenda du stand et les commandes traiteur.', media: { type: 'image', src: pmService, alt: 'Le service des pâtes dans les bols, au stand' } },
       { titre: 'Les événements', texte: 'La Meyrin Run, la Corrida de Neuchâtel, le traiteur de la CCIG : à chaque fois le stand, l’équipe, les annonces et les réels.', media: { type: 'video', src: '/projets/video/pm-pesto.mp4', poster: '/projets/video/pm-pesto.jpg', alt: 'Réel Pasta Mo’ : un bol de pâtes au pesto' } },
     ],
-    resultat: '300 box préparées pour la Meyrin Run. Ce qui marche sur Pasta Mo’, on le propose ensuite à nos clients.',
+    resultat: 'Une marque partie de zéro, présente sur les courses, en entreprise et en livraison. Ce qui marche sur Pasta Mo’, on le propose ensuite à nos clients.',
   },
 ];

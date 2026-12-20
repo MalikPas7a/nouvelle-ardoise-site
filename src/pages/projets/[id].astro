@@ -81,7 +81,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .cas-haut { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: 18px; }
   .cas-haut .surtitre a { text-decoration: none; }
 
-  .cas-chiffres { list-style: none; padding: clamp(36px, 5vw, 64px) 0; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-bottom: 1px solid var(--trait); }
+  .cas-chiffres { list-style: none; padding: clamp(36px, 5vw, 64px) 0; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; border-bottom: 1px solid var(--trait); }
   .cas-chiffres li { display: grid; gap: 6px; align-content: start; }
   .cas-chiffres__valeur { font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; color: var(--fond); }
   .cas-chiffres__libelle { color: var(--gris); font-size: var(--t-s); max-width: 22ch; }
