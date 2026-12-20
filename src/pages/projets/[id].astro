@@ -27,7 +27,7 @@ const description = `${p.client}, ${p.lieu} : ${p.phrase.toLowerCase().replace(/
       <p class="cas-grand">{p.defi}</p>
     </section>
     <section class="cas-bloc cadre" aria-labelledby="t-fait">
-      <h2 id="t-fait">Ce qu’on a fait</h2>
+      <h2 id="t-fait">{p.titreFait ?? 'Ce qu’on a fait'}</h2>
       <div class="cas-fait">
         {p.fait.map((f) => <div data-apparait><h3>{f.titre}</h3><p>{f.texte}</p></div>)}
       </div>
