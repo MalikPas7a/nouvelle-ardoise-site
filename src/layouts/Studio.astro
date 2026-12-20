@@ -105,6 +105,15 @@ const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     }), { rootMargin: '0px 0px -12% 0px' });
     blocs.forEach((b) => io.observe(b));
   }
+  // Réels en boucle (sans son) : ils ne jouent que visibles, et restent sur leur image fixe sous « mouvement réduit ».
+  const boucles = document.querySelectorAll('video[data-boucle]');
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    const iov = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.25 });
+    boucles.forEach((v) => iov.observe(v));
+  }
 </script>
 <style is:global>
   :root {

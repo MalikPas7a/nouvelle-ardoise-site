@@ -7,13 +7,18 @@ import apbCroustillant from '../assets/projets/apb-burger-croustillant.jpg';
 import apbTable from '../assets/projets/apb-burger-table.jpg';
 import apbDevanture from '../assets/projets/apb-devanture-logo.jpg';
 import apbUne from '../assets/projets/apb-une.jpg';
-import apbMainGantee from '../assets/projets/apb-main-gantee.jpg';
 import apbSalle from '../assets/projets/apb-salle.jpg';
 import pmEnseigne from '../assets/projets/pm-enseigne.jpg';
 import pmSauce from '../assets/projets/pm-sauce.jpg';
-import pmPesto from '../assets/projets/pm-pesto.jpg';
 import pmService from '../assets/projets/pm-service.jpg';
-import pmCuisson from '../assets/projets/pm-cuisson.jpg';
+import apbTrempage from '../assets/projets/apb-sauce-trempage.jpg';
+import apbInvitation from '../assets/projets/apb-invitation.jpg';
+import pmNeon from '../assets/projets/pm-neon-service.jpg';
+import pmQr from '../assets/projets/pm-qr-menu.jpg';
+import pmStand from '../assets/projets/pm-stand-nuit.jpg';
+
+// banniere : la bande de l'accueil et du haut de l'étude de cas (couleur de la marque, logo, vidéo réelle en boucle, sans son).
+// chapitres : l'histoire du projet, un temps par chapitre, chacun avec une vraie image, une vidéo ou une capture.
 
 export const PROJETS = [
   {
@@ -25,22 +30,22 @@ export const PROJETS = [
     une: apbUne,
     couverture: apbCouverture, couvertureAlt: 'Un burger croustillant d’Atelier Paris Burger et ses frites, sur un plat en métal posé sur le bois du comptoir',
     defi: 'Atelier Paris Burger arrivait à Genève avec un geste que personne ne connaissait ici : tremper son burger dans une sauce chaude. Personne ne pouvait encore le goûter. Il fallait donc le faire voir, le faire raconter par d’autres, puis faire venir les gens le jour de l’ouverture.',
-    titreFait: 'La stratégie',
-    fait: [
-      { titre: 'Un geste au centre', texte: 'Toute la communication part du trempage. C’est la première image de chaque réel, de chaque post et de la carte : on comprend le concept en une seconde, sans texte.' },
-      { titre: 'Des réels tournés sur place', texte: 'Un tournage dans le restaurant, en vidéo verticale et en photo, plus un vol de drone au-dessus du Jet d’eau. De là sont sortis les réels d’annonce, en français pour Genève et en espagnol pour Madrid.' },
-      { titre: 'Les créateurs invités', texte: 'Une liste de créateurs food à Genève et à Madrid, contactés un par un et suivis dans un tableau partagé avec le client. Ils ont été invités à goûter avant tout le monde.' },
-      { titre: 'La soirée de pré-ouverture', texte: 'Le jeudi 17 décembre au soir : 30 places, une page d’invitation avec inscription, les créateurs et les proches du restaurant. Le tournage s’est fait le jour même, dans la salle prête.' },
-      { titre: 'L’ouverture', texte: 'Le samedi 19 décembre : 100 burgers réservés aux inscrits, qui montrent le QR code reçu par e-mail. Les autres découvrent le menu signature.' },
+    banniere: { fond: '#490917', accent: '#D99125', logo: '/projets/logos/apb.svg', video: '/projets/video/apb-banniere.mp4', poster: '/projets/video/apb-banniere.jpg', image: apbTrempage },
+    chiffres: [
+      { valeur: '17.12', libelle: 'soirée de pré-ouverture' },
+      { valeur: '30', libelle: 'places à la soirée, sur invitation' },
+      { valeur: '2', libelle: 'langues de réels : Genève et Madrid' },
+      { valeur: '100', libelle: 'burgers réservés aux inscrits le jour J' },
     ],
-    resultat: 'Pré-ouverture le jeudi 17 décembre, ouverture officielle le samedi 19 décembre 2026. Toutes les photos de cette page viennent du shooting réel du restaurant.',
-    galerie: [
-      { src: apbCroustillant, alt: 'Un burger au poulet croustillant d’Atelier Paris Burger, salade et frites' },
-      { src: apbDevanture, alt: 'L’entrée décorée d’Atelier Paris Burger le soir de la pré-ouverture, avec le logo sur la vitrine' },
-      { src: apbMainGantee, alt: 'Une main gantée pose les deux moitiés du burger dans la sauce Café de Paris', large: true },
-      { src: apbTable, alt: 'Un cheeseburger aux jalapeños et ses frites servi à table' },
-      { src: apbSalle, alt: 'La salle d’Atelier Paris Burger prête pour la pré-ouverture, tables en bois et chaises en métal' },
+    chapitres: [
+      { titre: 'La stratégie de lancement', texte: 'Un seul geste au centre de tout : tremper son burger dans la sauce Café de Paris. C’est la première image de chaque réel, de chaque post et de la carte. On comprend le concept en une seconde, sans texte.', media: { type: 'image', src: apbTrempage, alt: 'Une moitié de burger trempée dans la sauce Café de Paris, à côté des frites, sur un plat en métal' } },
+      { titre: 'Le shooting', texte: 'Une journée dans le restaurant avec un photographe, un vidéaste et un drone au-dessus du Jet d’eau. Des photos pour la carte, le site et la livraison, et des heures de vidéo verticale pour les réseaux.', media: { type: 'image', src: apbCroustillant, alt: 'Un burger au poulet croustillant d’Atelier Paris Burger, salade et frites' } },
+      { titre: 'Les réels', texte: 'Des réels courts et rythmés, montés avec les vrais sons de la cuisine : le couteau, la sauce, la plancha. En français pour Genève, en espagnol pour Madrid.', media: { type: 'video', src: '/projets/video/apb-reel.mp4', poster: '/projets/video/apb-reel.jpg', alt: 'Réel Atelier Paris Burger : la sauce versée, le burger coupé puis trempé' } },
+      { titre: 'Les créateurs invités', texte: 'Une liste de créateurs food à Genève et à Madrid, contactés un par un et suivis dans un tableau partagé avec le client. Ils ont été invités à goûter avant tout le monde.', media: { type: 'image', src: apbDevanture, alt: 'L’entrée décorée d’Atelier Paris Burger le soir de la pré-ouverture, avec le logo sur la vitrine' } },
+      { titre: 'La soirée de pré-ouverture', texte: 'Le jeudi 17 décembre au soir : une page d’invitation aux couleurs de la marque, 30 places, une inscription en trente secondes et une confirmation immédiate. Les créateurs et les proches du restaurant ont goûté en premier.', media: { type: 'ecran', src: apbInvitation, alt: 'La page d’invitation à la soirée de pré-ouverture sur iPhone, avec le formulaire d’inscription' } },
+      { titre: 'L’ouverture', texte: 'Le samedi 19 décembre : 100 burgers réservés aux inscrits, qui montrent le QR code reçu par e-mail. Les autres découvrent le menu signature.', media: { type: 'image', src: apbSalle, alt: 'La salle d’Atelier Paris Burger prête pour l’ouverture, tables en bois et chaises en métal' } },
     ],
+    resultat: 'Une enseigne inconnue à Genève, lancée de A à Z : pré-ouverture le jeudi 17 décembre, ouverture officielle le samedi 19 décembre 2026. Toutes les images de cette page viennent du shooting réel du restaurant.',
   },
   {
     id: 'pasta-mo', lien: '/projets/pasta-mo/',
@@ -51,18 +56,21 @@ export const PROJETS = [
     une: pmSauce,
     couverture: pmEnseigne, couvertureAlt: 'L’enseigne lumineuse Pasta Mo’ sous la tente du stand, le soir',
     defi: 'Créer de zéro une marque de street food italienne capable de servir des centaines de personnes en une soirée, et de vendre aussi le reste de la semaine.',
-    fait: [
-      { titre: 'La marque', texte: 'Le logo, les bols, la tente et l’enseigne lumineuse, les affiches et les menus.' },
-      { titre: 'La vente', texte: 'L’appli de commande sur place avec QR code, la livraison du soir, la page traiteur pour les entreprises.' },
-      { titre: 'Les événements', texte: 'Meyrin Run, Corrida de Neuchâtel, traiteur de la CCIG : le stand, les réels et les annonces de chaque présence.' },
+    banniere: { fond: '#17120E', accent: '#E8B04B', logo: '/projets/logos/pasta-mo.svg', video: '/projets/video/pm-banniere.mp4', poster: '/projets/video/pm-banniere.jpg', image: pmSauce },
+    chiffres: [
+      { valeur: '300', libelle: 'box servies à la Meyrin Run' },
+      { valeur: '3', libelle: 'grands rendez-vous cet hiver' },
+      { valeur: '80', libelle: 'messages de prospection ciblée par jour' },
+      { valeur: '1', libelle: 'appli de commande, sur place et livrée le soir' },
+    ],
+    chapitres: [
+      { titre: 'La marque', texte: 'Le nom, le logo, les bols, la tente et l’enseigne lumineuse, les affiches et les menus. Une marque qu’on reconnaît de loin, le soir, au milieu d’une course.', media: { type: 'image', src: pmNeon, alt: 'L’enseigne lumineuse Pasta Mo’ au-dessus du service des pâtes' } },
+      { titre: 'Le stand', texte: 'Un stand pensé pour servir vite et beaucoup, de jour comme de nuit : des pâtes fraîches servies en bol, et un passage fluide de la commande au service.', media: { type: 'image', src: pmStand, alt: 'Le stand Pasta Mo’ éclairé, le soir d’une course' } },
+      { titre: 'Les réels', texte: 'Chaque présence est annoncée avant, puis racontée pendant, avec des réels tournés sur le stand : la cuisson, le service, la file qui avance.', media: { type: 'video', src: '/projets/video/pm-pince.mp4', poster: '/projets/video/pm-pince.jpg', alt: 'Réel Pasta Mo’ : les pâtes servies à la pince dans un bol' } },
+      { titre: 'La commande en ligne', texte: 'Un QR code sur le menu : on commande depuis son téléphone, sans attendre à la caisse. La même appli gère la livraison du soir et les commandes traiteur des entreprises.', media: { type: 'image', src: pmQr, alt: 'Le menu Pasta Mo’ affiché au stand avec le QR code de commande' } },
+      { titre: 'La prospection ciblée', texte: 'Des entreprises, des clubs et des organisateurs d’événements de Suisse romande, choisis un par un : jusqu’à 80 messages personnalisés par jour, puis des relances. Le but : remplir l’agenda du stand et les commandes traiteur.', media: { type: 'image', src: pmService, alt: 'Le service des pâtes dans les bols, au stand' } },
+      { titre: 'Les événements', texte: 'La Meyrin Run, la Corrida de Neuchâtel, le traiteur de la CCIG : à chaque fois le stand, l’équipe, les annonces et les réels.', media: { type: 'video', src: '/projets/video/pm-pesto.mp4', poster: '/projets/video/pm-pesto.jpg', alt: 'Réel Pasta Mo’ : un bol de pâtes au pesto' } },
     ],
     resultat: '300 box préparées pour la Meyrin Run. Ce qui marche sur Pasta Mo’, on le propose ensuite à nos clients.',
-    galerie: [
-      { src: pmSauce, alt: 'Les pâtes à la sauce tomate versées dans un bol Pasta Mo’' },
-      { src: pmPesto, alt: 'Un bol de pâtes au pesto Pasta Mo’ tenu à la main' },
-      { src: pmService, alt: 'Le service des pâtes dans les bols, au stand' },
-      { src: pmCuisson, alt: 'Les pâtes fraîches tout juste égouttées, dans la casserole' },
-      { src: pmEnseigne, alt: 'L’enseigne Pasta Mo’ allumée sous la tente' },
-    ],
   },
 ];

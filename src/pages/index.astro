@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import Studio from '../layouts/Studio.astro';
 import { PROJETS } from '../data/projets.js';
 import { SERVICES } from '../data/services.js';
+import BanniereProjet from '../components/studio/BanniereProjet.astro';
 
 const title = 'Nouvelle Ardoise · Agence créative à Genève et en Suisse romande';
 const description = 'Agence créative à Genève : stratégie, création et développement pour les marques, les lieux et les événements. On crée votre image, on la fait vendre.';
@@ -39,20 +40,7 @@ const METHODE = [
       <p>Deux marques lancées cette année. L’une pour un client, l’autre qu’on fait tourner nous-mêmes.</p>
     </div>
     <div class="projets__liste">
-      {PROJETS.map((p, i) => (
-        <a class:list={['carte', { 'carte--inverse': i % 2 }]} href={p.lien} data-apparait>
-          <div class="carte__image">
-            <Image src={p.couverture} alt={p.couvertureAlt} widths={[640, 960, 1400]} sizes="(max-width: 760px) 100vw, 62vw" loading="eager" />
-          </div>
-          <div class="carte__texte">
-            <p class="surtitre">{p.client} · {p.lieu} · {p.annee}</p>
-            <h3>{p.phrase}</h3>
-            <p>{p.resume}</p>
-            <ul class="etiquettes" aria-label="Ce qu’on a fait">{p.etiquettes.map((e) => <li>{e}</li>)}</ul>
-            <span class="lien-fleche">Voir le projet</span>
-          </div>
-        </a>
-      ))}
+      {PROJETS.map((p) => <div data-apparait><BanniereProjet p={p} /></div>)}
     </div>
   </section>
 
@@ -118,22 +106,7 @@ const METHODE = [
   .tete-section--clair p { color: #B9B6AE; }
   @media (max-width: 760px) { .tete-section { grid-template-columns: 1fr; } }
 
-  .projets__liste { display: grid; gap: clamp(40px, 6vw, 88px); }
-  .carte { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; text-decoration: none; }
-  .carte--inverse { grid-template-columns: 1fr 1.6fr; }
-  .carte--inverse .carte__image { order: 2; }
-  .carte__image { overflow: hidden; border-radius: 14px; background: var(--papier-2); aspect-ratio: 16 / 10; }
-  .carte__image :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-  .carte:hover .carte__image :global(img) { transform: scale(1.03); }
-  .carte__texte { display: grid; gap: 14px; justify-items: start; }
-  .carte h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
-  .carte__texte > p:not(.surtitre) { color: var(--gris); }
-  .etiquettes { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 6px; }
-  .etiquettes li { font-size: var(--t-xs); font-weight: 500; padding: 5px 11px; border: 1px solid var(--trait); border-radius: 999px; }
-  @media (max-width: 760px) {
-    .carte, .carte--inverse { grid-template-columns: 1fr; }
-    .carte--inverse .carte__image { order: 0; }
-  }
+  .projets__liste { display: grid; gap: clamp(20px, 3vw, 32px); }
 
   .services { margin-top: clamp(72px, 10vw, 136px); }
   .services__grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
