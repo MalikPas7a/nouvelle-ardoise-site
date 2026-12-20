@@ -32,6 +32,7 @@ export const PROJETS = [
     couverture: apbCouverture, couvertureAlt: 'Un burger croustillant d’Atelier Paris Burger et ses frites, sur un plat en métal posé sur le bois du comptoir',
     defi: 'Atelier Paris Burger arrivait à Genève avec un geste que personne ne connaissait ici : tremper son burger dans une sauce chaude. Personne ne pouvait encore le goûter. Il fallait donc le faire voir, le faire raconter par d’autres, puis faire venir les gens le jour de l’ouverture.',
     banniere: { fond: '#490917', accent: '#D99125', logo: '/projets/logos/apb.svg', video: '/projets/video/apb-banniere.mp4', poster: '/projets/video/apb-banniere.jpg', image: apbTrempage, cadrage: '50% 18%' },
+    enBref: 'Une soirée de pré-ouverture le <mark>jeudi 17.12</mark> pour <mark>30 invités</mark>, des réels en <mark>français et en espagnol</mark>, puis <mark>100 burgers</mark> réservés aux inscrits le jour de l’ouverture.',
     chiffres: [
       { valeur: '17.12', libelle: 'soirée de pré-ouverture' },
       { valeur: '30', libelle: 'places à la soirée, sur invitation' },
@@ -58,6 +59,7 @@ export const PROJETS = [
     couverture: pmEnseigne, couvertureAlt: 'L’enseigne lumineuse Pasta Mo’ sous la tente du stand, le soir',
     defi: 'Créer de zéro une marque de street food italienne capable de servir des centaines de personnes en une soirée, et de vendre aussi le reste de la semaine.',
     banniere: { fond: '#17120E', accent: '#E8B04B', logo: '/projets/logos/pasta-mo.svg', video: '/projets/video/pm-banniere.mp4', poster: '/projets/video/pm-banniere.jpg', image: pmBox, cadrage: '50% 45%' },
+    enBref: '<mark>Trois grands rendez-vous</mark> cet hiver, jusqu’à <mark>80 messages</mark> de prospection ciblée par jour, et <mark>une appli de commande</mark>, sur place et livrée le soir.',
     chiffres: [
       { valeur: '3', libelle: 'grands rendez-vous cet hiver' },
       { valeur: '80', libelle: 'messages de prospection ciblée par jour' },

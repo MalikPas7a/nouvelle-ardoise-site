@@ -8,14 +8,34 @@ import Studio from '../layouts/Studio.astro';
 import { PROJETS } from '../data/projets.js';
 import { SERVICES } from '../data/services.js';
 import BanniereProjet from '../components/studio/BanniereProjet.astro';
+import apbUne from '../assets/projets/apb-une.jpg';
+import apbDevanture from '../assets/projets/apb-devanture-logo.jpg';
+import pmTente from '../assets/projets/pm-tente.jpg';
+import pmBox from '../assets/projets/pm-box-bolo.jpg';
+import apbTrempage from '../assets/projets/apb-sauce-trempage.jpg';
 
 const title = 'Nouvelle Ardoise · Agence créative à Genève et en Suisse romande';
 const description = 'Agence créative à Genève : stratégie, création et développement pour les marques, les lieux et les événements. On crée votre image, on la fait vendre.';
+// La méthode n'est pas numérotée : chaque phrase a son geste (barrée, soulignée, qui monte), comme un coup d'éponge.
 const METHODE = [
-  { n: '01', titre: 'On efface.', texte: 'On regarde ce qui existe, ce qui marche et ce qui freine. On garde le vrai, on enlève le reste.' },
-  { n: '02', titre: 'On réécrit.', texte: 'Le nom, le signe, les images, les mots. Une idée claire, tenue partout : en ligne, sur place, sur l’emballage.' },
-  { n: '03', titre: 'On fait décoller.', texte: 'Le lancement, la commande en ligne, les réseaux, la prospection. Et on mesure ce qui fait vendre.' },
+  { geste: 'efface', avant: 'On ', mot: 'efface', apres: '.', texte: 'On regarde ce qui existe, ce qui marche et ce qui freine. On garde le vrai, on enlève le reste.' },
+  { geste: 'reecrit', avant: 'On ', mot: 'réécrit', apres: '.', texte: 'Le nom, le signe, les images, les mots. Une idée claire, tenue partout : en ligne, sur place, sur l’emballage.' },
+  { geste: 'decolle', avant: 'On fait ', mot: 'décoller', apres: '.', texte: 'Le lancement, la commande en ligne, les réseaux, la prospection. Et on mesure ce qui fait vendre.' },
 ];
+// Les photos de l'ouverture : vraies images uniquement, qui passent l'une après l'autre d'un coup d'éponge.
+const PLANCHE = [
+  { src: apbUne, legende: 'Atelier Paris Burger · Genève', lien: PROJETS[0].lien },
+  { src: pmTente, legende: 'Pasta Mo’ · le stand', lien: PROJETS[1].lien, cadrage: '28% 50%' },
+  { src: apbDevanture, legende: 'Atelier Paris Burger · la pré-ouverture', lien: PROJETS[0].lien },
+  { src: pmBox, legende: 'Pasta Mo’ · la box bolognaise', lien: PROJETS[1].lien },
+  { src: apbTrempage, legende: 'Atelier Paris Burger · la sauce Café de Paris', lien: PROJETS[0].lien },
+];
+const REELS = [
+  { src: '/projets/video/reel-apb.mp4', poster: '/projets/video/reel-apb.jpg', titre: 'Du Jet d’eau à la sauce', lieu: 'Atelier Paris Burger', alt: 'Vol de drone au-dessus du Jet d’eau, puis la plancha, la sauce versée et le burger trempé' },
+  { src: '/projets/video/reel-meyrin.mp4', poster: '/projets/video/reel-meyrin.jpg', titre: 'Le service, en vrai', lieu: 'Pasta Mo’ · Meyrin Run', alt: 'Les pâtes servies au stand Pasta Mo’ pendant la Meyrin Run : bolognaise, pesto, tiramisu' },
+  { src: '/projets/video/reel-lieux.mp4', poster: '/projets/video/reel-lieux.jpg', titre: 'Des lieux qu’on reconnaît', lieu: 'Stand, devanture, salle', alt: 'Le stand Pasta Mo’ le soir, l’entrée décorée d’Atelier Paris Burger, l’enseigne lumineuse et la salle' },
+];
+const LIEUX = ['Genève', 'Jet d’eau', 'Meyrin Run', 'Corrida de Neuchâtel', 'Madrid', 'Suisse romande'];
 ---
 <Studio title={title} description={description} page="accueil">
   <section class="une cadre">
@@ -28,9 +48,34 @@ const METHODE = [
         <a class="lien-fleche" href="#projets">Voir les projets</a>
       </div>
     </div>
-    <div class="une__images" aria-hidden="true">
-      <a href={PROJETS[0].lien} tabindex="-1" class="une__img une__img--a"><Image src={PROJETS[0].une} alt="" widths={[480, 760, 1100]} sizes="(max-width: 860px) 60vw, 34vw" loading="eager" fetchpriority="high" /></a>
-      <a href={PROJETS[1].lien} tabindex="-1" class="une__img une__img--b"><Image src={PROJETS[1].une} alt="" widths={[360, 560, 800]} sizes="(max-width: 860px) 40vw, 20vw" loading="eager" /></a>
+    <div class="planche" data-planche data-legendes={JSON.stringify(PLANCHE.map((x) => x.legende))}>
+      <div class="planche__cadre" aria-hidden="true">
+        {PLANCHE.map((x, i) => (
+          <a href={x.lien} tabindex="-1" class:list={['planche__img', { 'est-la': i === 0 }]}>
+            <Image src={x.src} alt="" style={x.cadrage ? `object-position:${x.cadrage}` : undefined} widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 42vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          </a>
+        ))}
+        <span class="planche__eponge"></span>
+      </div>
+      <p class="planche__legende" aria-live="off"><span class="planche__compteur" data-planche-legende>{PLANCHE[0].legende}</span></p>
+    </div>
+  </section>
+
+  <section class="terrain" aria-labelledby="t-terrain">
+    <div class="terrain__defile" aria-hidden="true"><div class="terrain__piste">{[0, 1].map(() => <span>{LIEUX.map((l) => <>{l}<i></i></>)}</span>)}</div></div>
+    <div class="cadre terrain__in">
+      <div class="terrain__tete">
+        <h2 id="t-terrain">Tourné sur le terrain.</h2>
+        <p>Pas de banque d’images. On filme les vrais plats, les vrais lieux, les vrais services, puis on monte des réels avec leurs propres sons.</p>
+      </div>
+      <div class="terrain__reels">
+        {REELS.map((r) => (
+          <figure class="reel" data-apparait>
+            <div class="reel__video"><video data-boucle muted loop playsinline preload="none" poster={r.poster} aria-label={r.alt}><source src={r.src} type="video/mp4" /></video></div>
+            <figcaption><strong>{r.titre}</strong><span>{r.lieu}</span></figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -67,11 +112,11 @@ const METHODE = [
         <h2 id="t-methode">La méthode</h2>
         <p>Le nom de l’agence est la méthode : une ardoise neuve, et un coup d’éponge pour repartir plus haut.</p>
       </div>
-      <ol class="methode__liste">
+      <ul class="methode__liste">
         {METHODE.map((m) => (
-          <li data-apparait><span class="methode__n">{m.n}</span><h3>{m.titre}</h3><p>{m.texte}</p></li>
+          <li class={`geste geste--${m.geste}`} data-apparait><h3>{m.avant}<span class="geste__mot">{m.mot}</span>{m.apres}</h3><p>{m.texte}</p></li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -82,21 +127,57 @@ const METHODE = [
   </section>
 </Studio>
 
+<script>
+  // Les photos de l'ouverture passent d'un coup d'éponge toutes les 3 s ; pause hors écran, rien sous « mouvement réduit ».
+  function planche() {
+    const p = document.querySelector('[data-planche]');
+    if (!p || p.dataset.pret || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    p.dataset.pret = '1';
+    const imgs = [...p.querySelectorAll('.planche__img')];
+    const eponge = p.querySelector('.planche__eponge');
+    const legende = p.querySelector('[data-planche-legende]');
+    const textes = JSON.parse(p.getAttribute('data-legendes') || '[]');
+    let i = 0, visible = true, t;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(p);
+    const suivant = () => {
+      if (!visible || document.hidden) return;
+      const avant = imgs[i]; i = (i + 1) % imgs.length; const apres = imgs[i];
+      eponge.classList.remove('passe'); void eponge.offsetWidth; eponge.classList.add('passe');
+      apres.classList.add('arrive');
+      legende.classList.add('change');
+      setTimeout(() => { legende.textContent = textes[i] || ''; legende.classList.remove('change'); }, 320);
+      setTimeout(() => { avant.classList.remove('est-la'); apres.classList.add('est-la'); apres.classList.remove('arrive'); }, 1150);
+    };
+    clearInterval(t); t = setInterval(suivant, 3000);
+    document.addEventListener('astro:before-swap', () => clearInterval(t), { once: true });
+  }
+  document.addEventListener('astro:page-load', planche);
+</script>
+
 <style>
   .une { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); padding: clamp(40px, 8vw, 112px) 0 clamp(56px, 8vw, 120px); }
   .une h1 { font-size: var(--t-xxl); letter-spacing: -.05em; line-height: .95; margin: 18px 0 26px; }
   .une__deux { color: var(--gris); }
   .une__sous { font-size: var(--t-l); line-height: 1.4; color: var(--gris); max-width: 32ch; }
   .une__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 36px; }
-  .une__images { position: relative; aspect-ratio: 1 / 1; }
-  .une__img { position: absolute; overflow: hidden; border-radius: 14px; background: var(--papier-2); }
-  .une__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .une__img--a { inset: 0 0 22% 0; }
-  .une__img--b { width: 42%; aspect-ratio: 4 / 5; left: -8%; bottom: 0; box-shadow: 0 0 0 6px var(--papier); }
+  .planche { display: grid; gap: 14px; }
+  .planche__cadre { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--ardoise); }
+  .planche__img { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); }
+  .planche__img.est-la { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); z-index: 1; }
+  .planche__img.arrive { z-index: 2; animation: essuie 1.1s var(--ease) both; }
+  .planche__img :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 4s linear; }
+  .planche__img.est-la :global(img), .planche__img.arrive :global(img) { transform: scale(1); }
+  .planche__eponge { position: absolute; z-index: 3; top: -10%; bottom: -10%; left: 0; width: 18%; background: var(--orange); transform: translateX(-260%) skewX(-16deg); opacity: 0; pointer-events: none; }
+  .planche__eponge.passe { animation: eponge 1.1s var(--ease) both; }
+  @keyframes essuie { from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); } }
+  @keyframes eponge { 0% { transform: translateX(-260%) skewX(-16deg); opacity: 1; } 99% { opacity: 1; } 100% { transform: translateX(720%) skewX(-16deg); opacity: 0; } }
+  .planche__legende { font-size: var(--t-s); font-weight: 500; color: var(--gris); display: flex; align-items: center; gap: 10px; min-height: 1.6em; }
+  .planche__legende::before { content: ''; width: 22px; height: 4px; background: var(--orange); transform: rotate(-20deg); border-radius: 2px; }
+  .planche__compteur { transition: opacity .3s; }
+  .planche__compteur.change { opacity: 0; }
   @media (max-width: 860px) {
     .une { grid-template-columns: 1fr; padding-top: 28px; }
-    .une__images { aspect-ratio: 4 / 3; margin-top: 8px; }
-    .une__img--b { left: auto; right: 4%; width: 34%; }
+    .planche__cadre { aspect-ratio: 4 / 3; }
   }
 
   .tete-section { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; padding: clamp(32px, 5vw, 56px) 0 clamp(28px, 4vw, 44px); border-top: 1px solid var(--trait); }
@@ -110,7 +191,11 @@ const METHODE = [
 
   .services { margin-top: clamp(72px, 10vw, 136px); }
   .services__grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
-  .service { background: #fff; border-radius: 14px; padding: 28px; display: grid; align-content: start; gap: 12px; }
+  .service { background: #fff; border-radius: 14px; padding: 28px; display: grid; align-content: start; gap: 12px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(29 34 38 / .35); }
+  .service h3 { width: fit-content; background-image: linear-gradient(var(--orange), var(--orange)); background-size: 0% 4px; background-position: 0 95%; background-repeat: no-repeat; transition: background-size .6s var(--ease); }
+  .service:hover h3 { background-size: 100% 4px; }
+  @media (prefers-reduced-motion: reduce) { .service, .service h3 { transition: none; } .service:hover { transform: none; } }
   .service h3 { font-size: 1.625rem; }
   .service p { color: var(--gris); }
   .service ul { list-style: none; padding: 14px 0 0; margin: 4px 0 0; border-top: 1px solid var(--papier-2); display: grid; gap: 6px; font-size: var(--t-s); }
@@ -118,11 +203,47 @@ const METHODE = [
   @media (max-width: 860px) { .services__grille { grid-template-columns: 1fr; } }
 
   .methode { background: var(--ardoise); color: var(--papier); margin-top: clamp(72px, 10vw, 136px); padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 9vw, 112px); }
-  .methode__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); }
-  .methode__n { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: .12em; color: var(--orange); margin-bottom: 18px; }
-  .methode h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); margin-bottom: 14px; }
-  .methode p { color: #C7C3BA; }
-  @media (max-width: 760px) { .methode__liste { grid-template-columns: 1fr; } }
+  .methode__liste { list-style: none; margin: 0; padding: 0; }
+  .geste { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px 48px; align-items: end; padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid #3A4147; }
+  .geste:last-child { border-bottom: 0; }
+  .geste h3 { font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.5rem); letter-spacing: -.05em; line-height: .95; font-weight: 650; }
+  .geste p { color: #C7C3BA; max-width: 38ch; padding-bottom: .4em; }
+  .geste__mot { position: relative; display: inline-block; }
+  .geste__mot::after { content: ''; position: absolute; left: -2%; right: -2%; height: .16em; background: var(--orange); border-radius: .08em; transform-origin: left center; transform: scaleX(1) rotate(var(--r, -2deg)); transition: transform .9s var(--ease) .15s; }
+  .geste--efface .geste__mot { color: #7D8389; transition: color .6s .5s; }
+  .geste--efface .geste__mot::after { top: 52%; }
+  .geste--reecrit .geste__mot::after { bottom: -.06em; }
+  .geste--decolle .geste__mot { transform: translateY(-.14em) rotate(-3deg); transition: transform 1s var(--ease) .35s; }
+  .geste--decolle .geste__mot::after { bottom: -.2em; --r: -3deg; }
+  :global(.js-apparait) .geste:not(.vu) .geste__mot::after { transform: scaleX(0) rotate(var(--r, -2deg)); }
+  :global(.js-apparait) .geste--efface:not(.vu) .geste__mot { color: inherit; }
+  :global(.js-apparait) .geste--decolle:not(.vu) .geste__mot { transform: none; }
+  @media (max-width: 760px) { .geste { grid-template-columns: 1fr; } }
+
+  .terrain { background: var(--ardoise); color: var(--papier); padding: 0 0 clamp(64px, 9vw, 112px); overflow: hidden; }
+  .terrain__defile { border-bottom: 1px solid #3A4147; padding: 18px 0; margin-bottom: clamp(40px, 6vw, 72px); white-space: nowrap; }
+  .terrain__piste { display: inline-flex; animation: defile 38s linear infinite; }
+  .terrain__piste span { display: inline-flex; align-items: center; font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: 600; letter-spacing: -.03em; color: #8E949A; }
+  .terrain__piste i { display: inline-block; width: 28px; height: 6px; margin: 0 28px; background: var(--orange); border-radius: 3px; transform: rotate(-20deg); }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  .terrain__tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+  .terrain__tete h2 { font-size: var(--t-xl); }
+  .terrain__tete p { color: #B9B6AE; max-width: 44ch; }
+  .terrain__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
+  .reel { margin: 0; display: grid; gap: 14px; }
+  .reel:nth-child(2) { margin-top: clamp(32px, 6vw, 96px); }
+  .reel:nth-child(3) { margin-top: clamp(12px, 2.5vw, 40px); }
+  .reel__video { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; }
+  .reel__video video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+  .reel:hover .reel__video video { transform: scale(1.03); }
+  .reel figcaption { display: grid; gap: 2px; font-size: var(--t-s); }
+  .reel figcaption span { color: #9C9A94; }
+  @media (max-width: 760px) {
+    .terrain__tete { grid-template-columns: 1fr; }
+    .terrain__reels { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * clamp(20px, 5vw, 56px)); padding-right: 20px; }
+    .reel { scroll-snap-align: start; margin-top: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .terrain__piste { animation: none; } }
 
   .fondateur { padding-top: clamp(72px, 10vw, 128px); max-width: 860px; margin-left: max((100% - 1240px) / 2, clamp(20px, 5vw, 56px)); }
   .fondateur h2 { font-size: var(--t-xl); margin: 14px 0 22px; }

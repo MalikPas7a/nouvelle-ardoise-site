@@ -13,7 +13,6 @@ const { p } = Astro.props;
 const autre = PROJETS.find((x) => x.id !== p.id);
 const title = `${p.client} · Étude de cas · Nouvelle Ardoise`;
 const description = `${p.client}, ${p.lieu} : ${p.phrase.toLowerCase().replace(/\.$/, '')}. Étude de cas de l’agence créative Nouvelle Ardoise.`;
-const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Studio title={title} description={description} page="projets">
   <article style={`--fond:${p.banniere.fond};--accent:${p.banniere.accent}`}>
@@ -22,9 +21,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       <BanniereProjet p={p} titre="h1" lien={false} eager />
     </div>
 
-    <ul class="cas-chiffres cadre" aria-label="En chiffres">
-      {p.chiffres.map((c) => <li data-apparait><span class="cas-chiffres__valeur">{c.valeur}</span><span class="cas-chiffres__libelle">{c.libelle}</span></li>)}
-    </ul>
+    <section class="cas-bref cadre" aria-label="En bref" data-apparait>
+      <p set:html={p.enBref} />
+    </section>
 
     <section class="cas-defi cadre" aria-labelledby="t-defi">
       <h2 id="t-defi">Le défi</h2>
@@ -34,12 +33,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     <section class="cas-histoire cadre" aria-labelledby="t-histoire">
       <h2 id="t-histoire" class="cas-histoire__titre">Ce qu’on a mis en place</h2>
       <nav class="cas-sommaire" aria-label="Chapitres">
-        {p.chapitres.map((c, i) => <a href={`#ch-${i + 1}`}><span>{num(i)}</span>{c.titre}</a>)}
+        {p.chapitres.map((c, i) => <a href={`#ch-${i + 1}`}>{c.titre}</a>)}
       </nav>
       {p.chapitres.map((c, i) => (
         <div id={`ch-${i + 1}`} class:list={['chapitre', { 'chapitre--inverse': i % 2 }]} data-apparait>
           <div class="chapitre__texte">
-            <span class="chapitre__num">{num(i)}</span>
+            <span class="chapitre__trait" aria-hidden="true"></span>
             <h3>{c.titre}</h3>
             <p>{c.texte}</p>
           </div>
@@ -79,11 +78,11 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .cas-haut { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: 18px; }
   .cas-haut .surtitre a { text-decoration: none; }
 
-  .cas-chiffres { list-style: none; padding: clamp(36px, 5vw, 64px) 0; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; border-bottom: 1px solid var(--trait); }
-  .cas-chiffres li { display: grid; gap: 6px; align-content: start; }
-  .cas-chiffres__valeur { font-size: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem); font-weight: 700; letter-spacing: -.05em; line-height: 1; color: var(--fond); }
-  .cas-chiffres__libelle { color: var(--gris); font-size: var(--t-s); max-width: 22ch; }
-  @media (max-width: 760px) { .cas-chiffres { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
+  .cas-bref { padding: clamp(40px, 6vw, 80px) 0; border-bottom: 1px solid var(--trait); }
+  .cas-bref p { font-size: clamp(1.625rem, 1rem + 2.6vw, 3.25rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.12; max-width: 26ch; }
+  .cas-bref :global(mark) { background: none; color: var(--fond); background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 55%, transparent) 62%, color-mix(in srgb, var(--accent) 55%, transparent) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 .04em; }
+  :global(.js-apparait) .cas-bref:not(.vu) :global(mark) { background-size: 0% 100%; }
+  .cas-bref :global(mark) { transition: background-size 1s var(--ease) .3s; }
 
   .cas-defi { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 48px; padding: clamp(48px, 7vw, 96px) 0; }
   .cas-defi h2, .cas-histoire__titre, .cas-resultat h2 { font-size: var(--t-s); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); padding-top: .5em; }
@@ -93,13 +92,19 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .cas-histoire { border-top: 1px solid var(--trait); padding-top: clamp(40px, 6vw, 72px); }
   .cas-sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 clamp(40px, 6vw, 80px); }
   .cas-sommaire a { display: inline-flex; gap: 8px; align-items: baseline; padding: 9px 14px; border-radius: 999px; background: #fff; text-decoration: none; font-size: var(--t-s); font-weight: 500; transition: background .3s, color .3s; }
-  .cas-sommaire a span { font-size: var(--t-xs); font-weight: 600; color: var(--gris); }
   .cas-sommaire a:hover { background: var(--fond); color: #F4F1EA; }
-  .cas-sommaire a:hover span { color: var(--accent); }
 
   .chapitre { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 96px); padding: clamp(28px, 4vw, 48px) 0; scroll-margin-top: 90px; }
   .chapitre--inverse .chapitre__texte { order: 2; }
-  .chapitre__num { display: block; font-size: clamp(3.5rem, 2rem + 5vw, 6.5rem); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: var(--fond); margin-bottom: 18px; }
+  .chapitre__trait { display: block; width: 64px; height: 8px; border-radius: 4px; background: var(--accent); transform: rotate(-12deg); transform-origin: left; margin-bottom: 26px; transition: transform .9s var(--ease) .2s; }
+  :global(.js-apparait) .chapitre:not(.vu) .chapitre__trait { transform: rotate(-12deg) scaleX(0); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .chapitre__media :global(img), .chapitre__media video { animation: derive linear both; animation-timeline: view(); animation-range: cover; }
+      .chapitre__media--panneau :global(img) { animation: none; }
+      @keyframes derive { from { transform: scale(1.12) translateY(-4%); } to { transform: scale(1.12) translateY(4%); } }
+    }
+  }
   .chapitre h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); letter-spacing: -.04em; line-height: 1.02; margin-bottom: 16px; }
   .chapitre p { font-size: var(--t-l); line-height: 1.45; color: var(--gris); max-width: 40ch; }
   .chapitre__media { margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--papier-2); }

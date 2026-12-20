@@ -9,7 +9,7 @@ const b = p.banniere;
 const Tag = lien ? 'a' : 'div';
 const Titre = titre;
 ---
-<Tag class:list={['banniere', { 'banniere--lien': lien }]} href={lien ? p.lien : undefined} style={`--fond:${b.fond};--accent:${b.accent}`}>
+<Tag transition:name={`banniere-${p.id}`} class:list={['banniere', { 'banniere--lien': lien }]} href={lien ? p.lien : undefined} style={`--fond:${b.fond};--accent:${b.accent}`}>
   <div class="banniere__texte">
     <img class="banniere__logo" src={b.logo} alt={p.client} loading={eager ? 'eager' : 'lazy'} />
     <p class="banniere__lieu">{p.lieu} · {p.annee}</p>
@@ -35,7 +35,11 @@ const Titre = titre;
   .banniere__visuel { position: relative; overflow: hidden; display: grid; place-items: center; }
   .banniere__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); z-index: -1; }
   .banniere__visuel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--fond) 0%, transparent 35%); z-index: -1; }
-  .banniere--lien:hover .banniere__photo { transform: scale(1.04); }
+  .banniere--lien:hover .banniere__photo { transform: scale(1.05); }
+  .banniere__cta { transition: background-color .4s var(--ease), color .4s var(--ease), gap .4s var(--ease); }
+  .banniere--lien:hover .banniere__cta { background: var(--accent); color: #1D2226; gap: 16px; }
+  .banniere__phrase { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0% 3px; background-position: 0 92%; background-repeat: no-repeat; transition: background-size .7s var(--ease); }
+  .banniere--lien:hover .banniere__phrase { background-size: 100% 3px; }
   .banniere--lien:hover .banniere__cta span { transform: translateX(4px); }
   .banniere--lien:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
   @media (max-width: 860px) {
@@ -43,5 +47,5 @@ const Titre = titre;
     .banniere__visuel { order: -1; aspect-ratio: 4 / 3; }
     .banniere__visuel::after { background: linear-gradient(0deg, var(--fond) 0%, transparent 40%); }
     }
-  @media (prefers-reduced-motion: reduce) { .banniere__photo, .banniere__cta span { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .banniere__photo, .banniere__cta, .banniere__cta span, .banniere__phrase { transition: none; } }
 </style>
