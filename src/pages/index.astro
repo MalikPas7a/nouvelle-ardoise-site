@@ -1,1006 +1,267 @@
 ---
-// Accueil « Ardoise vivante » (31.10.2026, choisi par Malik sur maquette) : la promesse du titre en cinq chapitres plein écran,
-// un geste = un chapitre (Trouvé : Google ; Cité : assistants IA ; Vu : réseaux, vraies images ; Choisi : site et commande, vrai écran
-// Pasta Mo’ ; Mesuré : bilan mensuel, tableau de bord d'exemple sans chiffres inventés). Puis le test en direct, les huit métiers,
-// la zone (Suisse romande), les deux branches, les questions fréquentes (balisées FAQPage) et le numéro.
-// Grands aplats ardoise, vert tableau, brique et papier ; le jaune craie seulement en accent. Jamais « sept experts » :
-// Malik est l'interlocuteur unique et s'entoure d'indépendants. Aucun prix, aucune image de nourriture générée par IA.
-// Mouvement : GSAP (scènes, piste épinglée) et Lenis à la souris seulement ; tout est coupé sous « mouvement réduit »,
-// et la page reste entièrement lisible sans JavaScript (chapitres empilés).
-import '@fontsource/ibm-plex-mono/500.css';
-import Cartographe from '../layouts/Cartographe.astro';
-import TestVisibilite from '../components/TestVisibilite.astro';
-import carte from '../data/carte-romande.json';
-import { SITE } from '../config.js';
-import { FAQ_GENERALE as FAQ } from '../data/questions-generales.js';
-import { AGENCE, SITE_WEB, VILLES_ACCUEIL } from '../data/agence.js';
-import { VILLES_SEO } from '../data/villes-seo.js';
-const PAGE_VILLE = Object.fromEntries(VILLES_SEO.map((v) => [v.ville, `/agence-marketing/${v.id}/`]));
+// Accueil « agence créative » (refonte du 20.12.2026, ligne éditoriale validée avec Malik).
+// Promesse : « On crée votre image. On la fait vendre. » Le travail d'abord (APB, Pasta Mo'), puis les trois métiers,
+// la méthode en trois temps (on efface, on réécrit, on fait décoller), le fondateur, le contact.
+// Vraies photos uniquement (photographe et Roméo) ; aucun chiffre qui ne soit pas vérifié ; aucun prix.
+import { Image } from 'astro:assets';
+import Studio from '../layouts/Studio.astro';
+import { PROJETS } from '../data/projets.js';
+import { SERVICES } from '../data/services.js';
+import BanniereProjet from '../components/studio/BanniereProjet.astro';
+import apbUne from '../assets/projets/apb-une.jpg';
+import apbDevanture from '../assets/projets/apb-devanture-logo.jpg';
+import pmTente from '../assets/projets/pm-tente.jpg';
+import pmBox from '../assets/projets/pm-box-bolo.jpg';
+import apbTrempage from '../assets/projets/apb-sauce-trempage.jpg';
 
-const title = 'Agence marketing Genève et Suisse romande · Nouvelle Ardoise';
-const description = 'Agence marketing Genève et Suisse romande : fiche Google, site, Instagram, publicité, un seul interlocuteur pour commerces et cabinets. Test gratuit en 30 secondes.';
-const TEL = '078 213 38 68';
-
-
-// Les 8 métiers accompagnés (même liste que l'appli de prospection). Jamais : bars et alcool, esthétique, onglerie, coiffure, fiduciaires, jeux, crédit.
-const METIERS = [
-  { nom: 'Restauration et cafés', besoin: 'Être trouvé à midi et recevoir des commandes sans commission.', plus: 'Commande à retirer, paiement par QR code à table, carte en ligne', lien: '/restauration/', ancre: 'Agence marketing restaurant', specialite: true },
-  { nom: 'Artisans de bouche et épiceries', besoin: 'Montrer le savoir-faire et prendre les commandes à l’avance.', plus: 'Précommande en ligne, courtes vidéos du geste', lien: '/artisans/', ancre: 'Boulangers, pâtissiers, chocolatiers, traiteurs' },
-  { nom: 'Santé et bien-être', besoin: 'Être trouvé par les patients du quartier et prendre les rendez-vous en ligne.', plus: 'Agenda en ligne relié au site et à la fiche Google, dans le respect des règles de la profession' },
-  { nom: 'Mode et boutiques', besoin: 'Vendre aussi en ligne, pas seulement en vitrine.', plus: 'Boutique en ligne ou retrait en magasin, catalogue Instagram' },
-  { nom: 'Services de quartier', besoin: 'Être trouvé au moment où l’on a besoin de vous.', plus: 'Fiche Google, avis, site avec demande de devis' },
-  { nom: 'Hébergement et loisirs', besoin: 'Plus de réservations en direct, moins de commissions.', plus: 'Réservation directe, photos et vidéo drone' },
-  { nom: 'Bâtiment et second œuvre', besoin: 'Recevoir des demandes de devis sérieuses.', plus: 'Google Ads local, chantiers en photos avant et après' },
-  { nom: 'Entreprises et bureaux', besoin: 'Inspirer confiance et recruter.', plus: 'LinkedIn, site institutionnel, contenu régulier' },
+const title = 'Nouvelle Ardoise · Agence créative à Genève et en Suisse romande';
+const description = 'Agence créative à Genève : stratégie, création et développement pour les marques, les lieux et les événements. On crée votre image, on la fait vendre.';
+// La méthode n'est pas numérotée : chaque phrase a son geste (barrée, soulignée, qui monte), comme un coup d'éponge.
+const METHODE = [
+  { geste: 'efface', avant: 'On ', mot: 'efface', apres: '.', texte: 'On regarde ce qui existe, ce qui marche et ce qui freine. On garde le vrai, on enlève le reste.' },
+  { geste: 'reecrit', avant: 'On ', mot: 'réécrit', apres: '.', texte: 'Le nom, le signe, les images, les mots. Une idée claire, tenue partout : en ligne, sur place, sur l’emballage.' },
+  { geste: 'decolle', avant: 'On fait ', mot: 'décoller', apres: '.', texte: 'Le lancement, la commande en ligne, les réseaux, la prospection. Et on mesure ce qui fait vendre.' },
 ];
-
-// Le réseau part de Genève : le long du Léman jusqu'à Montreux, puis les branches (Valais, pied du Jura, Fribourg, Broye, Chablais, vallée de Moutier).
-// Chaque branche démarre quand le trait de sa branche mère atteint sa première ville ; vitesse constante ; chaque ville s'allume quand le trait l'atteint.
-const ROUTES = [
-  ['Genève', 'Versoix', 'Nyon', 'Gland', 'Rolle', 'Morges', 'Lausanne', 'Vevey', 'Montreux'],
-  ['Montreux', 'Aigle', 'Martigny', 'Sion', 'Sierre', 'Brig-Glis'],
-  ['Lausanne', 'Yverdon-les-Bains', 'Neuchâtel', 'La Chaux-de-Fonds', 'Saignelégier', 'Delémont', 'Porrentruy'],
-  ['Vevey', 'Bulle', 'Fribourg'],
-  ['Yverdon-les-Bains', 'Payerne'],
-  ['Aigle', 'Monthey'],
-  ['Delémont', 'Moutier'],
+// Les photos de l'ouverture : vraies images uniquement, qui passent l'une après l'autre d'un coup d'éponge.
+const PLANCHE = [
+  { src: apbUne, legende: 'Atelier Paris Burger · Genève', lien: PROJETS[0].lien },
+  { src: pmTente, legende: 'Pasta Mo’ · le stand', lien: PROJETS[1].lien, cadrage: '28% 50%' },
+  { src: apbDevanture, legende: 'Atelier Paris Burger · la pré-ouverture', lien: PROJETS[0].lien },
+  { src: pmBox, legende: 'Pasta Mo’ · la box bolognaise', lien: PROJETS[1].lien },
+  { src: apbTrempage, legende: 'Atelier Paris Burger · la sauce Café de Paris', lien: PROJETS[0].lien },
 ];
-const ville = Object.fromEntries(carte.villes.map((v) => [v.nom, v]));
-const dist = (a, b) => Math.hypot(ville[a].x - ville[b].x, ville[a].y - ville[b].y);
-const DEPART = 0.2, DUREE_MAX = 3.4; // secondes : attente après l'allumage, puis durée de la plus longue chaîne
-const arrivee = { [ROUTES[0][0]]: 0 }; // distance parcourue par le trait quand il atteint chaque ville
-const routes = ROUTES.map((noms) => {
-  const debut = arrivee[noms[0]];
-  let d = 0;
-  noms.forEach((n, i) => { if (i) d += dist(noms[i - 1], n); if (!(n in arrivee) || debut + d < arrivee[n]) arrivee[n] = debut + d; });
-  return { d: 'M' + noms.map((n) => `${ville[n].x} ${ville[n].y}`).join(' L'), debut, longueur: d };
-});
-const vitesse = Math.max(...Object.values(arrivee)) / DUREE_MAX; // unités par seconde
-const sec = (u) => (DEPART + u / vitesse).toFixed(2);
-// Délai d'allumage en secondes ; les villes hors réseau (autour de Genève) après la fin.
-const delai = (n) => (n in arrivee ? sec(arrivee[n]) : (DEPART + DUREE_MAX + 0.1).toFixed(2));
-const leman = carte.lacs.find((l) => l.nom === 'Léman');
-
-const jsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    AGENCE,
-    SITE_WEB,
-    { '@type': 'WebPage', '@id': SITE.url + '/#page', url: SITE.url + '/', name: title, description, isPartOf: { '@id': SITE.url + '/#site' }, about: { '@id': SITE.url + '/#agence' }, inLanguage: 'fr-CH' },
-    { '@type': 'FAQPage', '@id': SITE.url + '/#faq', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
-  ],
-});
+const REELS = [
+  { src: '/projets/video/reel-apb.mp4', poster: '/projets/video/reel-apb.jpg', titre: 'Du Jet d’eau à la sauce', lieu: 'Atelier Paris Burger', alt: 'Vol de drone au-dessus du Jet d’eau, puis la plancha, la sauce versée et le burger trempé' },
+  { src: '/projets/video/reel-meyrin.mp4', poster: '/projets/video/reel-meyrin.jpg', titre: 'Le service, en vrai', lieu: 'Pasta Mo’ · Meyrin Run', alt: 'Les pâtes servies au stand Pasta Mo’ pendant la Meyrin Run : bolognaise, pesto, tiramisu' },
+  { src: '/projets/video/reel-lieux.mp4', poster: '/projets/video/reel-lieux.jpg', titre: 'Des lieux qu’on reconnaît', lieu: 'Stand, devanture, salle', alt: 'Le stand Pasta Mo’ le soir, l’entrée décorée d’Atelier Paris Burger, l’enseigne lumineuse et la salle' },
+];
+const LIEUX = ['Genève', 'Jet d’eau', 'Meyrin Run', 'Corrida de Neuchâtel', 'Madrid', 'Suisse romande'];
 ---
-<Cartographe title={title} description={description} jsonLd={jsonLd} image="/partage-commerces.jpg" imageAlt="Qu’on vous trouve. Qu’on vous choisisse. Nouvelle Ardoise, agence de marketing à Genève et en Suisse romande" entete="flottant" teinte="#1E2427">
-
-  <section class="ouv" data-fond="ardoise" aria-labelledby="titre">
-    <div class="g">
-      <h1 class="titre" id="titre">
-        <span class="ouv__sur">Agence de marketing et de communication · Genève et Suisse romande</span>
-        <span class="l l1"><span>Qu’on vous</span></span>
-        <span class="l l2"><span>trouve.</span></span>
-        <span class="l l3"><span>Qu’on vous</span></span>
-        <span class="l l4"><span><em>choisisse.<svg class="trait" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 70 4, 160 18, 296 6"/></svg></em></span></span>
-      </h1>
-      <div class="ouv__bas">
-        <p>Restaurants, boulangeries, cabinets, artisans&#8239;: on trouve où vos clients vous ratent, puis on corrige d’abord ce qui rapporte.</p>
+<Studio title={title} description={description} page="accueil">
+  <section class="une cadre">
+    <div class="une__texte">
+      <p class="surtitre">Agence créative · Genève et Suisse romande</p>
+      <h1>On crée votre image.<br><span class="une__deux">On la fait vendre.</span></h1>
+      <p class="une__sous">Stratégie, création, développement. Du premier trait au jour de l’ouverture, avec un seul interlocuteur.</p>
+      <div class="une__actions">
+        <a class="bouton" href="/contact/">Parler de votre projet</a>
+        <a class="lien-fleche" href="#projets">Voir les projets</a>
       </div>
     </div>
-    <div class="ruban" aria-hidden="true">
-      <div class="rang rang--a" data-fond="craie"><div class="defile"><span>Restaurants</span><span>Boulangeries</span><span>Physios</span><span>Garages</span><span>Fleuristes</span><span>Hôtels</span><span>Chocolatiers</span><span>Opticiens</span><span>Menuisiers</span><span>Épiceries fines</span></div></div>
-      <div class="rang rang--b" data-fond="papier"><div class="defile"><span>Traiteurs</span><span>Boutiques</span><span>Cabinets dentaires</span><span>Cafés</span><span>Peintres</span><span>Pâtisseries</span><span>Gîtes</span><span>Électriciens</span><span>Fromageries</span><span>Ostéopathes</span></div></div>
+    <div class="planche" data-planche data-legendes={JSON.stringify(PLANCHE.map((x) => x.legende))}>
+      <div class="planche__cadre" aria-hidden="true">
+        {PLANCHE.map((x, i) => (
+          <a href={x.lien} tabindex="-1" class:list={['planche__img', { 'est-la': i === 0 }]}>
+            <Image src={x.src} alt="" style={x.cadrage ? `object-position:${x.cadrage}` : undefined} widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 42vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          </a>
+        ))}
+        <span class="planche__eponge"></span>
+      </div>
+      <p class="planche__legende" aria-live="off"><span class="planche__compteur" data-planche-legende>{PLANCHE[0].legende}</span></p>
     </div>
   </section>
 
-  <section class="mani g" data-fond="brique" aria-labelledby="mani-titre">
-    <div class="mani__un" aria-hidden="true">1</div>
-    <p class="etiq">Comment on travaille</p>
-    <h2 id="mani-titre"><span class="a">Un seul interlocuteur.</span><span class="b">Tout votre marketing local.</span></h2>
-    <p class="mani__txt">Vous parlez toujours à Malik. Il fixe l’objectif avec vous, pilote chaque chantier et vous fait un bilan chaque mois.</p>
-    <ul class="puces">
-      <li>Google Maps</li><li>ChatGPT et les IA</li><li>Publicité Google</li><li>Instagram et Facebook</li><li>Site et outils sur mesure</li><li>Photo, vidéo, drone</li><li>Bilan mensuel</li>
-    </ul>
-  </section>
-
-  <section class="piste" id="savoir-faire" aria-labelledby="sf-titre">
-    <h2 class="sr" id="sf-titre">Ce qu’on fait pour vous, en cinq chapitres</h2>
-    <div class="piste__vue">
-      <div class="piste__rail">
-        <article class="pan pan--papier g" data-fond="papier" data-fig="trouve">
-          <p class="pan__etiq etiq"><span class="pan__n" aria-hidden="true">01 / 05</span>Google Maps · Publicité Google</p>
-          <h3 class="pan__mot">Trouvé.</h3>
-          <p class="pan__txt">En haut de la carte quand on cherche votre métier dans le quartier.</p>
-          <ul class="pan__faits"><li>Fiche Google complète</li><li>Avis et réponses</li><li>Annonces dans le quartier</li></ul>
-          <div class="pan__fig" aria-hidden="true">
-            <div class="recherche"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="tape" data-texte="boulangerie Carouge">boulangerie Carouge</span><span class="caret"></span></div>
-            <div class="plan"><svg viewBox="0 0 400 160"><path class="riv" d="M-20 128C70 96 130 150 220 118S350 66 420 86"/><g class="rues"><path d="M-10 36H410"/><path d="M-10 88L410 62"/><path d="M58-10V170"/><path d="M168-10L196 170"/><path d="M304-10L282 170"/><path d="M-10 150L410 158"/></g><g transform="translate(96 74)"><g class="chute e-gris"><path d="M0 0C-4-8-13-14-13-24a13 13 0 1 1 26 0c0 10-9 16-13 24z"/><circle cy="-24" r="5"/></g></g><g transform="translate(330 46)"><g class="chute e-gris"><path d="M0 0C-4-8-13-14-13-24a13 13 0 1 1 26 0c0 10-9 16-13 24z"/><circle cy="-24" r="5"/></g></g><g transform="translate(122 138)"><g class="chute e-gris"><path d="M0 0C-4-8-13-14-13-24a13 13 0 1 1 26 0c0 10-9 16-13 24z"/><circle cy="-24" r="5"/></g></g><g transform="translate(236 92)"><circle class="halo" cy="-31" r="22"/><g class="chute e-1"><path d="M0 0C-5-10-17-18-17-31a17 17 0 1 1 34 0c0 13-12 21-17 31z"/><text y="-26">1</text></g></g></svg></div>
-            <div class="vignette fiche">
-              <b>Votre boulangerie</b>
-              <span class="rang-1">1</span>
-              <div class="etoiles"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></div>
-              <span class="etiq">Ouvert · itinéraire · appeler</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="pan pan--ardoise g" data-fond="ardoise" data-fig="cite">
-          <p class="pan__etiq etiq"><span class="pan__n" aria-hidden="true">02 / 05</span>ChatGPT · Gemini · Perplexity</p>
-          <h3 class="pan__mot">Cité.</h3>
-          <p class="pan__txt">Votre nom dans la réponse quand on demande conseil à une IA.</p>
-          <ul class="pan__faits"><li>Infos justes partout</li><li>Pages lisibles par les IA</li><li>Suivi des réponses</li></ul>
-          <div class="pan__fig" aria-hidden="true">
-            <div class="bulle"><span class="tape" data-texte="Un physio ouvert le samedi à Lausanne ?">Un physio ouvert le samedi à Lausanne ?</span></div>
-            <div class="reponse">
-              <span class="etiq">Réponse de l’IA · exemple</span>
-              <p><mark>Votre cabinet</mark>, à deux pas de la gare, prend des rendez-vous le samedi matin.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="pan pan--tableau g" data-fond="tableau" data-fig="vu">
-          <p class="pan__etiq etiq"><span class="pan__n" aria-hidden="true">03 / 05</span>Instagram · Facebook · photo et vidéo</p>
-          <h3 class="pan__mot">Vu.</h3>
-          <p class="pan__txt">Le quartier vous voit avant même de vous chercher. Avec de vraies images, jamais d’IA.</p>
-          <ul class="pan__faits"><li>Tournages chez vous</li><li>Publications régulières</li><li>Publicité locale ciblée</li></ul>
-          <figure class="pan__fig photo">
-            <div class="photo__cadre"><img src="/accueil/shooting.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Une photographe cadre une composition de légumes et de fruits, appareil professionnel en main."></div>
-            <div class="photo__qui" aria-hidden="true"><span class="vous">Vous</span><span>Nouveaux arrivants</span><span>Familles</span><span>Bureaux voisins</span></div>
+  <section class="terrain" aria-labelledby="t-terrain">
+    <div class="terrain__defile" aria-hidden="true"><div class="terrain__piste">{[0, 1].map(() => <span>{LIEUX.map((l) => <>{l}<i></i></>)}</span>)}</div></div>
+    <div class="cadre terrain__in">
+      <div class="terrain__tete">
+        <h2 id="t-terrain">Tourné sur le terrain.</h2>
+        <p>Pas de banque d’images. On filme les vrais plats, les vrais lieux, les vrais services, puis on monte des réels avec leurs propres sons.</p>
+      </div>
+      <div class="terrain__impact" data-apparait>
+        <p class="terrain__impact-titre"><strong>527 000 vues</strong><span>en moins de 3 jours pour le lancement d’Atelier Paris Burger, chez trois créateurs genevois, comptées sur Instagram et TikTok. Sans Facebook.</span></p>
+        <ul class="terrain__impact-detail">
+          <li><b>11 700</b> j’aime</li>
+          <li><b>10 600</b> partages</li>
+          <li><b>4 400</b> enregistrements</li>
+          <li><b>3</b> créateurs : Mike in Geneva, Geneva Aesthetics, Geneva Soul</li>
+        </ul>
+      </div>
+      <div class="terrain__reels">
+        {REELS.map((r) => (
+          <figure class="reel" data-apparait>
+            <div class="reel__video"><video data-boucle muted loop playsinline preload="none" poster={r.poster} aria-label={r.alt}><source src={r.src} type="video/mp4" /></video></div>
+            <figcaption><strong>{r.titre}</strong><span>{r.lieu}</span></figcaption>
           </figure>
-        </article>
-
-        <article class="pan pan--brique g" data-fond="brique" data-fig="choisi">
-          <p class="pan__etiq etiq"><span class="pan__n" aria-hidden="true">04 / 05</span>Site · commande · rendez-vous</p>
-          <h3 class="pan__mot">Choisi.</h3>
-          <p class="pan__txt">On commande et on réserve chez vous, sans commission à une plateforme.</p>
-          <ul class="pan__faits"><li>Site rapide sur téléphone</li><li>Commande ou rendez-vous</li><li>Vos clients restent à vous</li></ul>
-          <figure class="pan__fig ecran">
-            <img src="/accueil/pm-pret.webp" width="1100" height="996" loading="lazy" decoding="async" alt="Écran de commande Pasta&nbsp;Mo’ : les numéros prêts s’affichent, un code QR permet de commander depuis son téléphone.">
-            <figcaption class="etiq">Vrai projet · écran de commande Pasta&nbsp;Mo’</figcaption>
-          </figure>
-        </article>
-        <article class="pan pan--papier g" data-fond="papier" data-fig="mesure">
-          <p class="pan__etiq etiq"><span class="pan__n" aria-hidden="true">05 / 05</span>Bilan mensuel · tableau de bord</p>
-          <h3 class="pan__mot">Mesuré.</h3>
-          <p class="pan__txt">Chaque mois, un tableau de bord clair&#8239;: ce qui rapporte, ce qu’on ajuste.</p>
-          <ul class="pan__faits"><li>Tableau de bord en ligne</li><li>Bilan d’une page</li><li>Trois priorités par mois</li></ul>
-          <div class="pan__fig tdb" aria-hidden="true">
-            <div class="tdb__tete"><span class="etiq">Bilan du mois · exemple</span><span class="tdb__direct etiq"><i></i>À jour</span></div>
-            <div class="tdb__tuiles"><div class="tuile"><span>Appels</span><svg viewBox="0 0 120 30"><path class="aire" d="M0 24C15 22 22 18 34 19S55 14 68 15S92 8 104 9S116 5 120 4L120 30L0 30Z"/><path class="courbe" pathLength="1" d="M0 24C15 22 22 18 34 19S55 14 68 15S92 8 104 9S116 5 120 4"/><circle class="point" cx="120" cy="4" r="3.5"/></svg><b>↗ En hausse</b></div><div class="tuile"><span>Itinéraires</span><svg viewBox="0 0 120 30"><path class="aire" d="M0 26C12 25 20 21 32 22S52 17 64 18S86 12 98 11S114 8 120 6L120 30L0 30Z"/><path class="courbe" pathLength="1" d="M0 26C12 25 20 21 32 22S52 17 64 18S86 12 98 11S114 8 120 6"/><circle class="point" cx="120" cy="6" r="3.5"/></svg><b>↗ En hausse</b></div><div class="tuile"><span>Visites du site</span><svg viewBox="0 0 120 30"><path class="aire" d="M0 22C14 24 24 18 36 20S58 13 70 14S90 10 102 7S116 6 120 5L120 30L0 30Z"/><path class="courbe" pathLength="1" d="M0 22C14 24 24 18 36 20S58 13 70 14S90 10 102 7S116 6 120 5"/><circle class="point" cx="120" cy="5" r="3.5"/></svg><b>↗ En hausse</b></div><div class="tuile"><span>Avis</span><svg viewBox="0 0 120 30"><path class="aire" d="M0 16C14 15 26 17 40 15S64 14 78 15S100 13 120 13L120 30L0 30Z"/><path class="courbe" pathLength="1" d="M0 16C14 15 26 17 40 15S64 14 78 15S100 13 120 13"/><circle class="point" cx="120" cy="13" r="3.5"/></svg><b>→ Stable</b></div></div>
-            <div class="tdb__barres"><i style="--h:34%"></i><i style="--h:40%"></i><i style="--h:38%"></i><i style="--h:46%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:50%"></i><i style="--h:58%"></i><i style="--h:62%"></i><i style="--h:60%"></i><i style="--h:70%"></i><i style="--h:78%"></i></div>
-            <ul class="tdb__prio"><li><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="5"/><path class="coche" pathLength="1" d="M5.5 10.5l3 3 6-7"/></svg>Répondre aux nouveaux avis</li><li><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="5"/><path class="coche" pathLength="1" d="M5.5 10.5l3 3 6-7"/></svg>Nouvelles photos de la vitrine</li><li><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="5"/><path class="coche" pathLength="1" d="M5.5 10.5l3 3 6-7"/></svg>Annonce pour le samedi</li></ul>
-          </div>
-        </article>
-      </div>
-      <div class="compteur" aria-hidden="true"><span><b>01</b> / 05</span><i></i></div>
-    </div>
-  </section>
-
-  <section class="essai g" data-fond="papier" aria-labelledby="essai-titre">
-    <div>
-      <p class="etiq">Le test · en direct · gratuit</p>
-      <h2 class="v-titre" id="essai-titre"><span>Trente secondes.</span> <em><span>Quatre voyants.</span></em></h2>
-      <p class="essai__txt">Tapez le nom de votre commerce&#8239;: Google, site, Instagram et vente en ligne s’allument, avec vos trois priorités.</p>
-    </div>
-    <div class="essai__test"><TestVisibilite titre="h3" titreTexte="Testez votre visibilité." /></div>
-  </section>
-
-  <section class="metiers g" id="metiers" data-fond="ardoise" aria-labelledby="met-titre">
-    <p class="etiq">Huit familles de métiers</p>
-    <h2 class="v-titre" id="met-titre">Le même socle. <em>L’outil qui fait vendre chez vous.</em></h2>
-    <ul class="metiers__liste">
-      {METIERS.map((m) => (
-        <li class:list={['metier', { 'metier--phare': m.specialite }]}>
-          <h3>{m.nom}{m.specialite && <span class="metier__badge">Notre spécialité</span>}</h3>
-          <p>{m.besoin}</p>
-          <p class="metier__plus"><span class="etiq">En plus</span>{m.plus}</p>
-          {m.lien && <a class="metier__lien" href={m.lien}>{m.ancre} <span aria-hidden="true">→</span></a>}
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="zone g" id="carte" data-fond="papier" aria-labelledby="carte-titre">
-    <div>
-      <p class="etiq">Zone d’intervention</p>
-      <h2 class="v-titre" id="carte-titre">Toute la Suisse romande. <em>On vient chez vous.</em></h2>
-      <p class="zone__txt">Étude du quartier, shooting, tournage, rendez-vous&#8239;: on se déplace dans les six cantons romands. La base est à Genève&#8239;; entre deux visites, on avance en visio.</p>
-      <ul class="villes" aria-label="Villes où nous intervenons">
-        {VILLES_ACCUEIL.map((v) => <li>{PAGE_VILLE[v] ? <a href={PAGE_VILLE[v]}>{v}</a> : v}</li>)}
-      </ul>
-    </div>
-      <figure class="carte" aria-label="Carte de la Suisse romande, du Léman au Jura et au Valais, avec les villes où nous intervenons">
-        <svg viewBox={`0 0 ${carte.w} ${carte.h}`} role="img" aria-hidden="true">
-          {carte.cantons.filter((c) => c.id !== 'ge').map((c) => <path class="carte__canton" d={c.d} />)}
-          <path class="carte__ge" d={carte.cantons.find((c) => c.id === 'ge').d} />
-          {carte.lacs.map((l) => <path class="carte__lac" d={l.d} />)}
-          {routes.map((r) => <path class="carte__route" d={r.d} pathLength="1" style={`--debut:${sec(r.debut)}s;--duree:${(r.longueur / vitesse).toFixed(2)}s`} />)}
-          {carte.villes.map((v) => (
-            <g class:list={['carte__ville', { 'carte__ville--siege': v.nom === 'Genève', 'carte__ville--petit': v.petit }]} style={`--d:${delai(v.nom)}s`} transform={`translate(${v.x} ${v.y})`}>
-              {v.nom === 'Genève' && <circle class="carte__onde" r="10" />}
-              <circle class="carte__point" r={v.petit ? 5 : 8} />
-              {!v.petit && <text x={v.cote === 'g' ? -14 : 14} y={v.dy} text-anchor={v.cote === 'g' ? 'end' : 'start'}>{v.label}</text>}
-            </g>
-          ))}
-          {/* Le nom du lac au large, sous l’axe Lausanne–Vevey, pour ne gêner aucune étiquette de ville */}
-          {leman && <text class="carte__lac-nom" x={leman.cx - 30} y={leman.cy + 46} text-anchor="middle">Léman</text>}
-        </svg>
-        <figcaption><span class="carte__item"><span class="carte__cle carte__cle--ge"></span>Canton de Genève, notre base</span><span class="carte__item"><span class="carte__cle"></span>Vaud, Valais, Fribourg, Neuchâtel, Jura</span></figcaption>
-      </figure>
-  </section>
-
-  <section class="branches g" data-fond="brique" aria-label="Nos deux branches">
-    <a class="branche" href="/restauration/">
-      <div>
-        <p class="etiq">Notre spécialité</p>
-        <h2 class="v-titre">La restauration et les métiers de bouche.</h2>
-        <p>Une branche à part, née dans une cuisine&#8239;: carte en ligne, commande à retirer sans commission, paiement par QR code, shootings et réels tournés pendant le service.</p>
-      </div>
-      <span class="branche__fleche" aria-hidden="true">→</span>
-    </a>
-    <a class="branche branche--ia" href="/entreprises-ia/">
-      <div>
-        <p class="etiq">Entreprises et IA</p>
-        <h2 class="v-titre">L’IA dans votre entreprise, <em>installée pour vous.</em></h2>
-        <p>Agents et outils internes pour les PME et ETI de Suisse romande. On commence par une seule tâche, celle qui vous coûte le plus de temps. Diagnostic de 30 minutes offert.</p>
-      </div>
-      <span class="branche__fleche" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <section class="questions g" id="questions" data-fond="papier" aria-labelledby="faq-titre">
-    <div class="questions__tete">
-      <p class="etiq">Questions fréquentes</p>
-      <h2 class="v-titre" id="faq-titre">Ce qu’on nous demande d’abord.</h2>
-    </div>
-    <div>
-      <div class="faq">
-        {FAQ.map((f) => (
-          <details class="faq__item" name="faq">
-            <summary><span>{f.q}</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <p>{f.r}</p>
-          </details>
         ))}
       </div>
-      <p class="faq__suite"><a href="/questions/">Toutes les questions fréquentes <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <section class="fin g" id="contact" data-fond="tableau" aria-labelledby="fin-titre">
-    <p class="etiq">Votre interlocuteur</p>
-    <h2 id="fin-titre">Parlons de <em>votre commerce.</em></h2>
-    <p class="fin__sous">Un seul numéro, du premier appel au bilan mensuel.</p>
-    <a class="numero" href="tel:+41782133868"><span class="sr">Appeler le {TEL}</span><span class="numero__txt" aria-hidden="true">{TEL}</span><span class="numero__roue" aria-hidden="true"></span></a>
-    <ol class="mois">
-      <li><b>Un objectif clair</b><span>fixé ensemble au départ</span></li>
-      <li><b>Trois priorités</b><span>celles qui rapportent d’abord</span></li>
-      <li><b>Un bilan par mois</b><span>ce qui marche, ce qu’on ajuste</span></li>
-    </ol>
-    <div class="fin__bas">
-      <p><b>Malik Younes</b> · fondateur, Genève</p>
-      <div class="actions">
-        <a class="btn btn--craie" href="#test" data-cta>Tester ma visibilité <small class="cta__duree">30&nbsp;s</small></a>
-        <a class="btn btn--creux" href={'mailto:' + SITE.email}>Écrire un e-mail</a>
+  <section id="projets" class="projets cadre" aria-labelledby="t-projets">
+    <div class="tete-section">
+      <h2 id="t-projets">Projets</h2>
+      <p>Deux marques lancées cette année. L’une pour un client, l’autre qu’on fait tourner nous-mêmes.</p>
+    </div>
+    <div class="projets__liste">
+      {PROJETS.map((p) => <div data-apparait><BanniereProjet p={p} /></div>)}
+    </div>
+  </section>
+
+  <section class="services cadre" aria-labelledby="t-services">
+    <div class="tete-section">
+      <h2 id="t-services">Ce qu’on fait</h2>
+      <p>Trois métiers, une seule équipe. On peut tout prendre, ou seulement ce qui manque.</p>
+    </div>
+    <div class="services__grille">
+      {SERVICES.map((s) => (
+        <article class="service" data-apparait>
+          <h3>{s.nom}</h3>
+          <p>{s.phrase}</p>
+          <ul>{s.points.map((x) => <li>{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <a class="lien-fleche" href="/services/">Le détail des services</a>
+  </section>
+
+  <section id="methode" class="methode" aria-labelledby="t-methode">
+    <div class="cadre">
+      <div class="tete-section tete-section--clair">
+        <h2 id="t-methode">La méthode</h2>
+        <p>Le nom de l’agence est la méthode : une ardoise neuve, et un coup d’éponge pour repartir plus haut.</p>
       </div>
+      <ul class="methode__liste">
+        {METHODE.map((m) => (
+          <li class={`geste geste--${m.geste}`} data-apparait><h3>{m.avant}<span class="geste__mot">{m.mot}</span>{m.apres}</h3><p>{m.texte}</p></li>
+        ))}
+      </ul>
     </div>
   </section>
-</Cartographe>
 
-<style is:global>
-/* Accueil « Ardoise vivante » (31.10.2026) : la page tient la promesse du titre en cinq chapitres plein écran
-   (Trouvé, Cité, Vu, Choisi, Mesuré), chaque chapitre change toute la surface de couleur.
-   Palette : ardoise, vert tableau, brique, papier ; le jaune craie ne sert qu'en accent (bouton, soulignés, mots clés).
-   Styles globaux limités à cette page : les sélecteurs sur html (.mvt, .attente) doivent rester lisibles. */
-:root {
-  --ardoise: #1E2427;
-  --ardoise-2: #283033;
-  --tableau: #1F3D33;
-  --brique: #9E3F27;
-  --papier-clair: #FBF8F2;
-  --voile: rgb(242 237 228 / .74);
-  --affiche: var(--serif);
-  --corps: var(--grotesk);
-  --gout: max(clamp(20px, 7vw, 120px), calc((100vw - 1320px) / 2), env(safe-area-inset-left, 0px));
-  --goutd: max(clamp(20px, 7vw, 120px), calc((100vw - 1320px) / 2), env(safe-area-inset-right, 0px));
-  --barre-bas: 0px;
-}
-html:has(> body.flottant), body.flottant { overflow-x: clip; }
-html.mvt { scroll-behavior: auto; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-body.flottant { background: var(--ardoise); }
-body.flottant :focus-visible { outline: 2px solid var(--craie); outline-offset: 3px; box-shadow: 0 0 0 5px var(--ardoise); }
-.flottant main a, .flottant main button { scroll-margin-block: 110px; }
-.g { padding-left: var(--gout); padding-right: var(--goutd); }
-.etiq { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.v-titre { font-family: var(--affiche); font-weight: 400; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
-.v-titre em { font-style: italic; }
-/* Sur la craie (ruban des métiers), le bouton fixe passe en ardoise pour rester visible */
-body[data-fond="craie"] .tete__cta, body[data-fond="craie"] .barre .btn--craie { background: var(--ardoise); color: var(--craie); border-color: var(--ardoise); }
-body[data-fond="craie"] .tete__cta .cta__duree, body[data-fond="craie"] .barre .btn--craie .cta__duree { background: var(--craie); color: var(--ardoise); }
-.tete__cta, .barre .btn--craie { transition: background-color .3s, color .3s, transform .16s var(--sortie); }
-/* Ouverture en CSS : elle part dès le premier affichage, sans attendre le script (meilleur LCP).
-   Les lignes arrivent de côtés opposés ; jamais à opacité 0 pour que le navigateur compte le titre tout de suite. */
-@media (prefers-reduced-motion: no-preference) {
-  .titre .l > span { animation: arrive-g 1.25s cubic-bezier(.16, 1, .3, 1) both; }
-  .titre .l2 > span, .titre .l4 > span { animation-name: arrive-d; }
-  .titre .l2 > span { animation-delay: .09s; }
-  .titre .l3 > span { animation-delay: .18s; }
-  .titre .l4 > span { animation-delay: .27s; }
-  .ouv__sur { animation: monte 0.8s cubic-bezier(.16, 1, .3, 1) .25s both; }
-  .ouv__bas > * { animation: monte-b 0.9s cubic-bezier(.16, 1, .3, 1) .7s both; }
-}
-@keyframes arrive-g { from { transform: translateX(-70%); opacity: .02; } }
-@keyframes arrive-d { from { transform: translateX(70%); opacity: .02; } }
-@keyframes monte { from { transform: translateY(16px); opacity: .02; } }
-@keyframes monte-b { from { transform: translateY(24px); opacity: .02; } }
-
-/* 1. Ouverture sur l'ardoise */
-.ouv { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ardoise); color: var(--papier); overflow: hidden; padding-top: 96px; box-sizing: border-box; }
-.titre { font-family: var(--affiche); font-weight: 400; font-size: clamp(60px, min(17vw, 17svh), 270px); line-height: .84; letter-spacing: -.035em; margin: 0; }
-.ouv__sur { display: block; margin: 0 0 3vh; font-family: var(--corps); font-size: 15px; line-height: 1.4; letter-spacing: 0; color: var(--voile); white-space: normal; }
-.l { display: block; white-space: nowrap; }
-.l > span { display: inline-block; }
-.l2, .l4 { text-align: right; }
-.l4 em { font-style: italic; color: var(--craie); position: relative; display: inline-block; padding-right: .04em; }
-.trait { position: absolute; left: 0; right: 0; bottom: -.08em; width: 100%; height: .18em; overflow: visible; }
-.trait path { fill: none; stroke: var(--craie); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.ouv__bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-top: 5vh; padding-bottom: 26px; }
-.ouv__bas p { margin: 0; max-width: 40ch; color: var(--voile); font-size: clamp(17px, 1.4vw, 20px); }
-.ruban { position: relative; padding-block: 14px 30px; }
-.defile { display: flex; width: max-content; white-space: nowrap; }
-.rang { width: 124vw; margin-left: -12vw; overflow: hidden; padding-block: 10px; }
-.rang--a { background: var(--craie); color: var(--ardoise); transform: rotate(-2.2deg); }
-.rang--b { background: var(--papier); color: var(--ardoise); transform: rotate(1.4deg); margin-top: -6px; }
-.defile span { font-family: var(--affiche); font-style: italic; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.1; padding-right: .6em; }
-.defile span::after { content: "✳"; font-style: normal; font-size: .55em; vertical-align: .35em; padding-left: .6em; }
-.mvt .rang--a .defile { animation: defile 38s linear infinite; }
-.mvt .rang--b .defile { animation: defile 46s linear infinite reverse; }
-.ruban:hover .defile { animation-play-state: paused; }
-@keyframes defile { to { transform: translateX(-50%); } }
-
-/* 2. Manifeste sur la brique */
-.mani { position: relative; z-index: 2; background: var(--brique); color: var(--papier); overflow: hidden; padding-block: 18vh 16vh; }
-.mani__un { position: absolute; right: -2vw; top: 50%; translate: 0 -50%; font-family: var(--affiche); font-style: italic; font-size: clamp(420px, 70vw, 1100px); line-height: .7; color: transparent; -webkit-text-stroke: 2px rgb(242 237 228 / .16); pointer-events: none; user-select: none; }
-.mani .etiq { color: rgb(242 237 228 / .9); margin: 0 0 4vh; }
-.mani h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(52px, 11vw, 190px); line-height: .9; letter-spacing: -.035em; margin: 0; position: relative; }
-.mani h2 span { display: block; }
-.mani h2 .b { text-align: right; font-style: italic; color: var(--craie); }
-.mani__txt { position: relative; max-width: 36ch; margin: 6vh 0 0 auto; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; }
-.puces { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin: 5vh 0 0; padding: 0; list-style: none; max-width: 820px; }
-.puces li { padding: 10px 16px; border-radius: 999px; border: 1.5px solid rgb(242 237 228 / .6); font-weight: 500; font-size: 15px; background: var(--brique); }
-.puces li:nth-child(3n+1) { background: var(--craie); color: var(--ardoise); border-color: var(--craie); }
-
-/* 3. Piste : cinq chapitres plein écran, un geste = un chapitre */
-.piste { position: relative; z-index: 3; background: var(--ardoise); }
-.piste__vue { position: relative; height: 100vh; height: 100lvh; overflow: hidden; }
-.piste__rail { display: flex; height: 100%; width: max-content; }
-.pan { position: relative; flex: none; width: var(--vw, 100vw); height: 100%; overflow: hidden; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding-top: calc(env(safe-area-inset-top, 0px) + 84px); padding-bottom: calc(var(--barre-bas) + 24px + 100lvh - 100svh); }
-.pan--papier { background: var(--papier); color: var(--ardoise); --trait: var(--ardoise); --fond-fig: var(--papier-clair); --mot: var(--ardoise); }
-.pan--ardoise { background: var(--ardoise); color: var(--papier); --trait: var(--papier); --fond-fig: var(--ardoise-2); --mot: var(--craie); }
-.pan--brique { background: var(--brique); color: var(--papier); --trait: var(--papier); --fond-fig: #8A3520; --mot: var(--craie); }
-.pan--brique .pan__etiq, .pan--brique .pan__faits li::before { opacity: .92; }
-.pan--tableau { background: var(--tableau); color: var(--papier); --trait: var(--papier); --fond-fig: #24493D; --mot: var(--papier); }
-.pan__etiq { margin: 0; opacity: .75; }
-.pan__n { display: none; margin-right: 10px; padding: 2px 7px; border-radius: 999px; background: var(--ardoise); color: var(--craie); }
-.pan--ardoise .pan__n { background: var(--papier); color: var(--ardoise); }
-.pan__mot { margin: 0; font-family: var(--affiche); font-style: italic; font-weight: 400; font-size: clamp(92px, 25vw, 300px); line-height: .82; letter-spacing: -.04em; color: var(--mot); white-space: nowrap; }
-.pan__txt { margin: 0; font-family: var(--affiche); font-weight: 400; font-size: clamp(30px, 8.4vw, 54px); line-height: 1.04; letter-spacing: -.015em; max-width: 19ch; text-wrap: balance; }
-.pan__fig { margin: 10px 0 0; width: 100%; max-width: 440px; }
-.compteur { position: absolute; z-index: 5; left: 50%; translate: -50% 0; top: calc(env(safe-area-inset-top, 0px) + 21px); display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 999px; background: var(--ardoise); color: var(--papier); font-family: var(--mono); font-size: 12px; }
-.compteur b { font-weight: 500; color: var(--craie); }
-.compteur i { display: block; width: 56px; height: 2px; background: rgb(242 237 228 / .22); position: relative; overflow: hidden; }
-.compteur i::after { content: ""; position: absolute; inset: 0; background: var(--craie); transform-origin: left; transform: scaleX(var(--p, .2)); transition: transform .35s var(--sortie); }
-
-/* Scènes dessinées en code */
-.vignette { background: var(--fond-fig); border: 1.5px solid var(--trait); border-radius: 18px; padding: 16px 18px; }
-.recherche { display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 50px; border-radius: 999px; border: 1.5px solid var(--trait); background: var(--fond-fig); font-size: 17px; }
-.recherche svg { width: 18px; height: 18px; flex: none; }
-.recherche svg * { fill: none; stroke: currentColor; stroke-width: 2; }
-.caret { display: inline-block; width: 2px; height: 1.1em; background: currentColor; vertical-align: -3px; margin-left: 1px; animation: clignote 1s steps(1) infinite; }
-@keyframes clignote { 50% { opacity: 0; } }
-.fiche { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
-.fiche b { font-size: 18px; }
-.fiche .etiq { font-size: 12px; opacity: .7; grid-column: 1; }
-.fiche .rang-1 { grid-row: 1 / span 3; grid-column: 2; font-family: var(--affiche); font-size: 54px; line-height: 1; }
-.etoiles { display: flex; gap: 5px; }
-.etoiles svg { width: 22px; height: 22px; }
-.etoiles path { fill: var(--craie); stroke: var(--ardoise); stroke-width: 1.5; stroke-linejoin: round; }
-.bulle { margin-left: auto; width: fit-content; max-width: 88%; padding: 12px 16px; border-radius: 18px 18px 4px 18px; background: var(--papier); color: var(--ardoise); font-size: 17px; min-height: 26px; }
-.reponse { margin-top: 14px; padding: 16px; border-radius: 18px 18px 18px 4px; border: 1.5px solid rgb(242 237 228 / .28); }
-.reponse .etiq { font-size: 12px; opacity: .7; }
-.reponse p { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--voile); }
-.reponse p mark { background: linear-gradient(var(--craie), var(--craie)) no-repeat 0 0 / 100% 100%; color: var(--ardoise); padding: 1px 6px; border-radius: 6px; font-weight: 600; }
-.photo { position: relative; }
-.photo__cadre { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; border: 1.5px solid rgb(242 237 228 / .28); }
-.photo__cadre img { display: block; width: 100%; height: auto; object-fit: cover; object-position: 50% 45%; }
-.photo__qui { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.photo__qui span { padding: 6px 11px; border-radius: 999px; background: var(--papier); color: var(--tableau); font-size: 13px; font-weight: 500; }
-.photo__qui .vous { background: var(--craie); color: var(--ardoise); font-weight: 600; }
-.ecran { box-sizing: border-box; position: relative; border-radius: 22px; padding: 10px; background: #0d0f10; box-shadow: 0 30px 60px -20px rgb(30 36 39 / .45); }
-.ecran img { display: block; width: 100%; height: auto; border-radius: 13px; }
-.ecran figcaption { margin: 10px 4px 2px; font-size: 12px; color: rgb(242 237 228 / .72); }
-.tdb { display: grid; gap: 10px; align-content: start; }
-.tdb__tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.tdb__direct { display: inline-flex; align-items: center; gap: 6px; }
-.tdb__direct i { width: 8px; height: 8px; border-radius: 50%; background: #2F8F57; }
-.tdb__tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.tuile { display: grid; gap: 4px; padding: 11px 13px; border: 1.5px solid var(--trait); border-radius: 16px; background: var(--fond-fig); }
-.tuile span { font-size: 14px; font-weight: 600; }
-.tuile svg { display: block; width: 100%; height: auto; overflow: visible; }
-.tuile .aire { fill: var(--craie); opacity: .45; }
-.tuile .courbe { fill: none; stroke: var(--ardoise); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tuile .point { fill: var(--craie); stroke: var(--ardoise); stroke-width: 1.8; }
-.tuile b { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
-.tdb__barres { display: none; align-items: flex-end; gap: 6px; height: 96px; padding: 14px 16px 0; border: 1.5px solid var(--trait); border-radius: 16px; background: var(--fond-fig); overflow: hidden; }
-.tdb__barres i { flex: 1; height: var(--h); border-radius: 5px 5px 0 0; background: var(--ardoise); transform-origin: 50% 100%; }
-.tdb__barres i:last-child { background: var(--craie); box-shadow: inset 0 0 0 1.5px var(--ardoise); }
-.tdb__prio { display: none; margin: 0; padding: 0; list-style: none; gap: 8px; }
-.tdb__prio li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
-.tdb__prio svg { width: 20px; height: 20px; flex: none; }
-.tdb__prio rect { fill: var(--craie); stroke: var(--ardoise); stroke-width: 1.5; }
-.tdb__prio .coche { fill: none; stroke: var(--ardoise); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.plan { display: none; margin-top: 12px; border: 1.5px solid var(--trait); border-radius: 18px; overflow: hidden; background: var(--fond-fig); }
-.plan svg { display: block; width: 100%; height: auto; }
-.plan .riv { fill: none; stroke: #CFE0E6; stroke-width: 22; stroke-linecap: round; }
-.plan .rues path { fill: none; stroke: rgb(30 36 39 / .12); stroke-width: 7; stroke-linecap: round; }
-.plan .e-gris path { fill: #B5AEA2; }
-.plan .e-gris circle, .plan .e-1 circle { fill: var(--papier-clair); }
-.plan .e-1 path { fill: var(--craie); stroke: var(--ardoise); stroke-width: 2; }
-.plan .e-1 text { font-family: var(--corps); font-weight: 700; font-size: 14px; fill: var(--ardoise); text-anchor: middle; }
-.plan .halo { fill: none; stroke: var(--craie); stroke-width: 3; }
-.mvt .plan .halo { opacity: 0; }
-.pan__faits { display: none; margin: 0; padding: 0; list-style: none; gap: 10px 26px; counter-reset: f; }
-.pan__faits li { display: flex; gap: 10px; align-items: baseline; font-size: 16px; line-height: 1.35; }
-.pan__faits li::before { content: counter(f, decimal-leading-zero); counter-increment: f; font-family: var(--mono); font-size: 12px; opacity: .7; }
-
-/* 4. Le test en direct, sur le papier : on enchaîne sur le tableau de bord */
-.essai { position: relative; z-index: 4; background: var(--papier); color: var(--ardoise); padding-block: clamp(80px, 12vh, 140px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
-.essai .etiq { margin: 0 0 3vh; color: #5E5850; }
-.essai h2 { font-size: clamp(52px, 8.4vw, 132px); line-height: .9; }
-.essai h2 em { display: block; }
-.essai h2 em span { background: linear-gradient(var(--craie), var(--craie)) no-repeat 0 88% / 100% .18em; }
-.essai__txt { margin: 4vh 0 0; max-width: 34ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; }
-.essai .tv { --nuit: var(--ardoise); box-shadow: 0 40px 80px -40px rgb(30 36 39 / .6); }
-.essai .tv input { background: var(--ardoise-2); }
-.essai__test { max-width: 640px; width: 100%; }
-
-/* 5. Les métiers, sur l'ardoise */
-.metiers { position: relative; z-index: 4; background: var(--ardoise); color: var(--papier); padding-block: clamp(80px, 14vh, 160px); overflow: hidden; }
-.metiers .etiq { color: var(--voile); margin: 0 0 3vh; }
-.metiers h2 { font-size: clamp(48px, 8vw, 128px); line-height: .9; max-width: 14ch; }
-.metiers h2 em { color: var(--craie); }
-.metiers__liste { list-style: none; margin: 8vh 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1.5px solid rgb(242 237 228 / .2); }
-.metier { position: relative; display: grid; gap: 8px; padding-block: 22px 24px; border-bottom: 1.5px solid rgb(242 237 228 / .2); }
-.metier h3 { margin: 0; font-family: var(--affiche); font-weight: 400; font-size: clamp(32px, 3.4vw, 50px); line-height: 1; letter-spacing: -.02em; }
-.metier--phare h3 { font-style: italic; color: var(--craie); }
-.metier__badge { display: inline-block; vertical-align: middle; margin-left: 12px; font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: var(--craie); color: var(--ardoise); padding: 4px 9px; border-radius: 999px; }
-.metier p { margin: 0; color: var(--voile); max-width: 46ch; }
-.metier__plus { font-size: 15px; }
-.metier__plus .etiq { margin: 0 8px 0 0; color: var(--craie); font-size: 11px; }
-.metier__lien { justify-self: start; margin-top: 4px; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgb(242 237 228 / .4); }
-.metier__lien::after { content: ""; position: absolute; inset: 0; }
-@media (hover: hover) and (pointer: fine) { .metier__lien:hover { text-decoration-color: var(--craie); } }
-
-/* 6. La zone, sur le papier : la carte se dessine au trait */
-.zone { position: relative; z-index: 4; background: var(--papier); color: var(--ardoise); padding-block: clamp(80px, 14vh, 160px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; overflow: hidden; }
-.zone .etiq { margin: 0 0 3vh; color: #5E5850; }
-.zone h2 { font-size: clamp(48px, 6.6vw, 110px); line-height: .9; }
-.zone h2 em { color: var(--brique); }
-.zone__txt { margin: 4vh 0 0; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); }
-.villes { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.villes li { font-family: var(--mono); font-size: 12px; border: 1.5px solid rgb(30 36 39 / .25); border-radius: 999px; padding: 4px 10px; }
-.villes a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.carte { margin: 0; }
-.carte svg { width: 100%; height: auto; display: block; overflow: visible; }
-.carte__canton { fill: #EAE3D6; stroke: rgb(30 36 39 / .3); stroke-width: 1.4; stroke-linejoin: round; }
-.carte__ge { fill: rgb(255 210 63 / .55); stroke: var(--ardoise); stroke-width: 1.6; stroke-linejoin: round; }
-.carte__lac { fill: #CFE0E6; }
-.carte__lac-nom { fill: #5E7A84; font-family: var(--serif); font-style: italic; font-size: 30px; letter-spacing: .04em; }
-.carte__route { fill: none; stroke: var(--brique); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.carte.allume .carte__route { stroke-dashoffset: 0; transition: stroke-dashoffset var(--duree, 2.4s) linear var(--debut, .2s); }
-.carte__ville text { fill: var(--ardoise); font-family: var(--grotesk); font-size: 30px; font-weight: 550; paint-order: stroke; stroke: var(--papier); stroke-width: 6px; stroke-linejoin: round; opacity: .35; transition: opacity .5s; transition-delay: var(--d); }
-.carte__point { fill: #B5AEA2; stroke: var(--ardoise); stroke-width: 0; transform-box: fill-box; transform-origin: center; transform: scale(.55); transition: fill .5s, stroke-width .5s, transform .5s var(--sortie); transition-delay: var(--d); }
-.carte.allume .carte__point { fill: var(--craie); stroke-width: 2.4; transform: none; }
-.carte.allume .carte__ville text { opacity: 1; }
-.carte__onde { fill: none; stroke: var(--brique); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.carte.allume .carte__onde { animation: onde 2.6s ease-out .4s 1; }
-@keyframes onde { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(3.2); } }
-html:not(.mvt) .carte__route { stroke-dashoffset: 0; }
-html:not(.mvt) .carte__point { fill: var(--craie); stroke-width: 2.4; transform: none; }
-html:not(.mvt) .carte__ville text { opacity: 1; }
-.carte figcaption { font-family: var(--mono); font-size: 12px; color: #5E5850; margin-top: 12px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
-.carte__item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.carte__cle { width: 12px; height: 12px; border: 1px solid rgb(30 36 39 / .3); background: #EAE3D6; display: inline-block; }
-.carte__cle--ge { border-color: var(--ardoise); background: rgb(255 210 63 / .55); }
-
-/* 7. Les deux branches, sur la brique */
-.branches { position: relative; z-index: 4; background: var(--brique); color: var(--papier); padding-block: clamp(64px, 10vh, 120px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.branche { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; min-height: 340px; padding: clamp(26px, 4vw, 52px); border-radius: 26px; text-decoration: none; background: var(--papier); color: var(--ardoise); transition: translate .3s var(--sortie); }
-/* Le survol passe par « translate » : GSAP anime « transform » à l'arrivée, une transition CSS sur transform fausserait ses valeurs */
-.branche .etiq { margin: 0 0 auto; color: var(--brique); }
-.branche > div { display: flex; flex-direction: column; height: 100%; }
-.branche h2 { font-size: clamp(36px, 4vw, 64px); line-height: .95; margin-top: 40px; max-width: 14ch; }
-.branche p:not(.etiq) { margin: 18px 0 0; max-width: 46ch; }
-.branche__fleche { font-family: var(--affiche); font-size: clamp(48px, 6vw, 88px); line-height: 1; transition: transform .3s var(--sortie); }
-.branche--ia { background: var(--ardoise); color: var(--papier); }
-.branche--ia .etiq, .branche--ia h2 em { color: var(--craie); }
-@media (hover: hover) and (pointer: fine) { .branche:hover { translate: 0 -4px; } .branche:hover .branche__fleche { transform: translateX(8px); } }
-
-/* 8. Questions fréquentes, sur le papier */
-.questions { position: relative; z-index: 4; background: var(--papier); color: var(--ardoise); padding-block: clamp(80px, 14vh, 160px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
-.questions .etiq { margin: 0 0 3vh; color: #5E5850; }
-.questions h2 { font-size: clamp(48px, 6.4vw, 104px); line-height: .9; max-width: 12ch; }
-.faq { border-top: 1.5px solid var(--ardoise); }
-.faq__item { border-bottom: 1px solid rgb(30 36 39 / .18); }
-.faq__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: clamp(18px, 1.7vw, 22px); font-weight: 550; letter-spacing: -.015em; }
-.faq__item summary::-webkit-details-marker { display: none; }
-.faq__plus { position: relative; width: 28px; height: 28px; flex: none; border: 1.5px solid var(--ardoise); border-radius: 50%; transition: background-color .2s; }
-.faq__plus::before, .faq__plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; background: var(--ardoise); transform: translate(-50%, -50%); transition: transform .3s var(--sortie); }
-.faq__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
-.faq__item[open] .faq__plus { background: var(--craie); }
-.faq__item[open] .faq__plus::after { transform: translate(-50%, -50%) rotate(0deg); }
-.faq__item p { margin: 0 0 22px; max-width: 62ch; color: #3A3F42; }
-.faq__suite { margin: 28px 0 0; font-weight: 600; }
-.faq__suite a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgb(30 36 39 / .3); }
-@media (hover: hover) and (pointer: fine) { .faq__item summary:hover .faq__plus { background: var(--craie); } }
-
-/* 9. Fin sur le vert tableau : le numéro roule */
-.fin { position: relative; z-index: 4; min-height: 100svh; box-sizing: border-box; background: var(--tableau); color: var(--papier); padding-block: 14vh calc(var(--barre-bas) + 40px); overflow: hidden; display: flex; flex-direction: column; }
-.fin .etiq { color: var(--voile); margin: 0 0 4vh; }
-.fin h2 { font-family: var(--affiche); font-weight: 400; font-size: clamp(52px, 10vw, 160px); line-height: .9; letter-spacing: -.03em; margin: 0; }
-.fin h2 em { color: var(--craie); }
-.fin__sous { margin: 3vh 0 0; max-width: 34ch; color: var(--voile); font-size: clamp(18px, 1.6vw, 22px); }
-.numero { display: inline-block; align-self: flex-start; margin: 6vh 0 3vh; font-family: var(--affiche); font-size: clamp(40px, 13vw, 220px); line-height: 1; color: var(--craie); letter-spacing: -.02em; white-space: nowrap; text-decoration: none; }
-.numero__roue { display: none; }
-.mvt .numero__txt { display: none; }
-.mvt .numero__roue { display: inline-flex; }
-.col { display: inline-block; height: 1em; overflow: hidden; text-align: center; width: .56em; }
-.col > span { display: block; }
-.col > span > span { display: block; height: 1em; }
-.espace { display: inline-block; width: .3em; }
-.mois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 2vh 0 5vh; padding: 0; list-style: none; max-width: 900px; }
-.mois li { border-top: 1.5px solid rgb(242 237 228 / .3); padding-top: 12px; }
-.mois b { display: block; font-family: var(--affiche); font-weight: 400; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; }
-.mois span { font-size: 14px; color: var(--voile); }
-.fin__bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-top: auto; }
-.fin__bas p { margin: 0; color: var(--voile); }
-.fin__bas p b { color: var(--papier); font-weight: 600; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.fin .btn { font-size: 16px; }
-.fin .btn--creux { color: var(--papier); border: 1.5px solid rgb(242 237 228 / .5); }
-
-@media (min-width: 900px) {
-  .pan { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 5vw; row-gap: 18px; align-content: center; padding-top: calc(env(safe-area-inset-top, 0px) + 110px); padding-bottom: 64px; }
-  .pan__etiq { grid-column: 1; }
-  .pan__mot { grid-column: 1; font-size: clamp(120px, 15vw, 260px); }
-  .pan__txt { grid-column: 1; font-size: clamp(32px, 2.9vw, 50px); }
-  .pan__faits { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 3vh; padding-top: 18px; border-top: 1.5px solid currentColor; max-width: 640px; }
-  .pan__fig { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: center; margin: 0; max-width: 560px; }
-  .plan { display: block; }
-  .tdb__barres { display: flex; }
-  .tdb__prio { display: grid; }
-  .tuile span { font-size: 16px; }
-  .pan__fig.ecran { max-width: min(560px, calc((100svh - 240px) * 1.05)); }
-  .pan__fig.photo { max-width: 600px; }
-  .photo__qui { left: 20px; right: 20px; bottom: 20px; gap: 8px; }
-  .photo__qui span { font-size: 15px; padding: 8px 14px; }
-  .recherche { min-height: 62px; font-size: 21px; padding: 0 22px; gap: 12px; }
-  .recherche svg { width: 22px; height: 22px; }
-  .vignette { padding: 20px 24px; border-radius: 22px; }
-  .fiche b { font-size: 23px; }
-  .fiche .rang-1 { font-size: 78px; }
-  .etoiles svg { width: 26px; height: 26px; }
-  .bulle { font-size: 22px; padding: 16px 22px; border-radius: 22px 22px 6px 22px; }
-  .reponse { padding: 22px 24px; border-radius: 22px 22px 22px 6px; }
-  .reponse p { font-size: 20px; }
-  .essai { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6vw; align-items: center; }
-  .essai__test { justify-self: end; }
-  .metiers__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5vw; }
-  .zone { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 5vw; }
-  .branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .branche { min-height: 440px; }
-  .questions { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 6vw; align-items: start; }
-  .questions__tete { position: sticky; top: 110px; }
-}
-@media (max-width: 899px) {
-  :root { --barre-bas: calc(84px + env(safe-area-inset-bottom, 0px)); }
-  .compteur { display: none; }
-  .pan__n { display: inline-block; }
-  .ouv { padding-bottom: calc(var(--barre-bas) + 4px); }
-  .fin .actions .btn--craie { display: none; }
-  .mois { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .mois li { padding-block: 12px; }
-  .branche { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .branche h2 { margin-top: 28px; }
-  .branche__fleche { justify-self: end; }
-}
-/* Téléphone debout : la figure prend la place qui reste, jamais sous la barre du bas */
-@media (max-width: 899px) and (min-height: 521px) {
-  .mvt .pan { grid-template-rows: auto auto auto minmax(0, 1fr); align-content: stretch; }
-  .mvt .pan__fig { min-height: 0; align-self: stretch; overflow: hidden; container-type: size; }
-  .mvt .pan__fig.deborde { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
-  .mvt .pan__fig.photo, .mvt .pan__fig.ecran { align-self: start; container-type: normal; max-height: 100%; display: flex; flex-direction: column; -webkit-mask-image: none; mask-image: none; }
-  .mvt .photo__cadre { min-height: 0; flex: 0 1 auto; }
-  .mvt .photo__cadre img, .mvt .ecran img { min-height: 0; flex: 0 1 auto; object-fit: cover; }
-  .mvt .ecran img { object-position: 50% 0; }
-}
-@container (max-height: 190px) {
-  .recherche { min-height: 42px; font-size: 15px; }
-  .fiche { margin-top: 8px; }
-  .vignette { padding: 10px 14px; }
-  .bulle { font-size: 15px; padding: 8px 13px; }
-  .reponse { margin-top: 8px; padding: 10px 13px; }
-  .reponse .etiq { display: none; }
-  .reponse p { margin-top: 0; font-size: 15px; }
-  .tuile { padding: 8px 11px; }
-}
-@container (max-height: 150px) {
-  .fiche .etiq, .tdb__tete { display: none; }
-}
-@media (max-width: 420px) {
-  .photo__qui span:nth-child(n+3) { display: none; }
-}
-@media (max-width: 899px) and (max-height: 620px) {
-  .pan { gap: 10px; padding-top: calc(env(safe-area-inset-top, 0px) + 74px); }
-  .recherche { min-height: 44px; font-size: 16px; }
-  .bulle { font-size: 15px; padding: 9px 14px; }
-  .reponse { margin-top: 10px; padding: 12px 14px; }
-  .reponse p { margin-top: 6px; font-size: 15px; }
-}
-@media (max-width: 899px) and (max-height: 700px) {
-  .pan__mot { font-size: clamp(80px, 21vw, 120px); }
-  .pan__txt { font-size: 28px; }
-}
-/* Écran bas (téléphone à l'horizontale) : chapitres empilés, bouton du test en haut */
-@media (max-height: 520px) {
-  :root { --barre-bas: 0px; }
-  .piste__vue { height: auto; }
-  .piste__rail { flex-direction: column; width: auto; }
-  .pan { width: 100%; height: auto; min-height: 0; padding-top: 96px; padding-bottom: 64px; }
-  .compteur { display: none; }
-  .ouv { padding-bottom: 0; }
-}
-/* Sans la couche de mouvement (mouvement réduit ou scripts absents) : chapitres empilés */
-html:not(.mvt) .piste__vue { height: auto; }
-html:not(.mvt) .piste__rail { flex-direction: column; width: auto; }
-html:not(.mvt) .pan { width: 100%; min-height: 100svh; height: auto; }
-html:not(.mvt) .compteur { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .caret { animation: none; }
-  .carte__route { stroke-dashoffset: 0; }
-  .carte__point { fill: var(--craie); stroke-width: 2.4; transform: none; }
-  .carte__ville text { opacity: 1; }
-  .branche, .branche__fleche, .faq__plus::before, .faq__plus::after { transition: none; }
-}
-@media print { .ruban, .compteur { display: none; } .piste__vue { height: auto; } .piste__rail { flex-direction: column; width: auto; } .pan { width: 100%; height: auto; } }
-</style>
+  <section class="fondateur cadre" aria-labelledby="t-fondateur" data-apparait>
+    <p class="surtitre">Qui vous répond</p>
+    <h2 id="t-fondateur">Malik Younes, conseiller en marketing et fondateur.</h2>
+    <p>Je pilote chaque projet, de la stratégie au jour du lancement. Derrière moi, une équipe d’indépendants que je connais et que je choisis selon le projet : publicité Meta, référencement Google (SEO) et sur les IA (GEO), développement, photo, vidéo et drone. Un seul interlocuteur, toute une équipe.</p>
+  </section>
+</Studio>
 
 <script>
-// Accueil « Ardoise vivante » : un seul moteur de défilement (Lenis, à la souris seulement), GSAP pour les scènes.
-// Rien ne bouge si « mouvement réduit » : la page reste empilée et entièrement lisible, comme sans JavaScript.
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
-
-const q = (s, r) => (r || document).querySelector(s);
-const qa = (s, r) => Array.from((r || document).querySelectorAll(s));
-
-// Un rechargement repart du haut : les animations reprennent depuis le début
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-
-// Rubans des métiers : contenu doublé pour une boucle sans couture
-qa('.defile').forEach((d) => { d.innerHTML += d.innerHTML; });
-
-// Roue du numéro : une colonne de chiffres par position
-const roue = q('.numero__roue');
-if (roue) '078 213 38 68'.split('').forEach((c) => {
-  if (c === ' ') { roue.insertAdjacentHTML('beforeend', '<span class="espace"></span>'); return; }
-  let pile = '';
-  for (let k = 0; k < 10; k++) pile += '<span>' + k + '</span>';
-  roue.insertAdjacentHTML('beforeend', '<span class="col" data-n="' + c + '"><span>' + pile + '</span></span>');
-});
-
-// Couleur réelle sous le bouton fixe visible : il passe en ardoise sur le ruban jaune
-function fond(f) { if (document.body.dataset.fond !== f) document.body.dataset.fond = f; }
-fond('ardoise');
-const barreBas = q('#barre');
-function majFond() {
-  const bas = barreBas && getComputedStyle(barreBas).display !== 'none' && barreBas.classList.contains('visible');
-  const c = bas ? q('#barre .btn--craie') : q('.tete__cta');
-  if (!c) return;
-  const r = c.getBoundingClientRect();
-  if (!r.width) return;
-  const els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-  for (const el of els) {
-    if (el.closest('.tete, .barre')) continue;
-    const sec = el.closest('[data-fond]');
-    if (sec && sec !== document.body) { fond(sec.dataset.fond); return; }
+  // Les photos de l'ouverture passent d'un coup d'éponge toutes les 3 s ; pause hors écran, rien sous « mouvement réduit ».
+  function planche() {
+    const p = document.querySelector('[data-planche]');
+    if (!p || p.dataset.pret || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    p.dataset.pret = '1';
+    const imgs = [...p.querySelectorAll('.planche__img')];
+    const eponge = p.querySelector('.planche__eponge');
+    const legende = p.querySelector('[data-planche-legende]');
+    const textes = JSON.parse(p.getAttribute('data-legendes') || '[]');
+    let i = 0, visible = true, t;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(p);
+    const suivant = () => {
+      if (!visible || document.hidden) return;
+      const avant = imgs[i]; i = (i + 1) % imgs.length; const apres = imgs[i];
+      eponge.classList.remove('passe'); void eponge.offsetWidth; eponge.classList.add('passe');
+      apres.classList.add('arrive');
+      legende.classList.add('change');
+      setTimeout(() => { legende.textContent = textes[i] || ''; legende.classList.remove('change'); }, 320);
+      setTimeout(() => { avant.classList.remove('est-la'); apres.classList.add('est-la'); apres.classList.remove('arrive'); }, 1150);
+    };
+    clearInterval(t); t = setInterval(suivant, 3000);
+    document.addEventListener('astro:before-swap', () => clearInterval(t), { once: true });
   }
-}
-// Recalcul seulement quand la page bouge (une fois par image au plus), pas en boucle permanente
-let fondPrevu = false;
-function prevoirFond() { if (fondPrevu) return; fondPrevu = true; requestAnimationFrame(() => { fondPrevu = false; majFond(); }); }
-addEventListener('scroll', prevoirFond, { passive: true });
-addEventListener('resize', prevoirFond, { passive: true });
-prevoirFond();
-
-// Fondu en bas d'une figure seulement si elle déborde vraiment
-function majDebord() {
-  qa('.pan__fig').forEach((f) => {
-    const der = f.lastElementChild, h = f.clientHeight;
-    const bas = der ? der.offsetTop + der.offsetHeight - f.offsetTop : 0;
-    f.classList.toggle('deborde', h > 0 && bas > h + 1);
-  });
-}
-
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Rend la main au navigateur entre deux scènes : la mise en place ne bloque plus l'écran d'un seul coup (TBT, INP)
-const pause = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
-if (!calme) demarrer();
-
-async function demarrer() {
-  document.documentElement.classList.add('mvt');
-  window.__vivante = true;
-  window.scrollTo(0, 0);
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  // ScrollTrigger remet le réglage du navigateur après chaque recalcul : on lui donne le nôtre
-  ScrollTrigger.clearScrollMemory('manual');
-
-  // Un seul moteur de défilement, et seulement à la souris (le défilement natif reste le meilleur au doigt)
-  let lenis = null;
-  if (matchMedia('(pointer: fine)').matches) {
-    lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.95 });
-    window.lenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    // Les liens vers une section de la page glissent jusqu'à elle (le bouton du test a son propre geste)
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const a = e.target.closest('a[href*="#"]'); if (!a) return;
-      const url = new URL(a.href, location.href);
-      if (url.pathname !== location.pathname || !url.hash) return;
-      const cible = document.getElementById(decodeURIComponent(url.hash.slice(1))); if (!cible) return;
-      e.preventDefault(); lenis.scrollTo(cible); history.pushState(null, '', url.hash);
-    });
-  }
-  const allerA = (y) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); };
-
-  // Largeur visible réelle (sans la barre de défilement de Windows), pour que chaque chapitre tombe pile
-  const majVw = () => document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
-  majVw();
-  ScrollTrigger.addEventListener('refreshInit', majVw);
-
-  function taper(el) {
-    const txt = el.dataset.texte, o = { n: 0 };
-    el.textContent = '';
-    return gsap.to(o, { n: txt.length, duration: Math.min(txt.length * 0.035, 1.1), ease: 'none', onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)); } });
-  }
-
-  // 1. Ouverture : les lignes arrivent de côtés opposés, puis le trait se dessine
-  const trait = q('.trait path'), longueur = q('.trait').getBoundingClientRect().width * 1.15 + 20;
-  gsap.set(trait, { strokeDasharray: longueur, strokeDashoffset: longueur });
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .to(trait, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', onComplete: () => gsap.set(trait, { clearProps: 'strokeDasharray,strokeDashoffset' }) }, 0.9)
-    .from('.rang', { xPercent: (i) => (i ? 30 : -30), duration: 1.4 }, 0.5);
-
-  // Au défilement, l'ardoise s'écarte, puis la brique recouvre tout
-  const sortie = { trigger: '.ouv', start: 'bottom bottom', end: '+=100%', scrub: true };
-  ScrollTrigger.create({ trigger: '.ouv', start: 'bottom bottom', end: '+=100%', pin: true, pinSpacing: false });
-  gsap.to(['.l1', '.l3'], { xPercent: -16, ease: 'none', scrollTrigger: sortie });
-  gsap.to(['.l2', '.l4'], { xPercent: 16, ease: 'none', scrollTrigger: sortie });
-  gsap.to('.titre', { scale: 1.1, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: sortie });
-
-  await pause();
-  // 2. Manifeste : bord en biais qui se redresse, phrases qui se croisent, pastilles qui tombent
-  gsap.fromTo('.mani', { clipPath: 'polygon(0% 12%, 100% 0%, 100% 100%, 0% 100%)' }, { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'none', scrollTrigger: { trigger: '.mani', start: 'top bottom', end: 'top 30%', scrub: true } });
-  const traverse = { trigger: '.mani', start: 'top bottom', end: 'bottom top', scrub: true };
-  gsap.fromTo('.mani h2 .a', { xPercent: 14 }, { xPercent: -4, ease: 'none', scrollTrigger: traverse });
-  gsap.fromTo('.mani h2 .b', { xPercent: -14 }, { xPercent: 4, ease: 'none', scrollTrigger: traverse });
-  gsap.fromTo('.mani__un', { rotation: -10, yPercent: 8 }, { rotation: 6, yPercent: -10, ease: 'none', scrollTrigger: traverse });
-  gsap.from('.puces li', { y: -120, rotation: () => gsap.utils.random(-24, 24), opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: 0.07, scrollTrigger: { trigger: '.puces', start: 'top 92%', once: true } });
-
-  await pause();
-  // 3. Chapitres
-  const rail = q('.piste__rail'), pans = qa('.pan'), compteur = q('.compteur'), num = q('.compteur b');
-  const n = pans.length;
-  const scenes = {
-    trouve: (p) => gsap.timeline({ paused: true })
-      .add(taper(q('.tape', p)))
-      .from(qa('.chute', p), { y: -40, opacity: 0, duration: 0.5, ease: 'bounce.out', stagger: 0.06 }, '-=0.2')
-      .fromTo(q('.halo', p), { scale: 0.4, opacity: 0.9, transformOrigin: '50% 50%' }, { scale: 1.8, opacity: 0, duration: 0.9, ease: 'power2.out', immediateRender: false }, '<0.35')
-      .from(q('.fiche', p), { y: 36, opacity: 0, duration: 0.7, ease: 'expo.out' }, '<0.05')
-      .from(q('.rang-1', p), { yPercent: 100, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, '-=0.4')
-      .from(qa('.etoiles svg', p), { scale: 0, rotation: -40, duration: 0.45, ease: 'back.out(2.4)', stagger: 0.07 }, '-=0.45'),
-    cite: (p) => gsap.timeline({ paused: true })
-      .from(q('.bulle', p), { scale: 0.6, opacity: 0, transformOrigin: '100% 100%', duration: 0.45, ease: 'back.out(1.8)' })
-      .add(taper(q('.tape', p)))
-      .from(q('.reponse', p), { y: 26, opacity: 0, duration: 0.6, ease: 'expo.out' }, '-=0.2')
-      .from(q('.reponse mark', p), { backgroundSize: '0% 100%', color: '#F2EDE4', duration: 0.6, ease: 'power2.inOut' }, '-=0.15'),
-    vu: (p) => gsap.timeline({ paused: true })
-      .fromTo(q('.photo__cadre', p), { clipPath: 'inset(0% 0% 100% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.1, ease: 'expo.inOut' })
-      .from(q('.photo__cadre img', p), { scale: 1.3, duration: 1.8, ease: 'expo.out' }, 0.2)
-      .from(qa('.photo__qui span', p), { y: 18, scale: 0.7, opacity: 0, duration: 0.5, ease: 'back.out(1.8)', stagger: 0.1 }, 0.8),
-    choisi: (p) => gsap.timeline({ paused: true })
-      .from(q('.ecran', p), { y: 60, rotation: 4, opacity: 0, duration: 0.9, ease: 'expo.out' })
-      .from(q('figcaption', p), { opacity: 0, duration: 0.4 }, '-=0.3'),
-    mesure: (p) => {
-      const courbes = qa('.courbe', p);
-      gsap.set(courbes, { strokeDasharray: 1, strokeDashoffset: 1 });
-      return gsap.timeline({ paused: true })
-        .from(qa('.tuile', p), { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.08 })
-        .to(courbes, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: 0.08 }, 0.2)
-        .from(qa('.aire', p), { opacity: 0, duration: 0.6, stagger: 0.08 }, 0.7)
-        .from(qa('.point', p), { scale: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2.5)', stagger: 0.08 }, 1)
-        .from(qa('.tdb__barres i', p), { scaleY: 0, duration: 0.7, ease: 'expo.out', stagger: 0.04 }, 0.4)
-        .from(qa('.tdb__prio li', p), { x: -16, opacity: 0, duration: 0.5, ease: 'expo.out', stagger: 0.12 }, 0.9)
-        .from(qa('.tdb__prio .coche', p), { strokeDashoffset: 1, duration: 0.35, ease: 'power2.out', stagger: 0.12 }, 1.15);
-    },
-  };
-
-  // Où en est-on dans les chapitres (gardé pendant une rotation ou un redimensionnement)
-  const etat = { dedans: false, chap: 0 };
-  let fige = null, piste = null;
-  const figer = () => { if (!fige) fige = { dedans: etat.dedans, chap: etat.chap }; };
-  window.addEventListener('resize', figer);
-  const mqBas = matchMedia('(max-height: 520px)');
-  if (mqBas.addEventListener) mqBas.addEventListener('change', figer);
-
-  // Gestes : chaque geste vise le chapitre voisin ; un geste enchaîné avant l'arrivée du précédent part de la cible du précédent
-  let depart = -1, base = -1, vise = null, resolu = true, cibleSnap = 0, dernierGeste = 0, debutPrec = 0, snapLance = false;
-  function position() {
-    const st = piste && piste.scrollTrigger;
-    if (!st) return -1;
-    const y = st.scroll();
-    if (y < st.start - 1) return -1;
-    if (y > st.end + 1) return n;
-    return st.progress * (n - 1);
-  }
-  const borne = (i) => Math.max(0, Math.min(n - 1, i));
-  const voisin = (b, sens) => (sens > 0 ? Math.floor(b) + 1 : Math.ceil(b) - 1);
-  function debutGeste(e) {
-    if (e.type === 'keydown' && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
-    const t = Date.now(), nouveau = t - dernierGeste > 280;
-    dernierGeste = t;
-    let sens = 0;
-    if (e.type === 'wheel') sens = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
-    else if (e.type === 'keydown') sens = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key] || 0;
-    if (!nouveau) return;
-    depart = position();
-    const dedans = depart >= 0 && depart <= n - 1, recent = t - debutPrec < 1600;
-    debutPrec = t;
-    if (dedans && !resolu && recent) base = snapLance ? cibleSnap : (vise !== null ? vise : Math.round(depart));
-    else base = dedans ? Math.round(depart) : depart;
-    vise = sens ? voisin(base, sens) : null;
-    resolu = false; snapLance = false;
-    // Le défilement doux repart de la position réelle, pas de celle d'avant l'aimantation
-    if (lenis) lenis.scrollTo(window.scrollY, { immediate: true, force: true });
-  }
-  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, debutGeste, { passive: true, capture: true }));
-  function cibler(x) {
-    const st = piste.scrollTrigger, segPx = (st.end - st.start) / (n - 1), eps = segPx > 0 ? 24 / segPx : 0.05;
-    let i;
-    if (Math.abs(x - depart) < eps) i = Math.round(base); // effleurement : on reste
-    else {
-      const sens = x > depart ? 1 : -1;
-      i = vise !== null && (vise - base) * sens > 0 ? vise : voisin(base, sens);
-      // un très grand geste peut aller plus loin, sans jamais revenir en arrière
-      if (sens > 0) i = Math.max(i, Math.floor(x)); else i = Math.min(i, Math.ceil(x));
-    }
-    i = borne(i);
-    cibleSnap = i; snapLance = true;
-    return i;
-  }
-
-  const mm = gsap.matchMedia();
-  mm.add({ grand: '(min-height: 521px)', bas: '(max-height: 520px)' }, (ctx) => {
-    const tls = pans.map((pan) => scenes[pan.dataset.fig](pan));
-    const jouer = (i) => () => tls[i].play();
-
-    if (ctx.conditions.bas) {
-      // Écran bas : chapitres empilés, chaque scène joue en arrivant
-      piste = null;
-      pans.forEach((pan, i) => ScrollTrigger.create({ trigger: pan, start: 'top 75%', onEnter: jouer(i), onEnterBack: jouer(i) }));
-      ScrollTrigger.create({
-        trigger: '.piste', start: 'top 50%', end: 'bottom 50%',
-        onToggle: (s) => { if (!fige) etat.dedans = s.isActive; },
-        onUpdate: () => {
-          if (fige) return;
-          const mi = innerHeight / 2;
-          pans.forEach((pan, i) => { const r = pan.getBoundingClientRect(); if (r.top <= mi && r.bottom > mi) etat.chap = i; });
-        },
-      });
-      return;
-    }
-
-    const dist = () => rail.scrollWidth - document.documentElement.clientWidth;
-    piste = gsap.to(rail, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: '.piste', start: 'top top', end: () => '+=' + dist() * 1.2, pin: true, scrub: 0.5, invalidateOnRefresh: true,
-        // Un geste mène au chapitre suivant ou précédent ; un très grand geste peut aller plus loin
-        snap: {
-          snapTo: (v) => cibler(v * (n - 1)) / (n - 1),
-          inertia: false, duration: { min: 0.3, max: 0.6 }, delay: 0.08, ease: 'power2.out',
-          onComplete: () => { resolu = true; vise = null; if (lenis) lenis.scrollTo(window.scrollY, { immediate: true, force: true }); },
-        },
-        onToggle: (s) => { if (!fige) etat.dedans = s.isActive; },
-        onUpdate: (s) => {
-          const i = Math.min(n - 1, Math.round(s.progress * (n - 1)));
-          if (!fige) etat.chap = i;
-          num.textContent = String(i + 1).padStart(2, '0');
-          compteur.style.setProperty('--p', (i + 1) / n);
-        },
-      },
-    });
-    pans.forEach((pan, i) => {
-      // Le mot géant glisse un peu moins vite que l'écran : léger relief
-      gsap.fromTo(q('.pan__mot', pan), { xPercent: 18 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: pan, containerAnimation: piste, start: 'left right', end: 'right left', scrub: true } });
-      if (i === 0) ScrollTrigger.create({ trigger: '.piste', start: 'top 60%', onEnter: jouer(0), onEnterBack: jouer(0) });
-      else ScrollTrigger.create({ trigger: pan, containerAnimation: piste, start: 'left 35%', end: 'right 35%', onEnter: jouer(i), onEnterBack: jouer(i), onLeave: jouer(i) });
-    });
-    return () => { piste = null; };
-  });
-
-  // Après une rotation ou un redimensionnement : on revient sur le même chapitre
-  ScrollTrigger.addEventListener('refresh', () => {
-    majDebord();
-    if (!fige) return;
-    const f = fige;
-    fige = null;
-    if (!f.dedans) return;
-    const st = piste && piste.scrollTrigger;
-    const y = st ? st.start + (st.end - st.start) * f.chap / (n - 1) : pans[f.chap].getBoundingClientRect().top + window.scrollY - 1;
-    allerA(y);
-    depart = base = cibleSnap = f.chap; vise = null; resolu = true;
-    etat.dedans = true; etat.chap = f.chap;
-  });
-  // Sur téléphone, un retour à la taille de départ n'est pas toujours vu : on recalcule à chaque changement de largeur
-  let largeur = innerWidth, attente = null;
-  window.addEventListener('resize', () => {
-    if (innerWidth === largeur) return;
-    largeur = innerWidth;
-    clearTimeout(attente);
-    attente = setTimeout(() => { figer(); ScrollTrigger.refresh(); }, 220);
-  });
-
-  await pause();
-  // 4. Le test : le titre arrive en deux temps, la carte du test s'ouvre depuis son bord haut
-  const arrivee = (trigger) => ({ trigger, start: 'top 80%', once: true });
-  gsap.from('.essai h2 > span', { xPercent: (i) => (i ? 24 : -24), opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: arrivee('.essai') });
-  // (sans décalage vertical : le bouton « Tester ma visibilité » vise le haut de la carte avant qu'elle ne soit arrivée)
-  gsap.from('.essai__test', { scale: 0.92, opacity: 0, transformOrigin: '50% 0%', duration: 1.1, ease: 'expo.out', scrollTrigger: arrivee('.essai') });
-
-  // 5. Métiers : chaque ligne entre par son côté
-  gsap.from('.metiers h2', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: arrivee('.metiers') });
-  qa('.metier').forEach((m, i) => gsap.from(m, { x: i % 2 ? 90 : -90, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 92%', once: true } }));
-
-  await pause();
-  // 6. Zone : la carte se dessine depuis Genève quand on arrive dessus
-  const carte = q('.carte');
-  if (carte) ScrollTrigger.create({ trigger: carte, start: 'top 75%', once: true, onEnter: () => carte.classList.add('allume') });
-  gsap.from('.zone h2', { x: -80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: arrivee('.zone') });
-
-  // 7. Branches : les deux cartes arrivent l'une après l'autre, légèrement penchées
-  gsap.from('.branche', { y: 90, rotation: (i) => (i ? 3 : -3), opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: arrivee('.branches') });
-
-  // 8. Questions
-  gsap.from('.questions h2', { x: -80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: arrivee('.questions') });
-
-  await pause();
-  // 9. Fin : le numéro roule, une colonne vers le haut, la suivante vers le bas
-  const cols = qa('.col');
-  cols.forEach((c, i) => gsap.set(c.firstChild, { y: i % 2 ? '-10em' : '1em' }));
-  gsap.from('.fin h2', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.fin', start: 'top 70%', once: true } });
-  ScrollTrigger.create({
-    trigger: '.numero', start: 'top 90%', once: true,
-    onEnter: () => cols.forEach((c, i) => gsap.to(c.firstChild, { y: (-c.dataset.n) + 'em', duration: 1.5, delay: i * 0.06, ease: 'power4.out' })),
-  });
-  gsap.from('.mois li', { y: 30, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.mois', start: 'top 90%', once: true } });
-
-  // Si la page a fini de charger pendant la mise en place, GSAP ne recalculera plus seul
-  if (document.readyState === 'complete') ScrollTrigger.refresh();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-}
+  document.addEventListener('astro:page-load', planche);
 </script>
+
+<style>
+  .une { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(32px, 5vw, 72px); padding: clamp(40px, 8vw, 112px) 0 clamp(56px, 8vw, 120px); }
+  .une h1 { font-size: var(--t-xxl); letter-spacing: -.05em; line-height: .95; margin: 18px 0 26px; }
+  .une__deux { color: var(--gris); }
+  .une__sous { font-size: var(--t-l); line-height: 1.4; color: var(--gris); max-width: 32ch; }
+  .une__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 36px; }
+  .planche { display: grid; gap: 14px; }
+  .planche__cadre { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--ardoise); }
+  .planche__img { position: absolute; inset: 0; clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); }
+  .planche__img.est-la { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); z-index: 1; }
+  .planche__img.arrive { z-index: 2; animation: essuie 1.1s var(--ease) both; }
+  .planche__img :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 4s linear; }
+  .planche__img.est-la :global(img), .planche__img.arrive :global(img) { transform: scale(1); }
+  .planche__eponge { position: absolute; z-index: 3; top: -10%; bottom: -10%; left: 0; width: 18%; background: var(--orange); transform: translateX(-260%) skewX(-16deg); opacity: 0; pointer-events: none; }
+  .planche__eponge.passe { animation: eponge 1.1s var(--ease) both; }
+  @keyframes essuie { from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); } }
+  @keyframes eponge { 0% { transform: translateX(-260%) skewX(-16deg); opacity: 1; } 99% { opacity: 1; } 100% { transform: translateX(720%) skewX(-16deg); opacity: 0; } }
+  .planche__legende { font-size: var(--t-s); font-weight: 500; color: var(--gris); display: flex; align-items: center; gap: 10px; min-height: 1.6em; }
+  .planche__legende::before { content: ''; width: 22px; height: 4px; background: var(--orange); transform: rotate(-20deg); border-radius: 2px; }
+  .planche__compteur { transition: opacity .3s; }
+  .planche__compteur.change { opacity: 0; }
+  @media (max-width: 860px) {
+    .une { grid-template-columns: 1fr; padding-top: 28px; }
+    .planche__cadre { aspect-ratio: 4 / 3; }
+  }
+
+  .tete-section { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; padding: clamp(32px, 5vw, 56px) 0 clamp(28px, 4vw, 44px); border-top: 1px solid var(--trait); }
+  .tete-section h2 { font-size: var(--t-xl); }
+  .tete-section p { color: var(--gris); max-width: 46ch; }
+  .tete-section--clair { border-color: #3A4147; }
+  .tete-section--clair p { color: #B9B6AE; }
+  @media (max-width: 760px) { .tete-section { grid-template-columns: 1fr; } }
+
+  .projets__liste { display: grid; gap: clamp(20px, 3vw, 32px); }
+
+  .services { margin-top: clamp(72px, 10vw, 136px); }
+  .services__grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+  .service { background: #fff; border-radius: 14px; padding: 28px; display: grid; align-content: start; gap: 12px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .service:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(29 34 38 / .35); }
+  .service h3 { width: fit-content; background-image: linear-gradient(var(--orange), var(--orange)); background-size: 0% 4px; background-position: 0 95%; background-repeat: no-repeat; transition: background-size .6s var(--ease); }
+  .service:hover h3 { background-size: 100% 4px; }
+  @media (prefers-reduced-motion: reduce) { .service, .service h3 { transition: none; } .service:hover { transform: none; } }
+  .service h3 { font-size: 1.625rem; }
+  .service p { color: var(--gris); }
+  .service ul { list-style: none; padding: 14px 0 0; margin: 4px 0 0; border-top: 1px solid var(--papier-2); display: grid; gap: 6px; font-size: var(--t-s); }
+  .service li::before { content: ''; display: inline-block; width: 10px; height: 3px; background: var(--orange); margin-right: 10px; vertical-align: middle; transform: rotate(-35deg); }
+  @media (max-width: 860px) { .services__grille { grid-template-columns: 1fr; } }
+
+  .methode { background: var(--ardoise); color: var(--papier); margin-top: clamp(72px, 10vw, 136px); padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 9vw, 112px); }
+  .methode__liste { list-style: none; margin: 0; padding: 0; }
+  .geste { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px 48px; align-items: end; padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid #3A4147; }
+  .geste:last-child { border-bottom: 0; }
+  .geste h3 { font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.5rem); letter-spacing: -.05em; line-height: .95; font-weight: 650; }
+  .geste p { color: #C7C3BA; max-width: 38ch; padding-bottom: .4em; }
+  .geste__mot { position: relative; display: inline-block; }
+  .geste__mot::after { content: ''; position: absolute; left: -2%; right: -2%; height: .16em; background: var(--orange); border-radius: .08em; transform-origin: left center; transform: scaleX(1) rotate(var(--r, -2deg)); transition: transform .9s var(--ease) .15s; }
+  .geste--efface .geste__mot { color: #7D8389; transition: color .6s .5s; }
+  .geste--efface .geste__mot::after { top: 52%; }
+  .geste--reecrit .geste__mot::after { bottom: -.06em; }
+  .geste--decolle .geste__mot { transform: translateY(-.14em) rotate(-3deg); transition: transform 1s var(--ease) .35s; }
+  .geste--decolle .geste__mot::after { bottom: -.2em; --r: -3deg; }
+  :global(.js-apparait) .geste:not(.vu) .geste__mot::after { transform: scaleX(0) rotate(var(--r, -2deg)); }
+  :global(.js-apparait) .geste--efface:not(.vu) .geste__mot { color: inherit; }
+  :global(.js-apparait) .geste--decolle:not(.vu) .geste__mot { transform: none; }
+  @media (max-width: 760px) { .geste { grid-template-columns: 1fr; } }
+
+  .terrain { background: var(--ardoise); color: var(--papier); padding: 0 0 clamp(64px, 9vw, 112px); overflow: hidden; }
+  .terrain__defile { border-bottom: 1px solid #3A4147; padding: 18px 0; margin-bottom: clamp(40px, 6vw, 72px); white-space: nowrap; }
+  .terrain__piste { display: inline-flex; animation: defile 38s linear infinite; }
+  .terrain__piste span { display: inline-flex; align-items: center; font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: 600; letter-spacing: -.03em; color: #8E949A; }
+  .terrain__piste i { display: inline-block; width: 28px; height: 6px; margin: 0 28px; background: var(--orange); border-radius: 3px; transform: rotate(-20deg); }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  .terrain__tete { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+  .terrain__tete h2 { font-size: var(--t-xl); }
+  .terrain__tete p { color: #B9B6AE; max-width: 44ch; }
+  .terrain__impact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: clamp(20px, 3vw, 32px) 0; margin-bottom: clamp(32px, 5vw, 56px); border-top: 1px solid #3A4147; border-bottom: 1px solid #3A4147; }
+  .terrain__impact { display: block; }
+  .terrain__impact-titre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 0; }
+  .terrain__impact-detail { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 20px 0 0; padding: 0; color: #C7C3BA; font-size: var(--t-s, .95rem); }
+  .terrain__impact-detail b { color: #F4F1EA; font-weight: 650; font-variant-numeric: tabular-nums; margin-right: .3em; }
+  .terrain__impact strong { font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem); font-weight: 650; letter-spacing: -.05em; line-height: 1; color: var(--orange); }
+  .terrain__impact span { color: #C7C3BA; max-width: 40ch; font-size: var(--t-l); line-height: 1.35; }
+  .terrain__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
+  .reel { margin: 0; display: grid; gap: 14px; }
+  .reel:nth-child(2) { margin-top: clamp(32px, 6vw, 96px); }
+  .reel:nth-child(3) { margin-top: clamp(12px, 2.5vw, 40px); }
+  .reel__video { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; }
+  .reel__video video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+  .reel:hover .reel__video video { transform: scale(1.03); }
+  .reel figcaption { display: grid; gap: 2px; font-size: var(--t-s); }
+  .reel figcaption span { color: #9C9A94; }
+  @media (max-width: 760px) {
+    .terrain__tete { grid-template-columns: 1fr; }
+    .terrain__reels { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * clamp(20px, 5vw, 56px)); padding-right: 20px; }
+    .reel { scroll-snap-align: start; margin-top: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .terrain__piste { animation: none; } }
+
+  .fondateur { padding-top: clamp(72px, 10vw, 128px); max-width: 860px; margin-left: max((100% - 1240px) / 2, clamp(20px, 5vw, 56px)); }
+  .fondateur h2 { font-size: var(--t-xl); margin: 14px 0 22px; }
+  .fondateur p:last-child { font-size: var(--t-l); line-height: 1.45; color: var(--gris); }
+</style>
