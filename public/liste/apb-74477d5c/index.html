@@ -28,6 +28,10 @@
   .progres i{display:block;height:100%;width:0;background:var(--or);transition:width .4s ease}
   .progres-txt{font-size:13px;margin-top:6px;opacity:.9}
 
+  .moi{background:#fff;border-bottom:1px solid var(--trait)}
+  .moi .wrap{padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .moi .q{font-weight:600;margin-right:4px}
+  .moi .lien{background:none;border:0;color:var(--lie);font:600 14px/1 inherit;text-decoration:underline;cursor:pointer;padding:8px 4px}
   .filtres{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.96);backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
   .filtres .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
@@ -97,6 +101,8 @@
   </div>
 </header>
 
+<div class="moi" id="moi"><div class="wrap" id="moiBox"></div></div>
+
 <nav class="filtres" aria-label="Filtrer">
   <div class="wrap" id="filtres"></div>
 </nav>
@@ -132,7 +138,12 @@
   const NOMS = ["Tony","JC","Charles","AP","Lan","Malik","Toute l'équipe"];
 
   let taches = [];
-  let filtre = "tout";
+  let moi = null;
+  try { moi = localStorage.getItem("apb-moi"); } catch (e) {}
+  const paramQui = new URLSearchParams(location.search).get("qui");
+  if (paramQui) moi = paramQui.trim().slice(0, 60);
+  let choixMoi = false;
+  let filtre = moi ? "p:" + moi : "tout";
   let ouvert = null;       // id de la tâche en édition
   let enCours = 0;         // écritures en vol
 
@@ -181,9 +192,30 @@
     $("#compte").textContent = j > 1 ? `J-${j} avant la pré-ouverture` : j === 1 ? "Pré-ouverture demain" : j === 0 ? "Pré-ouverture ce soir" : "C'est ouvert";
   }
 
+  function seRappeler(n) {
+    moi = n; try { n ? localStorage.setItem("apb-moi", n) : localStorage.removeItem("apb-moi"); } catch (e) {}
+  }
+  function rendreMoi() {
+    const box = $("#moiBox"); box.textContent = "";
+    if (!moi || choixMoi) {
+      box.append(el("span", { class: "q" }, "Qui suis-je ?"));
+      NOMS.filter(n => n !== "Toute l'équipe").forEach(n => box.append(el("button", { class: "puce", type: "button",
+        "aria-pressed": String(moi === n), onclick: () => { seRappeler(n); choixMoi = false; filtre = "p:" + n; rendre(); } }, n)));
+      if (choixMoi) box.append(el("button", { class: "lien", type: "button", onclick: () => { choixMoi = false; rendre(); } }, "Annuler"));
+      return;
+    }
+    const miennes = taches.filter(t => (t.qui || "") === moi);
+    const reste = miennes.filter(t => !t.done).length;
+    box.append(el("span", { class: "q" }, `${moi} : ${miennes.length ? reste + " tâche" + (reste > 1 ? "s" : "") + " à faire sur " + miennes.length : "aucune tâche attribuée pour l'instant"}`));
+    box.append(el("button", { class: "lien", type: "button", onclick: () => { filtre = filtre === "p:" + moi ? "tout" : "p:" + moi; rendre(); } },
+      filtre === "p:" + moi ? "Voir tout" : "Mes tâches"));
+    box.append(el("button", { class: "lien", type: "button", onclick: () => { choixMoi = true; rendre(); } }, "Changer"));
+  }
+
   function rendreFiltres() {
     const qui = new Set(taches.map(t => (t.qui || "").trim()).filter(Boolean));
     const liste = [["tout","Tout"],["reste","Pas fait"],["bloq","Bloqué"],["vide","Sans nom"]];
+    if (moi) qui.add(moi);
     [...NOMS, ...[...qui].filter(q => !NOMS.includes(q)).sort()].forEach(n => { if (qui.has(n)) liste.push(["p:" + n, n]); });
     const box = $("#filtres"); box.textContent = "";
     for (const [v, lib] of liste) {
@@ -244,7 +276,7 @@
   }
 
   function rendre() {
-    compteur(); rendreFiltres();
+    compteur(); rendreMoi(); rendreFiltres();
     const total = taches.length, faits = taches.filter(t => t.done).length;
     $("#barre").style.width = total ? (faits / total * 100) + "%" : "0";
     $("#progresTxt").textContent = `${faits} / ${total} tâches faites`;
@@ -269,7 +301,7 @@
       }
       box.append(sec);
     }
-    if (rien) box.append(el("p", { class: "vide-msg" }, "Rien à afficher avec ce filtre."));
+    if (rien) box.append(el("p", { class: "vide-msg" }, filtre.startsWith("p:") ? "Aucune tâche à ce nom pour l’instant. JC va les attribuer." : "Rien à afficher avec ce filtre."));
   }
 
   async function basculer(t) {
