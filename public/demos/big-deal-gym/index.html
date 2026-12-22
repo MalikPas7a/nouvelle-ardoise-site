@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>Big Deal Gym · Plan d'ouverture · Nouvelle Ardoise</title>
+<meta name="description" content="Audit du site et plan d'ouverture préparés pour Big Deal Gym, Delémont, par Nouvelle Ardoise.">
+<meta property="og:title" content="Big Deal Gym, le plan d'ouverture">
+<meta property="og:description" content="Ce qui marche déjà, ce qu'il faut régler avant l'ouverture, et comment remplir la nouvelle salle.">
+<meta property="og:image" content="https://nouvelleardoise.ch/demos/big-deal-gym/img/salle.webp">
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-wght-normal.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0b0b0b;--bg2:#141414;--card:#1a1a1a;--line:#2a2a2a;--red:#e0262b;--red-l:#ff4a4f;--white:#f5f3f0;--text:#d6d3cf;--soft:#9b9792;--pad:clamp(20px,5vw,64px);--max:1120px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
+h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--white);letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,1.4rem + 6vw,6rem);line-height:.98;font-weight:700}
+h2{font-size:clamp(2rem,1.2rem + 3.6vw,3.8rem);line-height:1.02;font-weight:700}
+h3{font-size:1.2rem;font-weight:600;line-height:1.25}
+.red{color:var(--red)}
+.wrap{max-width:var(--max);margin:auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--line)}
+.kick{font-family:Oswald,sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red-l);margin-bottom:18px;display:block}
+.lead{font-size:clamp(1.08rem,1rem + .4vw,1.25rem);max-width:46ch;margin-top:22px;color:var(--text)}
+.note{font-size:.82rem;color:var(--soft);margin-top:18px;max-width:70ch}
+/* barre */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--pad);background:#0b0b0bee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:.82rem}
+.bar b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.btn:hover{background:var(--red-l)}.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;border:1px solid #555}.btn.ghost:hover{border-color:#fff;background:transparent}
+/* hero */
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b55 0%,#0b0b0b00 30%,#0b0b0bdd 78%,#0b0b0b 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(48px,8vw,96px);width:100%}
+.hero .logo{width:clamp(180px,30vw,300px);margin-bottom:28px}
+.hero p.meta{margin-top:26px;font-size:.9rem;color:var(--soft)}
+/* listes */
+.grid{display:grid;gap:16px;margin-top:44px}
+@media(min-width:820px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin-top:10px;font-size:.98rem}
+.card .tag{display:inline-block;font-family:Oswald,sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red-l);margin-bottom:12px}
+.fix{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.fix li{display:grid;grid-template-columns:2.4rem 1fr;gap:14px;padding:24px 0;border-bottom:1px solid var(--line)}
+.fix .n{font-family:Oswald,sans-serif;font-weight:700;font-size:1.6rem;line-height:1;color:var(--red)}
+.fix p{margin-top:8px;font-size:.98rem;max-width:64ch}
+.fix code{font:500 .9em/1.4 ui-monospace,Menlo,monospace;background:#222;padding:1px 6px;border-radius:5px;color:var(--white)}
+/* plan */
+.plan{display:grid;gap:16px;margin-top:44px;counter-reset:s}
+@media(min-width:900px){.plan{grid-template-columns:repeat(5,1fr)}}
+.plan li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;counter-increment:s;position:relative}
+.plan li::before{content:counter(s,decimal-leading-zero);display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:2rem;color:var(--red);margin-bottom:10px;line-height:1}
+.plan p{margin-top:8px;font-size:.94rem}
+/* maquettes */
+.mocks{display:grid;gap:32px;margin-top:48px;align-items:start}
+@media(min-width:900px){.mocks{grid-template-columns:1fr 1fr 1fr}}
+.mock figcaption{margin-top:14px;font-size:.88rem;color:var(--soft)}
+.flyer{aspect-ratio:105/148;background:#0b0b0b;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px #000,0 0 0 1px #2a2a2a;display:flex;flex-direction:column}
+.flyer .ph{flex:1;position:relative;min-height:0}.flyer .ph img.pic{width:100%;height:100%;object-fit:cover}
+.flyer .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b0b0b 100%)}
+.flyer .ph .lg{position:absolute;top:16px;left:16px;width:46%;height:auto;z-index:1}
+.flyer .tx{padding:0 18px 18px;margin-top:-56px;position:relative;z-index:1}
+.flyer .tx h3{font-size:1.55rem;line-height:1.02;font-weight:700}
+.flyer .row{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.flyer .row p{font-size:.72rem;line-height:1.45;color:var(--text)}
+.flyer .qr{width:72px;flex:none;background:#fff;padding:6px;border-radius:4px}
+.story{aspect-ratio:9/16;max-width:340px;margin-inline:auto;width:100%;border-radius:22px;overflow:hidden;position:relative;background:#000;box-shadow:0 30px 60px -20px #000,0 0 0 1px #2a2a2a}
+.story img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000a 0%,#0000 30%,#0000 50%,#000e 100%)}
+.story .top{position:absolute;z-index:1;top:14px;left:14px;right:14px}
+.story .bars{display:flex;gap:4px}.story .bars i{flex:1;height:2px;background:#fff6;border-radius:2px}.story .bars i:first-child{background:#fff}
+.story .who{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;color:#fff;font-weight:600}.story .who img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#111}
+.story .txt{position:absolute;z-index:1;left:18px;right:18px;bottom:22px}
+.story .txt small{display:block;font-family:Oswald,sans-serif;letter-spacing:.2em;font-size:.72rem;color:#fff;text-transform:uppercase;opacity:.85}
+.story .txt h3{font-size:2rem;line-height:1;margin-top:8px;font-weight:700}
+.story .txt .stk{display:inline-block;margin-top:16px;background:#fff;color:#0b0b0b;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.82rem}
+.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.track li{padding:14px 0;border-bottom:1px solid var(--line)}.track li:last-child{border-bottom:0}
+.track b{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--white);font-size:.95rem}
+.track span{display:block;margin-top:6px;font-size:.86rem;background:#0f2a1a;color:#cfe9d6;border-radius:10px 10px 10px 2px;padding:8px 11px;width:fit-content;max-width:100%}
+/* coach + equipe */
+.two{display:grid;gap:clamp(32px,5vw,64px);align-items:center}@media(min-width:880px){.two{grid-template-columns:5fr 6fr}}
+.two img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.team{margin-top:28px;display:grid;gap:10px}.team li{padding-left:22px;position:relative}.team li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--red)}
+/* fin */
+.end{text-align:center}.end .lead{margin-inline:auto}.end .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+footer{padding:36px var(--pad) 48px;text-align:center;font-size:.8rem;color:var(--soft);border-top:1px solid var(--line)}
+/* apparition */
+@media (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><b>Big Deal Gym <span class="red">·</span> plan</b><a class="btn" href="tel:+41782133868">Appeler Malik</a></header>
+
+<section class="hero">
+  <img class="bg" src="img/salle.webp" srcset="img/salle-640.webp 640w, img/salle.webp 1280w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="wrap">
+    <img class="logo" src="img/logo-texte.webp" alt="Big Deal Gym" width="600" height="174">
+    <h1>Le plan<br>d'ouverture</h1>
+    <p class="lead">Extrem Fitness devient Big Deal Gym, dans de nouveaux locaux. Voici ce qu'on a vu sur votre site, ce qu'on réglerait avant l'ouverture, et comment remplir la nouvelle salle.</p>
+    <p class="meta">Préparé pour Dylan · 29 novembre 2026 · d'après bigdealgym.ch, consulté le jour même</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kick">01 · Ce qui marche déjà</span>
+    <h2>Une bonne base</h2>
+    <div class="grid c3">
+      <div class="card rv"><span class="tag">L'offre</span><h3>Un seul geste à faire</h3><p>La séance d'essai gratuite est partout sur la page. C'est la bonne porte d'entrée pour une salle qui ouvre.</p></div>
+      <div class="card rv"><span class="tag">Le contact</span><h3>WhatsApp en un clic</h3><p>Chaque bouton ouvre WhatsApp avec un message déjà écrit. Sur téléphone, c'est le chemin le plus court vers une réservation.</p></div>
+      <div class="card rv"><span class="tag">Le fond</span><h3>Un vrai argument</h3><p>Votre parcours de coach, le titre de Champion Suisse IFBB, les transformations : c'est ce qui vous distingue d'une salle classique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kick">02 · À régler avant l'ouverture</span>
+    <h2>Cinq points rapides</h2>
+    <ol class="fix">
+      <li class="rv"><span class="n">1</span><div><h3>Une seule adresse partout</h3><p>La page affiche <code>Rue Saint-Randoald 32</code>, mais les informations lues par Google dans le code du site indiquent encore <code>Rue Saint-Georges 6</code>. Avec le déménagement, il faut aligner le site, la fiche Google et Instagram sur la même adresse, sinon les gens vont à la mauvaise porte.</p></div></li>
+      <li class="rv"><span class="n">2</span><div><h3>Une offre d'ouverture pour décembre</h3><p>L'offre spéciale de novembre s'arrête demain. L'ouverture des nouveaux locaux est la meilleure occasion d'en lancer une nouvelle, avec une date de fin claire.</p></div></li>
+      <li class="rv"><span class="n">3</span><div><h3>Le nom sur Instagram</h3><p>Le compte de la salle s'appelle encore <code>@extremfitnessdelemont</code>. Le passer au nouveau nom au bon moment, et l'annoncer, évite de perdre les gens qui vous cherchent sous Big Deal Gym.</p></div></li>
+      <li class="rv"><span class="n">4</span><div><h3>Savoir d'où vient chaque demande</h3><p>Toutes les demandes arrivent sur WhatsApp avec le même message. Impossible de savoir si une personne vient d'une pub, d'un flyer ou d'Instagram. Solution simple : un message différent par canal (exemple plus bas).</p></div></li>
+      <li class="rv"><span class="n">5</span><div><h3>Un détail</h3><p>Le bouton de l'offre 12 mois ouvre un message WhatsApp qui commence par « onjour » : il manque le B.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kick">03 · Le plan</span>
+    <h2>Remplir la <span class="red">nouvelle salle</span></h2>
+    <p class="lead">Tout pousse vers une seule action : réserver la séance d'essai gratuite.</p>
+    <ol class="plan">
+      <li class="rv"><h3>Avant l'ouverture</h3><p>Raconter le passage à Big Deal Gym et l'installation sur Instagram, pour que vos membres suivent et que les autres attendent la date.</p></li>
+      <li class="rv"><h3>Le shooting</h3><p>Un photographe et un vidéaste viennent dans la nouvelle salle : vous en coach, le plateau, les poids libres, la zone Hyrox.</p></li>
+      <li class="rv"><h3>Les réels</h3><p>Des vidéos courtes qui finissent toutes par la même action : « réserve ta séance d'essai ».</p></li>
+      <li class="rv"><h3>La pub Meta</h3><p>Instagram et Facebook, autour de Delémont, avec ces vidéos, qui mènent directement à WhatsApp.</p></li>
+      <li class="rv"><h3>Le terrain</h3><p>Des flyers dans le quartier et en ville, avec l'offre d'ouverture et un QR code. Puis on mesure ce qui ramène des membres.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="kick">04 · À quoi ça ressemble</span>
+    <h2>Trois exemples</h2>
+    <p class="lead">Faits avec votre logo et les photos de votre site. Ce sont des maquettes : avec le shooting, elles seraient faites avec des images de la nouvelle salle.</p>
+    <div class="mocks">
+      <figure class="mock rv">
+        <div class="flyer">
+          <div class="ph"><img class="pic" src="img/poids-640.webp" alt="" loading="lazy" width="640" height="800"><img class="lg" src="img/logo-texte.webp" alt="Big Deal Gym" loading="lazy" width="600" height="174"></div>
+          <div class="tx">
+            <h3>Nouvelle salle.<br><span class="red">Ta 1<sup>re</sup> séance</span><br>est offerte.</h3>
+            <div class="row"><p>Rue Saint-Randoald 32<br>Delémont · 5h-23h, 7j/7<br>Scanne pour réserver</p><img class="qr" src="img/qr-flyer.svg" alt="QR code vers WhatsApp" width="72" height="72" loading="lazy"></div>
+          </div>
+        </div>
+        <figcaption>Flyer A6. Le QR ouvre WhatsApp avec « j'ai reçu votre flyer » : vous savez d'où vient la demande.</figcaption>
+      </figure>
+      <figure class="mock rv">
+        <div class="story">
+          <img class="bg" src="img/espace-640.webp" alt="" loading="lazy" width="640" height="800">
+          <div class="top"><div class="bars"><i></i><i></i><i></i></div><div class="who"><img src="img/logo.webp" alt="" width="28" height="28">Big Deal Gym</div></div>
+          <div class="txt"><small>Extrem Fitness devient</small><h3>Big Deal Gym</h3><p style="color:#fff;margin-top:8px;font-size:.9rem">Même coach. Nouvelle salle. Ouverture bientôt.</p><span class="stk">Réserve ta séance d'essai ›</span></div>
+        </div>
+        <figcaption>Story d'annonce du nouveau nom, à publier avant l'ouverture.</figcaption>
+      </figure>
+      <figure class="mock rv">
+        <ul class="track">
+          <li><b>Flyer</b><span>Bonjour, j'ai reçu votre flyer et je souhaite réserver ma séance d'essai gratuite.</span></li>
+          <li><b>Publicité</b><span>Bonjour, j'ai vu votre publicité et je souhaite réserver ma séance d'essai gratuite.</span></li>
+          <li><b>Instagram</b><span>Bonjour, je viens d'Instagram et je souhaite réserver ma séance d'essai gratuite.</span></li>
+        </ul>
+        <figcaption>Un message WhatsApp par canal. Sans outil en plus, vous comptez chaque mois ce qui ramène des membres.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <img class="rv" src="img/mezzanine-640.webp" srcset="img/mezzanine-640.webp 640w, img/mezzanine.webp 900w" sizes="(min-width:880px) 45vw, 100vw" alt="La mezzanine cardio de Big Deal Gym" loading="lazy" width="640" height="800">
+    <div>
+      <span class="kick">05 · Qui on est</span>
+      <h2>Nouvelle Ardoise</h2>
+      <p class="lead">Une petite agence de Suisse romande. Je m'occupe de la stratégie et je travaille avec des indépendants que je connais :</p>
+      <ul class="team">
+        <li>photographe et vidéaste, sur place dans votre salle</li>
+        <li>montage des réels</li>
+        <li>publicité Instagram et Facebook</li>
+        <li>site et flyers</li>
+      </ul>
+      <p class="note">Toutes les photos de cette page viennent de votre site. Aucune image générée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec end">
+  <div class="wrap">
+    <h2>On en parle <span class="red">15&nbsp;minutes</span>&nbsp;?</h2>
+    <p class="lead">Vous me dites qui vous voulez attirer en priorité, abonnements ou coaching, et je vous dis concrètement par quoi je commencerais.</p>
+    <div class="acts"><a class="btn" href="tel:+41782133868">078 213 38 68</a><a class="btn ghost" href="https://nouvelleardoise.ch/">nouvelleardoise.ch</a></div>
+  </div>
+</section>
+
+<footer>Malik Younes · Nouvelle Ardoise · Page préparée pour Big Deal Gym, non référencée.</footer>
+
+<script>
+(()=>{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('on'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))})();
+</script>
+</body>
+</html>
