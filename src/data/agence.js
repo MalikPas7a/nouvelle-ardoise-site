@@ -11,7 +11,7 @@ export const DESCRIPTION_AGENCE = 'Agence de marketing et de communication à Ge
 export const AGENCE = {
   '@type': ['ProfessionalService', 'LocalBusiness'], '@id': SITE.url + '/#agence', name: SITE.nom, url: SITE.url + '/', description: DESCRIPTION_AGENCE,
   slogan: 'Qu’on vous trouve. Qu’on vous choisisse.',
-  email: SITE.email, telephone: '+41782133868', image: SITE.url + '/partage-commerces.jpg', logo: SITE.url + '/apple-touch-icon.png',
+  email: SITE.email, telephone: '+41782133868', image: SITE.url + '/partage.jpg', logo: SITE.url + '/apple-touch-icon.png',
   founder: { '@type': 'Person', name: SITE.responsable, jobTitle: 'Fondateur', sameAs: ['https://www.instagram.com/' + SITE.instagram + '/'] },
   address: { '@type': 'PostalAddress', streetAddress: SITE.adresse, postalCode: SITE.localite.split(' ')[0], addressLocality: 'Genève', addressRegion: 'GE', addressCountry: 'CH' },
   areaServed: [...VILLES, 'Canton de Genève', 'Canton de Vaud', 'Canton du Valais', 'Canton de Fribourg', 'Canton de Neuchâtel', 'Canton du Jura', 'Suisse romande'].map((n) => ({ '@type': 'Place', name: n })),
