@@ -16,5 +16,15 @@ const demosEnLocal = {
 export default defineConfig({
   site: 'https://nouvelleardoise.ch',
   trailingSlash: 'always',
+  // Anciennes pages du site « restaurants », retirées le 24.12.2026 (choix de Malik) : chaque adresse renvoie
+  // vers la page du nouveau site qui la remplace, pour ne laisser aucun lien mort ni sur Google ni dans d'anciens mails.
+  redirects: {
+    '/restauration/': '/services/', '/restaurants/': '/services/', '/restaurant-tech/': '/services/',
+    '/artisans/': '/services/', '/entreprises-ia/': '/services/', '/offres/': '/services/', '/questions/': '/services/',
+    '/realisations/': '/#projets', '/animations/sushi/': '/#projets', '/animations/chocolat/': '/#projets',
+    '/agence-marketing/lausanne/': '/', '/agence-marketing/sion/': '/', '/agence-marketing/fribourg/': '/',
+    '/agence-marketing/neuchatel/': '/', '/agence-marketing/delemont/': '/',
+    '/test/': '/contact/',
+  },
   vite: { plugins: [demosEnLocal] },
 });

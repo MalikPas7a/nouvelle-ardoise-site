@@ -1,54 +1,65 @@
 ---
-import Base from '../layouts/Base.astro';
+// Page Contact au gabarit « agence créative » (24.12.2026). Le formulaire est celui d'avant :
+// la demande part directement dans l'appli de prospection de Malik ; si l'envoi échoue,
+// la messagerie du visiteur s'ouvre avec le message prêt (aucune demande perdue).
+import Studio from '../layouts/Studio.astro';
 import { SITE } from '../config.js';
 import { AGENCE } from '../data/agence.js';
-// La demande part directement dans l'appli de prospection de Malik (même route que le test de visibilité).
-// Si l'envoi échoue, la messagerie du visiteur s'ouvre avec le message prêt : aucune demande perdue.
-const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-  { '@type': 'ContactPage', '@id': SITE.url + '/contact/#page', url: SITE.url + '/contact/', name: 'Contact et devis', inLanguage: 'fr-CH', about: { '@id': AGENCE['@id'] } }
-] });
-const BESOINS = ['Être mieux trouvé sur Google', 'Site web', 'Réseaux sociaux et vidéo', 'Publicité Google ou Meta', 'Outil IA ou application sur mesure', 'Identité visuelle et design', 'Restaurant Tech : écrans, NFC', 'Je ne sais pas encore'];
+const title = 'Contact · Nouvelle Ardoise, agence créative à Genève';
+const description = 'Parlez-nous de votre marque, de votre lieu ou de votre événement. Réponse le jour ouvré suivant. 078 213 38 68.';
+const ld = [{ '@type': 'ContactPage', '@id': SITE.url + '/contact/#page', url: SITE.url + '/contact/', name: 'Contact', inLanguage: 'fr-CH', about: { '@id': AGENCE['@id'] } }];
+const BESOINS = ['Lancer ou relancer une marque', 'Stratégie', 'Identité visuelle et logo', 'Vidéo, photo et réseaux sociaux', 'Site web ou commande en ligne', 'Déco d’un lieu, ouverture, événement', 'Je ne sais pas encore'];
 ---
-<Base page="contact" title="Contact et devis · Agence marketing Genève | Nouvelle Ardoise" description="Parlez-nous de votre commerce, restaurant, cabinet ou PME en Suisse romande. Réponse le jour ouvré suivant, devis fixe, premier rendez-vous offert. 078 213 38 68.">
-<script slot="head" type="application/ld+json" is:inline set:html={jsonLd}></script>
-
-<!-- ============ Contact ============ -->
-<section class="bloc bloc--ardoise" id="contact">
-  <div class="cadre contact">
-    <div>
-      <h1 class="titre-2">Parlons de votre projet</h1>
-      <p>Commerce, restaurant, cabinet ou PME, partout en Suisse romande. Réponse le jour ouvré suivant, avec un devis fixe. Le premier rendez-vous est offert, chez vous ou en visio.</p>
-      <ul class="contact__direct">
-        <li><a class="btn btn--jaune" href="tel:+41782133868" data-mesure="Appel">Appeler le 078 213 38 68</a></li>
-        <li><a class="lien" href={'mailto:' + SITE.email} data-mesure="E-mail">{SITE.email}</a></li>
+<Studio title={title} description={description} page="contact" ld={ld}>
+  <section class="ct cadre">
+    <div class="ct__texte">
+      <p class="surtitre">Contact</p>
+      <h1>Parlons de votre projet.</h1>
+      <p class="ct__sous">Une marque, un lieu, un événement, partout en Suisse romande. Réponse le jour ouvré suivant. Le premier rendez-vous est offert, chez vous ou en visio.</p>
+      <ul class="ct__direct">
+        <li><a class="bouton" href="tel:+41782133868" data-mesure="Appel">Appeler le 078 213 38 68</a></li>
+        <li><a class="lien-fleche" href={'mailto:' + SITE.email} data-mesure="E-mail">{SITE.email}</a></li>
       </ul>
     </div>
-    <form class="formulaire" data-contact novalidate>
+    <form class="ct__form" data-contact data-astro-reload novalidate>
       <label>Votre nom<input name="contact" autocomplete="name" required maxlength="120"></label>
-      <label>Votre établissement ou entreprise<input name="nom" autocomplete="organization" required maxlength="120"></label>
+      <label>Votre marque ou entreprise<input name="nom" autocomplete="organization" required maxlength="120"></label>
       <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></label>
       <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200"></label>
-      <label class="formulaire__large">Ce qui vous intéresse
+      <label class="ct__large">Ce qui vous intéresse
         <select name="besoin" data-offre-choix>
           {BESOINS.map((b) => <option>{b}</option>)}
         </select>
       </label>
-      <label class="formulaire__large">Votre projet, en deux mots<textarea name="msg" rows="3" maxlength="1200"></textarea></label>
-      <label class="piege" aria-hidden="true">Ne pas remplir<input name="site_web_confirmation" tabindex="-1" autocomplete="off"></label>
-      <button class="btn btn--jaune" type="submit">Envoyer ma demande</button>
-      <p class="formulaire__msg" role="status" aria-live="polite" data-contact-msg></p>
-      <p class="formulaire__note">Un téléphone ou un e-mail suffit. Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">Confidentialité</a></p>
+      <label class="ct__large">Votre projet, en deux mots<textarea name="msg" rows="4" maxlength="1200"></textarea></label>
+      <label class="ct__piege" aria-hidden="true">Ne pas remplir<input name="site_web_confirmation" tabindex="-1" autocomplete="off"></label>
+      <button class="bouton bouton--ardoise ct__large" type="submit">Envoyer ma demande</button>
+      <p class="ct__msg ct__large" role="status" aria-live="polite" data-contact-msg></p>
+      <p class="ct__note ct__large">Un téléphone ou un e-mail suffit. Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">Confidentialité</a></p>
     </form>
-  </div>
-</section>
+  </section>
+</Studio>
 
 <style>
-  .contact__direct { display: grid; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; justify-items: start; }
-  .contact__direct .lien { color: #fff; }
-  .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .ct { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 6vw, 96px); padding: clamp(40px, 7vw, 104px) 0 clamp(64px, 9vw, 120px); align-items: start; }
+  .ct h1 { font-size: var(--t-xxl); letter-spacing: -.05em; line-height: .96; margin: 18px 0 22px; max-width: 10ch; }
+  .ct__sous { font-size: var(--t-l); color: var(--gris); max-width: 34ch; }
+  .ct__direct { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; justify-items: start; }
+  .ct__form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; background: #fff; border: 1px solid var(--trait); border-radius: 20px; padding: clamp(20px, 3vw, 36px); }
+  .ct__form label { display: grid; gap: 8px; font-size: var(--t-s); font-weight: 500; }
+  .ct__form input, .ct__form select, .ct__form textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--encre); background: var(--papier); border: 1px solid var(--trait); border-radius: 12px; min-height: 48px; padding: 10px 14px; width: 100%; }
+  .ct__form textarea { resize: vertical; min-height: 112px; }
+  .ct__form input:focus-visible, .ct__form select:focus-visible, .ct__form textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
+  .ct__large { grid-column: 1 / -1; }
+  .ct__msg:empty { display: none; }
+  .ct__msg { font-weight: 500; }
+  .ct__note { font-size: var(--t-xs); color: var(--gris); }
+  .ct__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 860px) { .ct { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .ct__form { grid-template-columns: 1fr; } }
 </style>
 
 <script>
-  import '../scripts/contact.js';
+  import { brancherContact } from '../scripts/contact.js';
+  document.addEventListener('astro:page-load', brancherContact);
 </script>
-</Base>

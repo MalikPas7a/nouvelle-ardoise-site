@@ -6,7 +6,7 @@ import { EXPERTS } from './savoir-faire.js';
 export const VILLES = ['Genève', 'Carouge', 'Onex', 'Meyrin', 'Lancy', 'Versoix', 'Nyon', 'Gland', 'Rolle', 'Morges', 'Lausanne', 'Vevey', 'Montreux', 'Yverdon-les-Bains', 'Payerne', 'Fribourg', 'Bulle', 'Neuchâtel', 'La Chaux-de-Fonds', 'Delémont', 'Porrentruy', 'Sion', 'Sierre', 'Martigny', 'Monthey'];
 // Les villes mises en avant sur l'accueil (pastilles sous la carte) : un choix lisible, pas la liste entière.
 export const VILLES_ACCUEIL = ['Genève', 'Carouge', 'Meyrin', 'Nyon', 'Morges', 'Lausanne', 'Vevey', 'Montreux', 'Yverdon-les-Bains', 'Fribourg', 'Bulle', 'Neuchâtel', 'La Chaux-de-Fonds', 'Delémont', 'Sion', 'Martigny'];
-export const DESCRIPTION_AGENCE = 'Agence de marketing et de communication à Genève pour les commerces, restaurants, artisans, cabinets et PME de toute la Suisse romande\u202F: fiche Google, site, Instagram, publicité, vente en ligne, un seul interlocuteur.';
+export const DESCRIPTION_AGENCE = 'Agence créative à Genève et en Suisse romande\u202F: stratégie, création et développement pour les marques, les lieux et les événements. On crée votre image, on la fait vendre.';
 
 export const AGENCE = {
   '@type': ['ProfessionalService', 'LocalBusiness'], '@id': SITE.url + '/#agence', name: SITE.nom, url: SITE.url + '/', description: DESCRIPTION_AGENCE,
