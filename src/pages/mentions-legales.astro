@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Studio from '../layouts/Studio.astro';
 import { SITE } from '../config.js';
 ---
-<Base page="legal" title="Mentions légales | Nouvelle Ardoise" description="Éditeur, responsable et conditions d’utilisation du site nouvelleardoise.ch.">
+<Studio page="legal" title="Mentions légales · Nouvelle Ardoise" description="Éditeur, responsable et conditions d’utilisation du site nouvelleardoise.ch.">
 <article class="legal cadre">
-  <h1 class="titre-2">Mentions légales</h1>
+  <p class="surtitre">Nouvelle Ardoise</p>
+  <h1>Mentions légales</h1>
 
   <h2>Éditeur du site</h2>
   <address>
@@ -24,12 +25,11 @@ import { SITE } from '../config.js';
     : <p>Le site n’est pas encore en ligne. Le nom et l’adresse de l’hébergeur seront indiqués ici à la mise en ligne.</p>}
 
   <h2>Démonstrations</h2>
-  <p>Osteria del Lago, Chez Léonie et Sora sont des restaurants inventés pour montrer notre travail : ils n’existent pas, et leurs cartes, prix et horaires sont fictifs. Les photos, vidéos et modèles 3D de plats de ces démonstrations ont été créés avec des outils d’intelligence artificielle. Les réservations faites dans les démonstrations ne sont pas enregistrées.</p>
-  <p>La pizzeria des animations et Maison Fève (page Artisans) sont également inventées, tout comme les distinctions de Maison Fève. Leurs images proviennent de vraies vidéos sous licence libre (Pexels, Mixkit, Wikimedia Commons) ; la source est indiquée sur chaque page. Les vues aériennes proviennent de swisstopo (© swisstopo).</p>
-  <p>Pasta Mo’ est une enseigne réelle, exploitée par le responsable de ce site.</p>
+  <p>Certaines maquettes de démonstration présentent des restaurants inventés (par exemple Osteria del Lago) pour montrer notre travail : ils n’existent pas, et leurs cartes, prix et horaires sont fictifs. Les images de plats de ces démonstrations fictives ont été créées avec des outils d’intelligence artificielle. Les réservations faites dans les démonstrations ne sont pas enregistrées.</p>
+  <p>Atelier Paris Burger et Pasta Mo’ sont des enseignes réelles ; Pasta Mo’ est exploitée par le responsable de ce site.</p>
 
   <h2>Prix</h2>
-  <p>Les prix sont indiqués en francs suisses, hors TVA éventuelle. Ils correspondent aux prestations décrites sur ce site ; le devis signé fait foi.</p>
+  <p>Les prix figurent dans le devis, en francs suisses, hors TVA éventuelle. Le devis signé fait foi.</p>
 
   <h2>Propriété intellectuelle</h2>
   <p>Les textes, les visuels, les animations et le code de ce site appartiennent à {SITE.nom}, sauf mention contraire. Toute reprise nécessite notre accord écrit.</p>
@@ -42,4 +42,16 @@ import { SITE } from '../config.js';
 
   <p class="legal__maj">Dernière mise à jour : {SITE.majLegal}. Voir aussi la <a href="/confidentialite/">politique de confidentialité et de cookies</a>.</p>
 </article>
-</Base>
+</Studio>
+<style>
+  .legal { max-width: 72ch; padding: clamp(40px, 7vw, 96px) 0 clamp(64px, 9vw, 120px); }
+  .legal h1 { font-size: var(--t-xl); letter-spacing: -.045em; margin: 18px 0 28px; }
+  .legal h2 { font-size: 1.375rem; letter-spacing: -.025em; margin: 40px 0 12px; }
+  .legal p, .legal li, .legal address { color: #3B4146; }
+  .legal p + p { margin-top: 12px; }
+  .legal address { font-style: normal; line-height: 1.7; }
+  .legal ul { padding-left: 1.1em; display: grid; gap: 10px; }
+  .legal .chapo { font-size: var(--t-l); color: var(--encre); }
+  .legal__maj { margin-top: 48px !important; padding-top: 20px; border-top: 1px solid var(--trait); font-size: var(--t-s); color: var(--gris); }
+</style>
+

@@ -9,7 +9,6 @@ import Analytique from '../components/Analytique.astro';
 import { SITE } from '../config.js';
 import { ClientRouter } from 'astro:transitions';
 import { AGENCE, SITE_WEB } from '../data/agence.js';
-import { VILLES_SEO } from '../data/villes-seo.js';
 
 const { title, description, page, image = '/partage.jpg', ld = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -93,7 +92,7 @@ const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
       <p><a href="/projets/atelier-paris-burger/">Atelier Paris Burger</a><br><a href="/projets/pasta-mo/">Pasta Mo’</a><br><a href="/services/">Services</a><br><a href="/contact/">Contact</a></p>
       <p>{SITE.adresse}, {SITE.localite}<br><a href={'mailto:' + SITE.email}>{SITE.email}</a><br><a href={`https://www.instagram.com/${SITE.instagram}/`} rel="noopener">Instagram @{SITE.instagram}</a><br><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
     </div>
-    <p class="pied__villes">Agence créative et marketing en Suisse romande : <a href="/">Genève</a>{VILLES_SEO.map((v) => <> · <a href={`/agence-marketing/${v.id}/`}>{v.ville}</a></>)}</p>
+    <p class="pied__villes">Agence créative en Suisse romande : Genève · Lausanne · Fribourg · Neuchâtel · Sion · Delémont</p>
   </div>
 </footer>
 

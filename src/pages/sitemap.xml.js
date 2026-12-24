@@ -1,17 +1,13 @@
-// Plan du site pour Google, construit à chaque compilation : toute nouvelle page y figure d'elle-même.
-// Les maquettes clients (/demos/) et la page de campagne /test/ (noindex) n'y figurent jamais.
+// Plan du site pour Google, construit à chaque compilation (refait le 24.12.2026 avec le site « agence créative »).
+// Les maquettes clients (/demos/), les aperçus prospects (/apercu/) et les pages privées n'y figurent jamais.
 import { SITE } from '../config.js';
-import { ANIMATIONS } from '../data/animations.js';
-import { VILLES_SEO } from '../data/villes-seo.js';
+import { PROJETS } from '../data/projets.js';
 
-const MAJ = '2026-11-01';
+const MAJ = '2026-12-24';
 const PAGES = [
-  ['/', MAJ], ['/restauration/', '2026-10-30'], ['/entreprises-ia/', MAJ],
-  ...VILLES_SEO.map((v) => [`/agence-marketing/${v.id}/`, MAJ]),
-  ['/restaurants/', MAJ], ['/artisans/', '2026-10-30'], ['/realisations/', '2026-10-30'], ['/offres/', MAJ],
-  ['/questions/', MAJ], ['/contact/', MAJ], ['/restaurant-tech/', MAJ],
-  ...ANIMATIONS.map((a) => [`/animations/${a.id}/`, '2026-10-11']),
-  ['/mentions-legales/', '2026-10-05'], ['/confidentialite/', MAJ],
+  ['/', MAJ], ['/services/', MAJ],
+  ...PROJETS.map((p) => [p.lien, MAJ]),
+  ['/contact/', MAJ], ['/mentions-legales/', MAJ], ['/confidentialite/', MAJ],
 ];
 
 export function GET() {

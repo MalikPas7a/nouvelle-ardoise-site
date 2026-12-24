@@ -22,5 +22,5 @@ export const SITE = {
   hebergeurCourt: 'GitHub, aux États-Unis',
   messagerie: 'Google Workspace',
   // Date de dernière mise à jour des pages légales
-  majLegal: '1er novembre 2026',
+  majLegal: '24 décembre 2026',
 };
