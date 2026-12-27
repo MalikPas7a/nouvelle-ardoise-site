@@ -182,6 +182,33 @@ h2{font-size:clamp(34px,4.4vw,62px)}
 .recu p{font:400 14.5px/1.5 var(--sans);color:var(--encre-2)}
 .recu p b{color:var(--encre);font-weight:500}
 
+.club-ligne{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font:500 12.5px/1.3 var(--sans);color:var(--or)}
+.club-ligne i,.wallet .h i{font:400 13px/1 var(--serif);font-style:normal;letter-spacing:-.3em;padding-right:.3em}
+.adhesion{display:flex!important;gap:12px;align-items:flex-start;margin:18px 0 0!important;padding:14px;border-radius:10px;background:#F6EEDD;border:1px solid rgba(122,90,43,.3);cursor:pointer}
+.adhesion input{width:20px!important;min-height:20px!important;height:20px;margin-top:1px;accent-color:var(--encre);flex:0 0 20px}
+.adhesion span{font:400 12.5px/1.45 var(--sans);color:var(--encre-2)}
+.adhesion b{display:block;font-weight:600;font-size:13.5px;color:var(--encre);margin-bottom:2px}
+.etape2 label small{font-weight:400;color:var(--muet)}
+.code-l{display:grid;grid-template-columns:1fr auto;gap:6px}
+.code-l input{text-transform:uppercase}
+.code-l button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--encre);font:500 13.5px/1 var(--sans)}
+.code-msg{font:400 12.5px/1.4 var(--sans);color:#2F6B3A;margin-top:6px;min-height:0}
+.code-msg.ko{color:#8C3B2A}
+.recu-club{display:none;margin-top:20px;text-align:left}
+.recu-club.on{display:block}
+.mini-carte{border-radius:14px;background:var(--encre);color:var(--fond);padding:18px;display:grid;gap:14px}
+.mini-carte .h,.wallet .h{display:flex;justify-content:space-between;align-items:center}
+.mini-carte .h b{font:400 20px/1 var(--serif);letter-spacing:-.03em}
+.mini-carte .h span,.wallet .h span{font:400 11.5px/1 var(--mono);color:var(--or-clair)}
+.mini-carte .pts,.wallet .pts{display:flex;gap:8px}
+.mini-carte .pts i,.wallet .pts i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(243,237,226,.35)}
+.mini-carte .pts i.on,.wallet .pts i.on{background:var(--or-clair);border-color:var(--or-clair)}
+.mini-carte .pts i.on{animation:point .6s cubic-bezier(.2,1.5,.4,1) .4s both}
+@keyframes point{from{transform:scale(0)}}
+.mini-carte small{font:400 12.5px/1.4 var(--sans);color:rgba(243,237,226,.72)}
+.parr{margin-top:16px;font:400 13px/1.5 var(--sans)!important;color:var(--encre-2)}
+.parr b{display:block;margin:4px 0 6px;font:500 22px/1 var(--mono);color:var(--encre);letter-spacing:.04em}
+.recu .btn.wa{margin-top:14px;background:#1F5E3A}
 .barre{display:none}
 @media (max-width:980px){
   .outil{padding:72px 0 88px}
@@ -234,9 +261,25 @@ h2{font-size:clamp(34px,4.4vw,62px)}
 @media (max-width:900px){.pro{grid-template-columns:1fr;min-height:0}.pro img{height:50svh}.pro .txt{padding:56px 24px 72px}}
 
 .club{padding:120px 0;background:var(--fond-2)}
-.club .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.club .grille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}
+.regles{list-style:none;margin:32px 0 36px}
+.regles li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--trait);font-size:15.5px;color:var(--encre-2)}
+.regles li:last-child{border-bottom:1px solid var(--trait)}
+.regles span{font:400 13px/1.6 var(--mono);color:var(--muet)}
+.regles b{display:block;font:400 24px/1.15 var(--serif);letter-spacing:-.03em;color:var(--encre);margin-bottom:4px}
+.tel{justify-self:center;width:min(330px,100%);aspect-ratio:9/18.5;border-radius:44px;background:#16110C;padding:12px;box-shadow:0 40px 80px -30px rgba(34,27,20,.55)}
+.ecran{height:100%;border-radius:34px;background:linear-gradient(180deg,#EFE7DA,#E3D8C6);padding:56px 16px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.wallet{border-radius:16px;background:var(--encre);color:var(--fond);padding:18px;display:grid;gap:14px}
+.wallet .h b{font:400 20px/1 var(--serif);letter-spacing:-.03em}
+.wallet .nom{font:500 13px/1 var(--sans);color:rgba(243,237,226,.8)}
+.wallet small{font:400 12px/1.4 var(--sans);color:rgba(243,237,226,.72)}
+.bulle{align-self:flex-end;max-width:88%;background:#DCF3D0;border-radius:14px 14px 4px 14px;padding:10px 12px;font:400 12.5px/1.45 var(--sans);color:#1D2A1A}
+.bulle span{display:block;font:600 10.5px/1 var(--sans);color:#2F6B3A;margin-bottom:5px}
+.notif{margin-top:auto;background:rgba(252,250,245,.92);border-radius:14px;padding:12px;font:400 12.5px/1.4 var(--sans);color:var(--encre-2)}
+.notif b{display:block;color:var(--encre);font-weight:600;margin-bottom:2px}
 .club p{margin-top:20px;font-size:18px;color:var(--encre-2);max-width:460px}
 .club .demo-note{margin-top:16px;font-size:13px;color:var(--muet)}
+.club .btn{margin-top:4px}
 .carte{aspect-ratio:1.6;max-width:440px;border-radius:18px;background:var(--encre);color:var(--fond);padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -20px rgba(34,27,20,.45)}
 .carte .h{display:flex;justify-content:space-between;align-items:center}
 .carte .h b{font:400 26px/1 var(--serif)}
@@ -282,6 +325,7 @@ footer a{text-decoration:none}
     <ul>
       <li><a href="#commander">Commander</a></li>
       <li><a href="#atelier">L'atelier</a></li>
+      <li><a href="#club">Le club</a></li>
       <li><a href="#pro">Événements</a></li>
       <li><a href="#adresses">Adresses</a></li>
     </ul>
@@ -371,6 +415,7 @@ footer a{text-decoration:none}
           <div class="total"><span>Total</span><b id="total">0.00</b></div>
           <button type="button" class="btn" id="continuer" disabled>Fermer la box et continuer</button>
           <p class="aide" id="aide">Encore 6 pièces pour fermer la box</p>
+          <p class="club-ligne"><i aria-hidden="true">GH</i>Membre du club : cette box vous rapporte 1 point</p>
         </div>
         <form class="etape2" id="form" novalidate>
           <fieldset>
@@ -396,12 +441,21 @@ footer a{text-decoration:none}
             <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
           </div>
           <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" inputmode="email" required>
+          <label class="adhesion"><input type="checkbox" id="rejoindre" checked><span><b>Je rejoins le club Gato House</b>Gratuit. Cette box compte déjà : 1 point sur 5.</span></label>
+          <label for="code">Code d'un ami <small>(facultatif)</small></label>
+          <div class="code-l"><input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex. CAMILLE27"><button type="button" id="appliquer">Appliquer</button></div>
+          <p class="code-msg" id="code-msg" aria-live="polite"></p>
           <button type="submit" class="btn" id="payer">Payer avec TWINT</button>
           <button type="button" class="retour" id="modifier">Rouvrir la box</button>
         </form>
         <div class="recu" id="recu" aria-live="polite">
           <div class="tampon">REÇU<br>GATO<br>HOUSE</div>
           <p id="recu-txt"></p>
+          <div class="recu-club" id="recu-club">
+            <div class="mini-carte"><div class="h"><b>Gato House</b><span id="rc-nom">Club</span></div><div class="pts"><i class="on"></i><i></i><i></i><i></i><i></i></div><small>1 point sur 5. Encore 4 box avant la box offerte</small></div>
+            <p class="parr">Votre code de parrainage<b id="rc-code">CAMILLE27</b>Votre ami reçoit une pièce offerte sur sa première box. Vous aussi, dès qu'il a payé.</p>
+            <a class="btn wa" id="rc-wa" href="#" target="_blank" rel="noopener">Envoyer mon code sur WhatsApp</a>
+          </div>
           <button type="button" class="retour" id="encore">Faire une autre box</button>
         </div>
       </aside>
@@ -447,17 +501,32 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="club" aria-labelledby="t-club">
-  <div class="wrap grille">
-    <div class="rv">
-      <h2 id="t-club">Le club Gato House</h2>
-      <p>Chaque box commandée ajoute un point sur votre carte, dans le téléphone. Carte pleine, une box vous est offerte.</p>
-      <p class="demo-note">Exemple de règle, à choisir ensemble.</p>
-    </div>
-    <div class="carte rv" aria-hidden="true">
-      <div class="h"><b>Gato House</b><span>Club · Camille</span></div>
-      <div class="pts"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-      <small>Encore 2 box avant la prochaine offerte</small>
+<section class="club" id="club" aria-labelledby="t-club">
+  <div class="wrap">
+    <div class="grille">
+      <div class="rv">
+        <h2 id="t-club">Le club Gato House</h2>
+        <p>Gratuit, en une case cochée au moment de commander. Votre carte vit dans le téléphone et se remplit toute seule à chaque box.</p>
+        <ol class="regles">
+          <li><span>01</span><div><b>Une box, un point</b>Chaque box commandée en ligne ou en boutique ajoute un point sur votre carte.</div></li>
+          <li><span>02</span><div><b>La 5e box appelle la suivante</b>Carte pleine : votre prochaine box de 4 pièces est offerte.</div></li>
+          <li><span>03</span><div><b>Parrainez vos proches</b>Votre code part sur WhatsApp. Votre ami reçoit une pièce offerte sur sa première box, et vous aussi dès qu'il a payé.</div></li>
+        </ol>
+        <a class="btn" href="#commander">Commander et rejoindre le club</a>
+        <p class="demo-note">Règles d'exemple, à choisir ensemble. Même moteur que le club Pasta Mo', déjà en service.</p>
+      </div>
+      <div class="tel rv" aria-hidden="true">
+        <div class="ecran">
+          <div class="wallet">
+            <div class="h"><b><i>GH</i> Gato House</b><span>Club</span></div>
+            <div class="nom">Camille</div>
+            <div class="pts"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <small>Encore 2 box avant la box offerte</small>
+          </div>
+          <div class="bulle"><span>WhatsApp</span>Goûte les trompe-l'œil de Gato House : avec mon code <b>CAMILLE27</b>, ta première pièce est offerte.</div>
+          <div class="notif"><b>Gato House</b>Votre ami Yanis a commandé : une pièce vous attend.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -652,8 +721,13 @@ $('#form').addEventListener('submit',e=>{
   const j=new Date($('#date').value+'T12:00').toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
   const ou=mode2==='livraison'?'livrée à votre adresse':'prête à '+lieu;
   $('#recu-txt').innerHTML='Merci <b>'+$('#prenom').value.trim().replace(/[<>&]/g,'')+'</b>. Votre box sera '+ou+' le <b>'+j+'</b>. Vous recevez la confirmation par e-mail, et Nassourdine la voit tout de suite.';
+  const rej=$('#rejoindre').checked, pre=$('#prenom').value.trim().replace(/[^A-Za-zÀ-ÿ-]/g,'')||'AMI';
+  const code=pre.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,10)+String(10+Math.floor(Math.random()*90));
+  $('#recu-club').classList.toggle('on',rej);
+  if(rej){ $('#rc-code').textContent=code; $('#rc-nom').textContent='Club · '+pre; $('#rc-wa').href='https://wa.me/?text='+encodeURIComponent('Goûte les trompe-l\'œil de Gato House : avec mon code '+code+', ta première pièce est offerte. https://www.gatohouse.online'); }
   $('#bon').classList.add('ok');
 });
+$('#appliquer').onclick=()=>{ const v=$('#code').value.trim().toUpperCase(), m=$('#code-msg'); if(/^[A-Z-]{2,12}\d{2}$/.test(v)){m.className='code-msg';m.textContent='Code accepté : une pièce offerte sur cette box.';} else {m.className='code-msg ko';m.textContent='Ce code ne correspond à aucun membre.';} };
 $('#encore').onclick=()=>{ S.items=[]; mode('compose'); };
 
 const barre=$('#barre'); let dansOutil=false, bonVu=false;
