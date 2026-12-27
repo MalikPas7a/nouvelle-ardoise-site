@@ -201,10 +201,13 @@ h2{font-size:clamp(34px,4.4vw,62px)}
 .mini-carte .h b{font:400 20px/1 var(--serif);letter-spacing:-.03em}
 .mini-carte .h span,.wallet .h span{font:400 11.5px/1 var(--mono);color:var(--or-clair)}
 .mini-carte .pts,.wallet .pts{display:flex;gap:8px}
-.mini-carte .pts i,.wallet .pts i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(243,237,226,.35)}
-.mini-carte .pts i.on,.wallet .pts i.on{background:var(--or-clair);border-color:var(--or-clair)}
-.mini-carte .pts i.on{animation:point .6s cubic-bezier(.2,1.5,.4,1) .4s both}
-@keyframes point{from{transform:scale(0)}}
+.mini-carte .pts,.wallet .pts{gap:4px;justify-content:space-between}
+.mini-carte .pts i,.wallet .pts i{flex:1;min-width:0;max-width:52px;aspect-ratio:1;border-radius:12px;background:rgba(243,237,226,.06);display:grid;place-items:center;padding:4px}
+.mini-carte .pts img,.wallet .pts img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(1.6) contrast(.5);opacity:.22}
+.mini-carte .pts i.on,.wallet .pts i.on{background:rgba(243,237,226,.12)}
+.mini-carte .pts i.on img,.wallet .pts i.on img{filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));opacity:1}
+.mini-carte .pts i.on img{animation:point .7s cubic-bezier(.2,1.5,.4,1) .4s both}
+@keyframes point{from{transform:scale(0) rotate(-20deg)}}
 .mini-carte small{font:400 12.5px/1.4 var(--sans);color:rgba(243,237,226,.72)}
 .parr{margin-top:16px;font:400 13px/1.5 var(--sans)!important;color:var(--encre-2)}
 .parr b{display:block;margin:4px 0 6px;font:500 22px/1 var(--mono);color:var(--encre);letter-spacing:.04em}
@@ -269,7 +272,7 @@ h2{font-size:clamp(34px,4.4vw,62px)}
 .regles b{display:block;font:400 24px/1.15 var(--serif);letter-spacing:-.03em;color:var(--encre);margin-bottom:4px}
 .tel{justify-self:center;width:min(330px,100%);aspect-ratio:9/18.5;border-radius:44px;background:#16110C;padding:12px;box-shadow:0 40px 80px -30px rgba(34,27,20,.55)}
 .ecran{height:100%;border-radius:34px;background:linear-gradient(180deg,#EFE7DA,#E3D8C6);padding:56px 16px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
-.wallet{border-radius:16px;background:var(--encre);color:var(--fond);padding:18px;display:grid;gap:14px}
+.wallet{border-radius:16px;background:var(--encre);color:var(--fond);padding:16px;display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .wallet .h b{font:400 20px/1 var(--serif);letter-spacing:-.03em}
 .wallet .nom{font:500 13px/1 var(--sans);color:rgba(243,237,226,.8)}
 .wallet small{font:400 12px/1.4 var(--sans);color:rgba(243,237,226,.72)}
@@ -415,7 +418,7 @@ footer a{text-decoration:none}
           <div class="total"><span>Total</span><b id="total">0.00</b></div>
           <button type="button" class="btn" id="continuer" disabled>Fermer la box et continuer</button>
           <p class="aide" id="aide">Encore 6 pièces pour fermer la box</p>
-          <p class="club-ligne"><i aria-hidden="true">GH</i>Membre du club : cette box vous rapporte 1 point</p>
+          <p class="club-ligne"><i aria-hidden="true">GH</i>Membre du club : cette box ajoute un trompe-l'œil à votre carte</p>
         </div>
         <form class="etape2" id="form" novalidate>
           <fieldset>
@@ -441,7 +444,7 @@ footer a{text-decoration:none}
             <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
           </div>
           <label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email" inputmode="email" required>
-          <label class="adhesion"><input type="checkbox" id="rejoindre" checked><span><b>Je rejoins le club Gato House</b>Gratuit. Cette box compte déjà : 1 point sur 5.</span></label>
+          <label class="adhesion"><input type="checkbox" id="rejoindre" checked><span><b>Je rejoins le club Gato House</b>Gratuit. Cette box compte déjà : 1 trompe-l'œil sur 5.</span></label>
           <label for="code">Code d'un ami <small>(facultatif)</small></label>
           <div class="code-l"><input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex. CAMILLE27"><button type="button" id="appliquer">Appliquer</button></div>
           <p class="code-msg" id="code-msg" aria-live="polite"></p>
@@ -452,7 +455,7 @@ footer a{text-decoration:none}
           <div class="tampon">REÇU<br>GATO<br>HOUSE</div>
           <p id="recu-txt"></p>
           <div class="recu-club" id="recu-club">
-            <div class="mini-carte"><div class="h"><b>Gato House</b><span id="rc-nom">Club</span></div><div class="pts"><i class="on"></i><i></i><i></i><i></i><i></i></div><small>1 point sur 5. Encore 4 box avant la box offerte</small></div>
+            <div class="mini-carte"><div class="h"><b>Gato House</b><span id="rc-nom">Club</span></div><div class="pts"><i class="on"><img src="img/mangue.webp" alt=""></i><i class=""><img src="img/framboise.webp" alt=""></i><i class=""><img src="img/pistache.webp" alt=""></i><i class=""><img src="img/peche.webp" alt=""></i><i class=""><img src="img/cafe.webp" alt=""></i></div><small>1 trompe-l'œil sur 5. Encore 4 box avant la box offerte</small></div>
             <p class="parr">Votre code de parrainage<b id="rc-code">CAMILLE27</b>Votre ami reçoit une pièce offerte sur sa première box. Vous aussi, dès qu'il a payé.</p>
             <a class="btn wa" id="rc-wa" href="#" target="_blank" rel="noopener">Envoyer mon code sur WhatsApp</a>
           </div>
@@ -508,8 +511,8 @@ footer a{text-decoration:none}
         <h2 id="t-club">Le club Gato House</h2>
         <p>Gratuit, en une case cochée au moment de commander. Votre carte vit dans le téléphone et se remplit toute seule à chaque box.</p>
         <ol class="regles">
-          <li><span>01</span><div><b>Une box, un point</b>Chaque box commandée en ligne ou en boutique ajoute un point sur votre carte.</div></li>
-          <li><span>02</span><div><b>La 5e box appelle la suivante</b>Carte pleine : votre prochaine box de 4 pièces est offerte.</div></li>
+          <li><span>01</span><div><b>Une box, un trompe-l'œil</b>Chaque box commandée en ligne ou en boutique ajoute un trompe-l'œil sur votre carte.</div></li>
+          <li><span>02</span><div><b>Cinq trompe-l'œil, une box offerte</b>Carte pleine : votre prochaine box de 4 pièces est offerte.</div></li>
           <li><span>03</span><div><b>Parrainez vos proches</b>Votre code part sur WhatsApp. Votre ami reçoit une pièce offerte sur sa première box, et vous aussi dès qu'il a payé.</div></li>
         </ol>
         <a class="btn" href="#commander">Commander et rejoindre le club</a>
@@ -520,7 +523,7 @@ footer a{text-decoration:none}
           <div class="wallet">
             <div class="h"><b><i>GH</i> Gato House</b><span>Club</span></div>
             <div class="nom">Camille</div>
-            <div class="pts"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <div class="pts"><i class="on"><img src="img/mangue.webp" alt=""></i><i class="on"><img src="img/framboise.webp" alt=""></i><i class="on"><img src="img/pistache.webp" alt=""></i><i class=""><img src="img/peche.webp" alt=""></i><i class=""><img src="img/cafe.webp" alt=""></i></div>
             <small>Encore 2 box avant la box offerte</small>
           </div>
           <div class="bulle"><span>WhatsApp</span>Goûte les trompe-l'œil de Gato House : avec mon code <b>CAMILLE27</b>, ta première pièce est offerte.</div>
