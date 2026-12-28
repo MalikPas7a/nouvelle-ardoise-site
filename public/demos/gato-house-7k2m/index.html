@@ -711,7 +711,7 @@ $('#date').min=iso(demain); $('#date').value=iso(demain);
 $('#bon-num').textContent='N° '+String(400+new Date().getDate()*3).padStart(4,'0');
 $('#continuer').onclick=()=>{
   S.ferme=true; box.classList.add('ferme');
-  setTimeout(()=>{ $('#bon').classList.add('e2'); if(innerWidth<=980) $('#bon').scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'}); }, reduit?0:900);
+  setTimeout(()=>{ $('#bon').classList.add('e2'); if(innerWidth<=980) $('#bon').scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'}); }, reduit?0:1500);
 };
 $('#modifier').onclick=()=>{ S.ferme=false; box.classList.remove('ferme'); $('#bon').classList.remove('e2'); };
 let mode2='retrait', lieu='Genève';
