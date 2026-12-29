@@ -77,6 +77,12 @@ header>*{pointer-events:auto}
 .nav-d.g{left:22px}.nav-d.d{right:22px}
 @media (hover:hover) and (pointer:fine){.nav-d{display:grid}.piste{scroll-snap-type:x mandatory}}
 @media (max-width:560px){.tot{display:none}.pc .info{flex-direction:column;align-items:flex-start}.ajout{align-self:stretch;justify-content:center}.pc figure{top:41%}}
+.pc figure{perspective:900px}
+.pc figure .obj{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pc figure canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s;filter:drop-shadow(0 30px 28px rgba(60,40,20,.2))}
+.pc figure.lum canvas{opacity:1}.pc figure.lum img{visibility:hidden}
+.astuce{position:absolute;left:50%;top:calc(44% + min(40vw,25svh,280px) + 6px);transform:translateX(-50%);font:500 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--encre-2);opacity:.75;white-space:nowrap}
+@media (max-width:560px),(hover:none){.astuce{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.pc figure img{opacity:1;transform:none}}
 </style>
 </head>
@@ -100,7 +106,7 @@ header>*{pointer-events:auto}
 <div class="plateau">
   <div class="cases" id="cases" aria-label="Votre box de 6"></div>
   <div class="tot" id="tot"><b>0 sur 6</b>0.00</div>
-  <a class="cmd" id="cmd" href="../#commander" aria-disabled="true">Commander</a>
+  <a class="cmd" id="cmd" href="../commander/" aria-disabled="true">Commander</a>
 </div>
 <script>
 const P=[
@@ -126,7 +132,8 @@ const court=n=>n.replace(/^(La |Le |L')/,'');
 piste.insertAdjacentHTML('beforeend',P.map(([id,nom,g,t,t2],k)=>`
 <section class="pan pc" style="--t:${t};--t2:${t2}" data-k="${k}" aria-label="${nom}">
   <span class="nom-fond" aria-hidden="true">${court(nom)}</span>
-  <figure><img src="../img/${id}.webp" alt="${nom}, trompe-l'œil Gato House" loading="${k<2?'eager':'lazy'}" draggable="false"></figure>
+  <figure><div class="obj"><img src="../img/${id}.webp" alt="${nom}, trompe-l'œil Gato House" loading="${k<2?'eager':'lazy'}" draggable="false"></div></figure>
+  <span class="astuce" aria-hidden="true">${matchMedia('(hover:hover)').matches?'Bougez la souris : la lumière suit':'Touchez la pièce : la lumière suit'}</span>
   <div class="info"><div><h2>${nom}</h2><p>${g}</p><span class="prix">12.90</span></div>
   <button type="button" class="ajout" data-id="${id}"><b>+</b> Dans ma box</button></div>
 </section>`).join('')+`
@@ -143,7 +150,7 @@ function cases(){
   $('#tot').innerHTML=`<b>${box.length} sur ${N}</b>${(box.length*PRIX).toFixed(2)}`;
   const c=$('#cmd'); c.setAttribute('aria-disabled',box.length?'false':'true');
   c.textContent=box.length===N?'Commander ma box':'Commander';
-  c.href='../?box='+box.join(',')+'#commander';
+  c.href='../commander/?box='+box.join(',');
   $('#dtitre').textContent=box.length===N?'Votre box est pleine.':box.length?`Encore ${N-box.length} pièce${N-box.length>1?'s':''} à choisir.`:'Votre box vous attend.';
 }
 $('#cases').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;box.splice(+b.dataset.k,1);cases();});
@@ -178,6 +185,64 @@ let verrou=0;
 piste.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();const t=Date.now();if(t<verrou)return;if(Math.abs(e.deltaY)<8)return;verrou=t+650;aller(cur+(e.deltaY>0?1:-1));},{passive:false});
 addEventListener('resize',()=>piste.scrollTo({left:cur*innerWidth}));
 cases(); suivi();
+
+// ---- Lumière : vraie photo + relief calculé depuis la photo (WebGL) ----
+const LUM=(()=>{
+  const cv=document.createElement('canvas'); const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});
+  if(!gl) return null;
+  const vs=`attribute vec2 p;varying vec2 uv;uniform vec4 r;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`;
+  const fs=`precision mediump float;varying vec2 uv;uniform sampler2D c,n;uniform vec3 L;uniform vec4 fit;
+  void main(){vec2 t=(uv-fit.xy)/fit.zw; if(t.x<0.||t.y<0.||t.x>1.||t.y>1.){gl_FragColor=vec4(0);return;}
+   vec4 col=texture2D(c,t); vec3 N=normalize(texture2D(n,t).xyz*2.-1.); N.y=-N.y;
+   vec3 l=normalize(L); float d=max(dot(N,l),0.);
+   vec3 V=vec3(0,0,1); vec3 H=normalize(l+V); float sp=pow(max(dot(N,H),0.),28.)*.22;
+   float rim=pow(1.-max(N.z,0.),2.5)*max(dot(normalize(N.xy+1e-4),normalize(l.xy+1e-4)),0.)*.35;
+   vec3 o=col.rgb*(.62+.55*d)+vec3(1.,.97,.9)*(sp+rim)*col.a;
+   gl_FragColor=vec4(o*col.a,col.a);}`;
+  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  const uL=gl.getUniformLocation(pr,'L'),uF=gl.getUniformLocation(pr,'fit');
+  gl.uniform1i(gl.getUniformLocation(pr,'c'),0);gl.uniform1i(gl.getUniformLocation(pr,'n'),1);
+  const tex=(u,img)=>{gl.activeTexture(gl.TEXTURE0+u);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t;};
+  const cache={}; let cible=null, id=null, tC, tN, w=1,h=1;
+  const charge=src=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+  async function sur(fig,pid){
+    if(id===pid&&cible===fig) return; id=pid; cible=fig; fig.classList.remove('lum');
+    const [ci,ni]=cache[pid]||(cache[pid]=await Promise.all([charge('../img/'+pid+'.webp'),charge('n/'+pid+'.webp')]));
+    if(id!==pid||!ci||!ni) return;
+    if(tC){gl.deleteTexture(tC);gl.deleteTexture(tN);} tC=tex(0,ci); tN=tex(1,ni); w=ci.naturalWidth; h=ci.naturalHeight;
+    fig.querySelector('.obj').appendChild(cv); taille(); fig.classList.add('lum'); dessin();
+  }
+  function taille(){ if(!cible) return; const R=cible.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    cv.width=Math.round(R.width*dpr); cv.height=Math.round(R.height*dpr); gl.viewport(0,0,cv.width,cv.height);
+    const k=Math.min(R.width/w,R.height/h), fw=w*k/R.width, fh=h*k/R.height; gl.uniform4f(uF,(1-fw)/2,(1-fh)/2,fw,fh); }
+  let lx=-.5, ly=.6;
+  function dessin(){ if(!tC) return; gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(uL,lx,ly,.85); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+  return {sur,taille,lumiere(x,y){lx=x;ly=y;dessin();}};
+})();
+if(LUM){
+  const fig=()=>pans[cur]&&pans[cur].classList.contains('pc')?pans[cur].querySelector('figure'):null;
+  const brancher=()=>{const f=fig(); if(f){const b=pans[cur].querySelector('.ajout'); LUM.sur(f,b.dataset.id);} };
+  const vise=(x,y)=>{ // x,y entre -1 et 1
+    LUM.lumiere(x*1.1,-y*1.1);
+    const f=fig(); if(f&&!reduit) f.querySelector('.obj').style.transform=`rotateY(${x*9}deg) rotateX(${-y*7}deg)`;
+  };
+  addEventListener('pointermove',e=>{ const f=fig(); if(!f) return; const R=f.getBoundingClientRect();
+    vise(Math.max(-1,Math.min(1,(e.clientX-R.left-R.width/2)/(R.width*.8))), Math.max(-1,Math.min(1,(e.clientY-R.top-R.height/2)/(R.height*.8)))); },{passive:true});
+  if(!reduit){ let t0=performance.now(), libre=true, tm;
+    addEventListener('pointermove',()=>{libre=false;clearTimeout(tm);tm=setTimeout(()=>libre=true,2500);},{passive:true});
+    const boucle=t=>{ if(libre&&document.visibilityState==='visible'){const a=(t-t0)/2600; vise(Math.cos(a)*.7,Math.sin(a*1.3)*.45);} requestAnimationFrame(boucle); };
+    requestAnimationFrame(boucle);
+    addEventListener('deviceorientation',e=>{ if(e.gamma==null) return; libre=false;clearTimeout(tm);tm=setTimeout(()=>libre=true,2500);
+      vise(Math.max(-1,Math.min(1,e.gamma/25)), Math.max(-1,Math.min(1,(e.beta-40)/25))); });
+  }
+  let dernier=-1; piste.addEventListener('scroll',()=>requestAnimationFrame(()=>{ if(cur!==dernier){dernier=cur;brancher();} }),{passive:true});
+  addEventListener('resize',()=>LUM.taille()); brancher();
+}
 </script>
 </body>
 </html>
