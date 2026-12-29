@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fruit ou gâteau ? · Gato House</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#F3EDE2;--fond-2:#EAE2D4;--papier:#FCFAF5;--encre:#221B14;--encre-2:#5E5245;--muet:#7E7163;--or:#7A5A2B;--trait:rgba(34,27,20,.12);
+--serif:"Prata","Times New Roman",serif;--sans:"Montserrat",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--fond);color:var(--encre);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+.demo{position:relative;z-index:6;background:var(--encre);color:#E9E0D0;font:400 12px/1.4 var(--sans);text-align:center;padding:7px 14px}
+header{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{font:400 22px/1 var(--serif);font-style:normal;letter-spacing:-.32em;padding-right:.32em}
+.logo b{font:400 21px/1 var(--serif);letter-spacing:-.04em}
+.compte{font:500 12.5px/1 var(--mono);color:var(--muet);letter-spacing:.04em}
+.scene{position:relative;display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;padding:0 18px;min-height:0}
+.q{text-align:center;padding-top:clamp(4px,2vh,24px)}
+.q small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--muet);margin-bottom:14px}
+.q h1{font:400 clamp(40px,7.6vw,92px)/1 var(--serif);letter-spacing:-.04em}
+.q h1 em{font-style:normal;color:var(--or)}
+.piste{position:relative;width:100%;height:100%;display:grid;place-items:center;min-height:0}
+.piece{position:relative;width:min(74vw,46svh,460px);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.piece:active{cursor:grabbing}
+.piece img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 26px 24px rgba(60,40,20,.18))}
+.ombre{position:absolute;left:50%;bottom:-2%;width:56%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(60,40,20,.22),transparent);z-index:-1}
+.flotte{animation:flotte 5s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-8px)}}
+.indice{position:absolute;top:50%;font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--encre);opacity:0;transform:translateY(-50%);transition:opacity .15s;pointer-events:none}
+.indice.g{left:clamp(14px,6vw,80px)} .indice.d{right:clamp(14px,6vw,80px)}
+.choix{display:flex;gap:12px;padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
+.choix button{min-width:150px;min-height:54px;padding:0 22px;border-radius:999px;border:1px solid var(--encre);font:500 15px/1 var(--sans);transition:background .2s,color .2s,transform .2s var(--ease)}
+.choix button:hover{background:var(--encre);color:var(--papier)}
+.choix button:active{transform:scale(.97)}
+.choix button span{font-family:var(--mono);font-size:12px;opacity:.6;margin:0 2px}
+.aide{position:absolute;bottom:calc(88px + env(safe-area-inset-bottom));font:400 12.5px/1 var(--sans);color:var(--muet)}
+/* révélation */
+.rev{position:fixed;inset:0;z-index:5;padding-top:104px;display:grid;grid-template-rows:1fr auto;background:var(--papier);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.rev.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.rev .haut{display:grid;align-content:center;justify-items:center;text-align:center;padding:12px 22px;gap:6px;min-height:0}
+.rev .verdict{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--muet)}
+.rev h2{font:400 clamp(50px,10vw,120px)/.95 var(--serif);letter-spacing:-.05em}
+.rev .img{width:min(50vw,26svh,320px);aspect-ratio:1;margin:10px 0}
+.rev .img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,40,20,.16))}
+.rev .img.photo{width:min(62vw,30svh,380px);aspect-ratio:967/1000;border-radius:14px;overflow:hidden}
+.rev .img.photo img{object-fit:cover;filter:none}
+.rev h3{font:400 clamp(24px,3.4vw,34px)/1.1 var(--serif);letter-spacing:-.03em}
+.rev p{color:var(--encre-2);font-size:15px;max-width:34ch}
+.rev .prix{font:500 14px/1 var(--mono);margin-top:4px}
+.rev .bas{display:flex;justify-content:center;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--encre);color:var(--papier);font:500 15px/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.clair{background:transparent;color:var(--encre);border:1px solid var(--encre)}
+/* fin */
+.fin{position:fixed;inset:0;z-index:10;background:var(--encre);color:var(--papier);display:grid;align-content:center;justify-items:center;text-align:center;padding:24px;gap:18px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.fin.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.fin small{font:500 12px/1 var(--mono);letter-spacing:.1em;color:#B8AA95}
+.fin h2{font:400 clamp(44px,8vw,96px)/1 var(--serif);letter-spacing:-.045em;max-width:12ch}
+.fin p{color:#D8CDBB;max-width:36ch}
+.fin .rang{display:flex;justify-content:center;margin:6px 0}
+.fin .rang img{width:clamp(54px,12vw,92px);aspect-ratio:1;object-fit:contain;margin:0 -6px}
+.fin .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.fin .btn{background:var(--papier);color:var(--encre)}
+.fin .btn.clair{background:transparent;color:var(--papier);border-color:rgba(252,250,245,.5)}
+.fin ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;list-style:none;font:400 13px/1.4 var(--sans);color:#B8AA95;margin-top:10px}
+.fin ul li::before{content:"·";margin-right:8px}
+.fin ul li:first-child::before{content:none}
+@media (prefers-reduced-motion:reduce){.flotte{animation:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo">Démo pour Gato House · ses vraies photos</div>
+  <header>
+    <a class="logo" href="../"><i>GH</i><b>Gato House</b></a>
+    <span class="compte" id="compte">01 / 05</span>
+  </header>
+  <main class="scene">
+    <div class="q"><small id="sur">Regardez bien</small><h1>Fruit, ou <em>gâteau</em>&nbsp;?</h1></div>
+    <div class="piste">
+      <span class="indice g" id="ig">← FRUIT</span><span class="indice d" id="id">GÂTEAU →</span>
+      <div class="piece" id="piece" role="img"><img id="pimg" alt="" draggable="false"><span class="ombre"></span></div>
+    </div>
+    <div class="choix">
+      <button type="button" id="bf"><span>←</span> Un fruit</button>
+      <button type="button" id="bg">Un gâteau <span>→</span></button>
+    </div>
+    <div class="rev" id="rev" aria-live="polite">
+      <div class="haut">
+        <span class="verdict" id="verdict"></span>
+        <h2>Gâteau.</h2>
+        <div class="img" id="rimg"><img alt=""></div>
+        <h3 id="rnom"></h3>
+        <p id="rgout"></p>
+        <span class="prix">12.90 la pièce</span>
+      </div>
+      <div class="bas"><button type="button" class="btn" id="suite">Pièce suivante</button></div>
+    </div>
+  </main>
+  <div class="fin" id="fin" aria-live="polite">
+    <small>Résultat</small>
+    <h2 id="score"></h2>
+    <div class="rang" id="rang"></div>
+    <p>Tout ce qui ressemble à un fruit chez Gato House est un gâteau, fait main à Genève. Composez votre box et laissez vos invités se tromper à leur tour.</p>
+    <div class="btns">
+      <a class="btn" id="cta" href="../#commander">Composer ma box avec ces pièces</a>
+      <a class="btn clair" href="../vitrine/">Voir les 15 créations</a>
+    </div>
+    <ul><li>Retrait dans 4 boutiques</li><li>Livraison</li><li>Club gratuit : 5 box, la suivante offerte</li></ul>
+  </div>
+</div>
+<script>
+const L=[
+ {id:'mangue',nom:'La mangue',g:'Notes fruitées, fraîcheur du fruit.'},
+ {id:'framboise',nom:'La framboise',g:'Fraîche et raffinée.'},
+ {id:'pistache',nom:'La pistache',g:'Crémeux, praliné, fleur de sel.'},
+ {id:'cafe',nom:'Le grain de café',g:'Café, noisette croustillante.'},
+ {id:'coco',nom:'La noix de coco',g:'Vanille, cœur clémentine. Et dedans, voilà ce qui se cache.',photo:'../img/geste.webp'}
+];
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const piece=$('#piece'),img=$('#pimg'),rev=$('#rev');
+let i=0,trompe=0,occupe=false;
+function montrer(){
+  const p=L[i]; img.src='../img/'+p.id+'.webp'; img.alt=''; piece.setAttribute('aria-label','Pièce '+(i+1)+' sur '+L.length);
+  $('#compte').textContent=String(i+1).padStart(2,'0')+' / '+String(L.length).padStart(2,'0');
+  $('#sur').textContent=i===0?'Regardez bien':i===L.length-1?'Dernière':'Et celle-ci';
+  piece.style.transform=''; piece.classList.remove('flotte');
+  if(!reduit) piece.animate([{transform:'translateX(60vw) rotate(14deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],{duration:700,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>piece.classList.add('flotte');
+  occupe=false;
+}
+function repondre(dit){
+  if(occupe) return; occupe=true;
+  const p=L[i]; if(dit==='fruit') trompe++;
+  const dx=dit==='fruit'?-1:1;
+  const fin=()=>{
+    $('#verdict').textContent=dit==='fruit'?'Raté. L\u2019œil s\u2019y est trompé.':'Bien vu. Mais avouez, vous avez hésité.';
+    const r=$('#rimg'); r.className='img'+(p.photo?' photo':''); r.querySelector('img').src=p.photo||'../img/'+p.id+'.webp';
+    r.querySelector('img').alt=p.photo?'La noix de coco de Gato House, ouverte':'';
+    $('#rnom').textContent=p.nom; $('#rgout').textContent=p.g;
+    $('#suite').textContent=i===L.length-1?'Voir mon résultat':'Pièce suivante';
+    rev.classList.add('on'); $('#suite').focus({preventScroll:true,focusVisible:false});
+  };
+  piece.classList.remove('flotte');
+  if(reduit) return fin();
+  piece.animate([{transform:getComputedStyle(piece).transform==='none'?'none':getComputedStyle(piece).transform},{transform:`translateX(${dx*70}vw) rotate(${dx*22}deg)`,opacity:0}],{duration:420,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=fin;
+}
+$('#suite').onclick=()=>{
+  rev.classList.remove('on'); piece.getAnimations().forEach(a=>a.cancel());
+  i++; if(i<L.length) return montrer();
+  $('#score').textContent=trompe===0?'Aucune erreur. Impressionnant.':`Trompé ${trompe} fois sur\u00a0${L.length}.`;
+  $('#rang').innerHTML=L.map(p=>`<img src="../img/${p.id}.webp" alt="">`).join('');
+  $('#cta').href='../?box='+L.map(p=>p.id).join(',')+'#commander';
+  $('#fin').classList.add('on');
+};
+$('#bf').onclick=()=>repondre('fruit'); $('#bg').onclick=()=>repondre('gateau');
+addEventListener('keydown',e=>{if(rev.classList.contains('on'))return;if(e.key==='ArrowLeft')repondre('fruit');if(e.key==='ArrowRight')repondre('gateau');});
+// glisser la pièce
+let x0=null,dx=0;
+piece.addEventListener('pointerdown',e=>{if(occupe)return;x0=e.clientX;dx=0;piece.classList.remove('flotte');piece.setPointerCapture(e.pointerId);});
+piece.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;piece.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const k=Math.min(1,Math.abs(dx)/110);$('#ig').style.opacity=dx<0?k:0;$('#id').style.opacity=dx>0?k:0;});
+function lacher(){if(x0===null)return;x0=null;$('#ig').style.opacity=0;$('#id').style.opacity=0;
+  if(Math.abs(dx)>90) return repondre(dx<0?'fruit':'gateau');
+  if(!reduit) piece.animate([{transform:piece.style.transform},{transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
+  piece.style.transform=''; piece.classList.add('flotte');}
+piece.addEventListener('pointerup',lacher); piece.addEventListener('pointercancel',lacher);
+montrer();
+</script>
+</body>
+</html>
