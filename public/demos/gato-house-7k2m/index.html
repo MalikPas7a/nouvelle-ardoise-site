@@ -744,6 +744,11 @@ $$('.rv').forEach(el=>io.observe(el));
 let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>dessiner(),120);});
 if(innerWidth<600){S.rx=50;S.rz=-10;}
 dessiner();
+// box préparée depuis le jeu ou la vitrine (?box=mangue,framboise)
+(()=>{const q=new URLSearchParams(location.search).get('box'); if(!q) return;
+ const ids=q.split(',').filter(id=>P.some(p=>p.id===id)).slice(0,9); if(!ids.length) return;
+ const n=ids.length<=4?4:ids.length<=6?6:9; const b=document.querySelector('.tailles button[data-n="'+n+'"]'); if(b) b.click();
+ ids.forEach((id,k)=>setTimeout(()=>ajouter(id),reduit?0:700+k*260));})();
 </script>
 </body>
 </html>

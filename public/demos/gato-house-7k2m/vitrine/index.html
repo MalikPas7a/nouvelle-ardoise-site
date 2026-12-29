@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La vitrine · Gato House</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Montserrat:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#F3EDE2;--papier:#FCFAF5;--encre:#221B14;--encre-2:#5E5245;--muet:#7E7163;--or:#7A5A2B;--trait:rgba(34,27,20,.12);
+--serif:"Prata","Times New Roman",serif;--sans:"Montserrat",system-ui,sans-serif;--mono:"Roboto Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1);--plateau:88px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--fond);color:var(--encre);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--encre);color:#E9E0D0;font:400 12px/1.4 var(--sans);text-align:center;padding:7px 14px}
+header{position:fixed;top:31px;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(18px,4vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{font:400 22px/1 var(--serif);font-style:normal;letter-spacing:-.32em;padding-right:.32em}
+.logo b{font:400 21px/1 var(--serif);letter-spacing:-.04em}
+.compte{font:500 12.5px/1 var(--mono);color:var(--encre-2);letter-spacing:.04em}
+.barre{position:fixed;top:31px;left:0;height:2px;background:var(--encre);width:0;z-index:21;transition:width .2s linear}
+.piste{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.piste::-webkit-scrollbar{display:none}
+.pan{flex:0 0 100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:var(--t,var(--fond));transition:background .3s}
+/* ouverture */
+.ouv{background:var(--encre);color:var(--papier)}
+.ouv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.ouv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.55) 0%,rgba(20,14,8,.05) 40%,rgba(20,14,8,.7) 100%)}
+.ouv .txt{position:absolute;left:clamp(20px,5vw,64px);right:20px;bottom:calc(var(--plateau) + 36px);z-index:1}
+.ouv small{font:500 12px/1 var(--mono);letter-spacing:.12em;color:#E9DFCC}
+.ouv h1{font:400 clamp(46px,9vw,120px)/.98 var(--serif);letter-spacing:-.045em;margin-top:14px;max-width:11ch}
+.ouv p{margin-top:16px;color:#E9DFCC;max-width:34ch}
+.glisse{display:inline-flex;align-items:center;gap:12px;margin-top:26px;font:500 13px/1 var(--mono);letter-spacing:.1em}
+.glisse i{display:block;width:44px;height:1px;background:currentColor;animation:fleche 1.8s var(--ease) infinite}
+@keyframes fleche{0%{transform:scaleX(.2);transform-origin:left}60%{transform:scaleX(1);transform-origin:left}100%{transform:scaleX(1);opacity:0}}
+.ouv header{color:var(--papier)}
+/* pièce */
+.pc .nom-fond{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:400 clamp(90px,24vw,330px)/.85 var(--serif);letter-spacing:-.06em;color:var(--t2);white-space:nowrap;pointer-events:none;user-select:none}
+.pc .no{position:absolute;left:clamp(20px,5vw,64px);top:96px;font:500 12.5px/1 var(--mono);letter-spacing:.08em;color:var(--encre-2)}
+.pc figure{position:absolute;left:50%;top:44%;width:min(80vw,50svh,560px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.pc figure img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 28px rgba(60,40,20,.2));transition:transform .9s var(--ease),opacity .9s var(--ease);transform:scale(.86) rotate(-6deg);opacity:.0}
+.pc.vu figure img{transform:none;opacity:1}
+.pc .info{position:absolute;left:clamp(20px,5vw,64px);right:clamp(20px,5vw,64px);bottom:calc(var(--plateau) + 22px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.pc h2{font:400 clamp(30px,4.6vw,56px)/1 var(--serif);letter-spacing:-.035em}
+.pc p{color:var(--encre-2);font-size:15px;margin-top:6px}
+.pc .prix{font:500 13px/1 var(--mono);margin-top:8px;display:block}
+.ajout{flex:none;min-height:52px;padding:0 22px;border-radius:999px;background:var(--encre);color:var(--papier);font:500 14.5px/1 var(--sans);display:inline-flex;align-items:center;gap:8px;transition:transform .2s var(--ease)}
+.ajout:active{transform:scale(.96)}
+.ajout b{font:400 20px/1 var(--sans);margin-top:-2px}
+/* fin */
+.dern{background:var(--encre);color:var(--papier);display:grid;align-content:center;justify-items:center;text-align:center;padding:90px 24px calc(var(--plateau) + 30px);gap:16px}
+.dern small{font:500 12px/1 var(--mono);letter-spacing:.1em;color:#B8AA95}
+.dern h2{font:400 clamp(40px,7vw,86px)/1 var(--serif);letter-spacing:-.045em;max-width:13ch}
+.dern p{color:#D8CDBB;max-width:38ch}
+.dern ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;list-style:none;text-align:left;margin-top:8px;font-size:14px}
+.dern ul b{display:block;font:400 18px/1.2 var(--serif)}
+.dern ul span{color:#B8AA95;font-size:12.5px}
+/* plateau */
+.plateau{position:fixed;left:0;right:0;bottom:0;z-index:25;height:calc(var(--plateau) + env(safe-area-inset-bottom));padding:12px clamp(14px,4vw,40px) calc(12px + env(safe-area-inset-bottom));background:rgba(252,250,245,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--trait);display:flex;align-items:center;gap:14px}
+.cases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:1;max-width:380px}
+.case{aspect-ratio:1;border-radius:10px;background:#EFE8DB;box-shadow:inset 0 2px 4px rgba(60,40,20,.12);display:grid;place-items:center;position:relative}
+.case img{width:86%;height:86%;object-fit:contain}
+.case button{position:absolute;inset:0}
+.tot{font:500 12.5px/1.3 var(--mono);color:var(--encre-2);white-space:nowrap}
+.tot b{display:block;font:500 15px/1.2 var(--mono);color:var(--encre)}
+.cmd{margin-left:auto;min-height:50px;padding:0 20px;border-radius:999px;background:var(--encre);color:var(--papier);font:500 14px/1 var(--sans);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.cmd[aria-disabled=true]{opacity:.35;pointer-events:none}
+.nav-d{position:fixed;top:50%;z-index:15;width:52px;height:52px;border-radius:50%;border:1px solid var(--trait);background:rgba(252,250,245,.8);display:none;place-items:center;font:400 20px/1 var(--sans)}
+.nav-d.g{left:22px}.nav-d.d{right:22px}
+@media (hover:hover) and (pointer:fine){.nav-d{display:grid}.piste{scroll-snap-type:x mandatory}}
+@media (max-width:560px){.tot{display:none}.pc .info{flex-direction:column;align-items:flex-start}.ajout{align-self:stretch;justify-content:center}.pc figure{top:41%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.pc figure img{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Démo pour Gato House · ses vraies photos</div>
+<div class="barre" id="barre"></div>
+<header id="tete"><a class="logo" href="../"><i>GH</i><b>Gato House</b></a><span class="compte" id="compte">La vitrine</span></header>
+<main class="piste" id="piste" tabindex="0" aria-label="Vitrine des trompe-l'œil, glissez de côté">
+  <section class="pan ouv" aria-label="Ouverture">
+    <img src="../img/rangs.webp" alt="Rangs de trompe-l'œil Gato House : framboises, mangues, cacahuètes">
+    <div class="txt">
+      <small>GATO HOUSE · GENÈVE</small>
+      <h1>Quinze trompe-l'œil. Un geste.</h1>
+      <p>Glissez dans la vitrine, posez vos pièces dans la box. Chacune est un gâteau fait main, 12.90.</p>
+      <span class="glisse">GLISSEZ <i></i></span>
+    </div>
+  </section>
+</main>
+<button class="nav-d g" id="prec" aria-label="Pièce précédente">←</button>
+<button class="nav-d d" id="suiv" aria-label="Pièce suivante">→</button>
+<div class="plateau">
+  <div class="cases" id="cases" aria-label="Votre box de 6"></div>
+  <div class="tot" id="tot"><b>0 sur 6</b>0.00</div>
+  <a class="cmd" id="cmd" href="../#commander" aria-disabled="true">Commander</a>
+</div>
+<script>
+const P=[
+ ['mangue','La mangue','Notes fruitées, fraîcheur du fruit','#F6E7D0','#EEDCBE'],
+ ['framboise','La framboise','Fraîche et raffinée','#F5E3DF','#EDD3CD'],
+ ['pistache','La pistache','Crémeux, praliné, fleur de sel','#ECEDDC','#E0E2C8'],
+ ['cacahuete','La cacahuète','Praliné, caramel vanille','#F2E7D6','#E8D8C1'],
+ ['passion','La passion','Vanille, cœur coulant passion','#F2E4E3','#E7D2D0'],
+ ['coco','La noix de coco','Vanille, cœur clémentine','#EEE5DA','#E2D5C6'],
+ ['poire','La poire','Cœur coulant poire caramel','#F0EBD8','#E5DEC4'],
+ ['cabosse','La cabosse','Tout chocolat','#EDE2D8','#E0D0C2'],
+ ['noisette','La noisette','Praliné, caramel noisette','#EFE5D6','#E4D5C0'],
+ ['clementine','La clémentine','Vanille, cœur clémentine','#F6E5D1','#EDD6BA'],
+ ['peche','La pêche','Cœur coulant, morceaux de pêche','#F6E4D8','#EDD4C4'],
+ ['cafe','Le grain de café','Café, noisette croustillante','#ECE3D9','#DFD2C5'],
+ ['fraise','La fraise','Vanille, cœur coulant fraise','#F5E2DF','#ECD0CB'],
+ ['citron','Le citron vert','Citron, menthe fraîche','#EBEEDB','#DEE3C6'],
+ ['vanille','La vanille','Douce et raffinée','#F4EDDE','#EAE0CB']
+];
+const N=6, PRIX=12.90, reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), piste=$('#piste');
+const court=n=>n.replace(/^(La |Le |L')/,'');
+piste.insertAdjacentHTML('beforeend',P.map(([id,nom,g,t,t2],k)=>`
+<section class="pan pc" style="--t:${t};--t2:${t2}" data-k="${k}" aria-label="${nom}">
+  <span class="nom-fond" aria-hidden="true">${court(nom)}</span>
+  <figure><img src="../img/${id}.webp" alt="${nom}, trompe-l'œil Gato House" loading="${k<2?'eager':'lazy'}" draggable="false"></figure>
+  <div class="info"><div><h2>${nom}</h2><p>${g}</p><span class="prix">12.90</span></div>
+  <button type="button" class="ajout" data-id="${id}"><b>+</b> Dans ma box</button></div>
+</section>`).join('')+`
+<section class="pan dern" aria-label="Votre box">
+  <small>FIN DE LA VITRINE</small>
+  <h2 id="dtitre">Votre box vous attend.</h2>
+  <p>Retrait dans l'une de nos 4 adresses, ou livraison. Club gratuit : chaque box colore un trompe-l'œil, la sixième est offerte.</p>
+  <ul><li><b>Genève</b><span>Rue Cécile-Biéler-Butticaz 13</span></li><li><b>Marin</b><span>Manora Marin</span></li><li><b>La Chaux-de-Fonds</b><span>Point de vente</span></li><li><b>Bursins</b><span>Click &amp; Collect</span></li></ul>
+</section>`);
+const pans=[...document.querySelectorAll('.pan')];
+let box=[];
+function cases(){
+  $('#cases').innerHTML=Array.from({length:N},(_,k)=>box[k]?`<div class="case"><img src="../img/${box[k]}.webp" alt=""><button type="button" aria-label="Retirer ${P.find(p=>p[0]===box[k])[1]}" data-k="${k}"></button></div>`:'<div class="case"></div>').join('');
+  $('#tot').innerHTML=`<b>${box.length} sur ${N}</b>${(box.length*PRIX).toFixed(2)}`;
+  const c=$('#cmd'); c.setAttribute('aria-disabled',box.length?'false':'true');
+  c.textContent=box.length===N?'Commander ma box':'Commander';
+  c.href='../?box='+box.join(',')+'#commander';
+  $('#dtitre').textContent=box.length===N?'Votre box est pleine.':box.length?`Encore ${N-box.length} pièce${N-box.length>1?'s':''} à choisir.`:'Votre box vous attend.';
+}
+$('#cases').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;box.splice(+b.dataset.k,1);cases();});
+piste.addEventListener('click',e=>{
+  const b=e.target.closest('.ajout'); if(!b) return;
+  if(box.length>=N){ if(!reduit) $('#cases').animate([{translate:'0 0'},{translate:'7px 0'},{translate:'-5px 0'},{translate:'0 0'}],{duration:260}); return; }
+  const id=b.dataset.id, src=b.closest('.pan').querySelector('figure img');
+  box.push(id); const k=box.length-1;
+  if(reduit){cases();return;}
+  const a=src.getBoundingClientRect(); cases(); const cible=$('#cases').children[k]; const z=cible.getBoundingClientRect();
+  cible.style.visibility='hidden';
+  const v=src.cloneNode(); Object.assign(v.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',zIndex:40,margin:0,transition:'none',opacity:1,transform:'none',pointerEvents:'none'});
+  document.body.appendChild(v);
+  const dx=z.left+z.width/2-(a.left+a.width/2), dy=z.top+z.height/2-(a.top+a.height/2), s=z.width*.86/a.width;
+  v.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.55}px,${dy*.35-60}px) scale(${(1+s)/2}) rotate(-8deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${s})`}],{duration:720,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{v.remove();cible.style.visibility='';cible.animate([{transform:'scale(.8)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});};
+});
+// progression, pièce visible
+let cur=0;
+function suivi(){
+  const k=Math.round(piste.scrollLeft/innerWidth); cur=k;
+  $('#barre').style.width=(k/(pans.length-1)*100)+'%';
+  $('#compte').textContent=k===0?'La vitrine':k===pans.length-1?'Votre box':String(k).padStart(2,'0')+' / 15';
+  const sombre=k===0||k===pans.length-1; $('#tete').style.color=sombre?'#FCFAF5':''; $('#compte').style.color=sombre?'#E9DFCC':'';
+  pans[k].classList.add('vu');
+}
+piste.addEventListener('scroll',()=>requestAnimationFrame(suivi),{passive:true});
+const aller=k=>piste.scrollTo({left:Math.max(0,Math.min(pans.length-1,k))*innerWidth,behavior:reduit?'auto':'smooth'});
+$('#prec').onclick=()=>aller(cur-1); $('#suiv').onclick=()=>aller(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')aller(cur+1);if(e.key==='ArrowLeft')aller(cur-1);});
+// molette verticale = une pièce
+let verrou=0;
+piste.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();const t=Date.now();if(t<verrou)return;if(Math.abs(e.deltaY)<8)return;verrou=t+650;aller(cur+(e.deltaY>0?1:-1));},{passive:false});
+addEventListener('resize',()=>piste.scrollTo({left:cur*innerWidth}));
+cases(); suivi();
+</script>
+</body>
+</html>
