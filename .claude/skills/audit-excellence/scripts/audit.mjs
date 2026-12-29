@@ -172,7 +172,7 @@ async function collect(page) {
       .filter((el) => vis(el) && el.getBoundingClientRect().top < window.innerHeight && motsCTA.test(el.innerText || el.getAttribute('aria-label') || ''))
       .map((el) => (el.innerText || el.getAttribute('aria-label')).trim().slice(0, 40));
     const telLiens = document.querySelectorAll('a[href^="tel:"]').length;
-    const mapsLiens = [...document.querySelectorAll('a[href]')].filter((a) => /maps\.(google|apple)|goo\.gl\/maps|maps\.app/.test(a.href)).length;
+    const mapsLiens = [...document.querySelectorAll('a[href]')].filter((a) => /maps\.(google|apple)|google\.[a-z.]+\/maps|goo\.gl\/maps|maps\.app/.test(a.href)).length;
 
     // Règles NA : mots interdits
     const texte = document.body.innerText.toLowerCase();
