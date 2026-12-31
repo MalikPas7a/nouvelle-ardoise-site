@@ -1,0 +1,214 @@
+---
+// Labo du 31.12.2026 : 4 outils vus dans un réel (Paper Shaders, Number Flow, VFX-JS, GSAP SplitText)
+// essayés sur nos vraies marques, pour décider lesquels entrent dans nos sites et nos vidéos.
+// Page cachée (noindex, hors plan du site). Mouvement réduit = état final, sans WebGL.
+import '@fontsource-variable/inter/opsz.css';
+import salle from '../../assets/projets/apb-salle.jpg';
+import devanture from '../../assets/projets/apb-devanture-logo.jpg';
+---
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Labo effets · Nouvelle Ardoise</title>
+<style>
+  :root { --ardoise: #1D2226; --papier: #F4F1EA; --orange: #FF5A36; --gris: #6B6F72; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Inter Variable', system-ui, sans-serif; background: var(--papier); color: var(--ardoise); -webkit-font-smoothing: antialiased; }
+  .entete { padding: clamp(28px, 6vw, 72px) clamp(20px, 6vw, 72px) 0; max-width: 1200px; margin: 0 auto; }
+  .entete small { font-size: 13px; color: var(--gris); letter-spacing: .01em; }
+  .entete h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1; letter-spacing: -.035em; font-weight: 650; margin: 14px 0 16px; max-width: 14ch; }
+  .entete p { font-size: 17px; line-height: 1.5; max-width: 52ch; color: #3a3f43; }
+  .bloc { max-width: 1200px; margin: 0 auto; padding: clamp(48px, 8vw, 112px) clamp(20px, 6vw, 72px); display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 72px); align-items: center; border-bottom: 1px solid #d9d4c8; }
+  .bloc:last-of-type { border-bottom: 0; }
+  .num { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--orange); font-weight: 600; }
+  .bloc h2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.025em; font-weight: 620; margin: 10px 0 14px; }
+  .bloc p { font-size: 16px; line-height: 1.55; color: #3a3f43; max-width: 46ch; }
+  .verdict { margin-top: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+  .verdict b { font-weight: 620; }
+  .oui::before { content: 'Oui · '; color: #1a7f4b; font-weight: 650; }
+  .non::before { content: 'Jamais · '; color: #b3261e; font-weight: 650; }
+  .outil { font-size: 12px; color: var(--gris); margin-top: 14px; }
+  .scene { border-radius: 4px; overflow: hidden; position: relative; }
+
+  /* 1. Métal */
+  .metal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metal__case { aspect-ratio: 1; background: #121416; position: relative; border-radius: 4px; overflow: hidden; }
+  .metal__case--pm { background: #1D2226; }
+  .metal__case img { position: absolute; inset: 22%; width: 56%; height: 56%; object-fit: contain; opacity: .9; }
+  .metal__case > div { position: absolute; inset: 0; }
+  .metal__case span { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #8c8f91; z-index: 2; }
+
+  /* 2. Chiffres */
+  .prix { background: #fff; border-radius: 4px; padding: clamp(24px, 4vw, 48px); }
+  .prix__choix { display: flex; gap: 8px; flex-wrap: wrap; }
+  .prix__choix button { font: inherit; font-size: 15px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #d9d4c8; background: transparent; color: var(--ardoise); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+  .prix__choix button[aria-pressed="true"] { background: var(--ardoise); color: var(--papier); border-color: var(--ardoise); }
+  .prix__valeur { font-size: clamp(64px, 11vw, 132px); font-weight: 650; letter-spacing: -.045em; line-height: 1; margin: 28px 0 8px; font-variant-numeric: tabular-nums; }
+  .prix__valeur number-flow { --number-flow-char-height: .9em; }
+  .prix__note { font-size: 13px; color: var(--gris); }
+
+  /* 3. Photo */
+  .photo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo img { width: 100%; height: auto; display: block; border-radius: 4px; }
+
+  /* 4. Lignes */
+  .titre { background: var(--ardoise); color: var(--papier); border-radius: 4px; padding: clamp(28px, 5vw, 64px); min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .titre h3 { font-size: clamp(34px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; font-weight: 650; }
+  .titre h3 em { font-style: normal; color: var(--orange); }
+  .titre button { align-self: flex-start; font: inherit; font-size: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #4a5056; background: transparent; color: var(--papier); cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+  .pied { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 72px) 72px; font-size: 13px; color: var(--gris); line-height: 1.6; }
+  @media (max-width: 820px) { .bloc { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <small>Labo Nouvelle Ardoise · 31.12.2026 · page cachée</small>
+  <h1>Quatre outils, testés sur nos marques.</h1>
+  <p>Tirés du réel que tu as envoyé. Chaque essai est fait avec nos vraies photos et nos vrais logos, avec un verdict : où on s'en sert, et où jamais.</p>
+</header>
+
+<section class="bloc">
+  <div>
+    <span class="num">01</span>
+    <h2>Le logo en métal liquide</h2>
+    <p>Le reflet coule dans la forme exacte du logo, rien n'est inventé. C'est le seul des quatre qui change vraiment ce qu'on sait faire.</p>
+    <div class="verdict">
+      <span class="oui">ouverture de réel ou de film (2 s), écran de RDV, pièce d'identité d'un client premium (APB en or).</span>
+      <span class="non">sur un plat, et pas en continu sur une page : un logo qui bouge tout le temps, ça fatigue.</span>
+    </div>
+    <p class="outil">Paper Shaders, licence Apache 2.0, gratuit.</p>
+  </div>
+  <div class="metal">
+    <div class="metal__case" data-metal="/labo/apb-logo.png" data-teinte="#F3D08A" data-fond="#121416" data-echelle=".85"><img src="/labo/apb-logo.png" alt="Logo Atelier Paris Burger"><span>APB · or</span></div>
+    <div class="metal__case metal__case--pm" data-metal="/labo/pm-logo.png" data-teinte="#ffffff" data-fond="#1D2226"><img src="/labo/pm-logo.png" alt="Logo Pasta Mo'"><span>Pasta Mo' · argent</span></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">02</span>
+    <h2>Les chiffres qui roulent</h2>
+    <p>Chaque chiffre tourne vers le suivant, comme un compteur mécanique. Lisible par les lecteurs d'écran, sans dépendance.</p>
+    <div class="verdict">
+      <span class="oui">prix d'une carte qui change selon la taille, total d'une commande, KPI d'un écran de RDV, chiffres d'une étude de cas.</span>
+      <span class="non">un chiffre qui n'est pas vérifié : ça le met en avant.</span>
+    </div>
+    <p class="outil">Number Flow, licence MIT, gratuit. Il existe sans React : il marche tel quel dans nos sites Astro.</p>
+  </div>
+  <div class="prix">
+    <div class="prix__choix" role="group" aria-label="Taille du burger">
+      <button type="button" data-prix="17" aria-pressed="true">1 steak · 80 g</button>
+      <button type="button" data-prix="23" aria-pressed="false">2 steaks · 160 g</button>
+      <button type="button" data-prix="29" aria-pressed="false">3 steaks · 240 g</button>
+    </div>
+    <div class="prix__valeur"><number-flow id="prix">17.–</number-flow></div>
+    <p class="prix__note">Exemple avec les prix APB du 17.11 (la nouvelle carte n'est pas encore validée par Tony).</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">03</span>
+    <h2>La photo qui se met au point</h2>
+    <p>En défilant, la vraie photo arrive dédoublée puis se règle, comme un objectif. Elle finit toujours nette, à 100 %.</p>
+    <div class="verdict">
+      <span class="oui">l'entrée d'une grande photo de lieu ou d'ambiance, une fois par page.</span>
+      <span class="non">les effets « glitch », ASCII ou pixel sur la nourriture : ça abîme le plat et ça fait IA.</span>
+    </div>
+    <p class="outil">VFX-JS, licence MIT, gratuit. Effet « focusTransition ».</p>
+  </div>
+  <div class="photo">
+    <img class="vfx" src={devanture.src} width={devanture.width} height={devanture.height} alt="Devanture d'Atelier Paris Burger à Genève" loading="lazy">
+    <img class="vfx" src={salle.src} width={salle.width} height={salle.height} alt="Salle d'Atelier Paris Burger" loading="lazy">
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">04</span>
+    <h2>Les titres qui montent ligne par ligne</h2>
+    <p>On le faisait à la main, mot par mot. GSAP a rendu gratuits tous ses modules : SplitText découpe proprement par ligne, même quand l'écran change de taille.</p>
+    <div class="verdict">
+      <span class="oui">remplacer notre découpe maison sur le site, mettre à jour GSAP (3.12 → 3.15).</span>
+      <span class="non">découper chaque petit texte : seulement les grands titres.</span>
+    </div>
+    <p class="outil">GSAP SplitText, licence GSAP gratuite (y compris usage commercial).</p>
+  </div>
+  <div class="titre">
+    <h3 id="titre">On crée votre image. <em>On la fait vendre.</em></h3>
+    <button type="button" id="rejouer">Rejouer</button>
+  </div>
+</section>
+
+<p class="pied">Écartés après essai : React Bits, Aceternity UI et Motion Primitives demandent React (nos sites sont en Astro) et leurs effets phares (faisceaux lumineux, projecteurs, fonds animés) sont justement ce qui donne le look « site fait par IA ». Three.js et Motion sont déjà dans nos outils.</p>
+
+<script>
+  import 'number-flow';
+  import gsap from 'gsap';
+  import { SplitText } from 'gsap/SplitText';
+  import { ShaderMount, liquidMetalFragmentShader, toProcessedLiquidMetal, getShaderColorFromString, ShaderFitOptions, LiquidMetalShapes } from '@paper-design/shaders';
+  import { VFX } from '@vfx-js/core';
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 02 · prix
+  const prix = document.getElementById('prix');
+  prix.format = { minimumFractionDigits: 0 };
+  prix.numberSuffix = '.–';
+  prix.update(17);
+  document.querySelectorAll('.prix__choix button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.prix__choix button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    prix.update(Number(b.dataset.prix));
+  }));
+  if (calme) prix.animated = false;
+
+  if (!calme) {
+    // 01 · métal liquide sur le logo (le logo fixe reste dessous tant que le reflet n'est pas prêt)
+    document.querySelectorAll('[data-metal]').forEach(async (box) => {
+      const { pngBlob } = await toProcessedLiquidMetal(box.dataset.metal);
+      const img = new Image();
+      img.src = URL.createObjectURL(pngBlob);
+      await img.decode();
+      const scene = document.createElement('div');
+      scene.style.cssText = 'position:absolute;inset:0';
+      box.append(scene);
+      new ShaderMount(scene, liquidMetalFragmentShader, {
+        u_colorBack: getShaderColorFromString(box.dataset.fond),
+        u_colorTint: getShaderColorFromString(box.dataset.teinte),
+        u_image: img, u_isImage: true, u_shape: LiquidMetalShapes.none,
+        u_repetition: 2, u_softness: .12, u_shiftRed: .25, u_shiftBlue: .25,
+        u_distortion: .06, u_contour: .45, u_angle: 70,
+        u_fit: ShaderFitOptions.contain, u_scale: Number(box.dataset.echelle || .62), u_rotation: 0, u_offsetX: 0, u_offsetY: 0,
+        u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
+      }, undefined, 0.6, 0, 2, undefined, ['u_image']);
+      box.querySelector('img').style.opacity = '0';
+    });
+
+    // 03 · photo qui se met au point
+    const vfx = new VFX();
+    document.querySelectorAll('img.vfx').forEach((img) => {
+      const go = () => vfx.add(img, { shader: 'focusTransition', intersection: { threshold: 1 } });
+      img.complete ? go() : img.addEventListener('load', go, { once: true });
+    });
+
+    // 04 · titre ligne par ligne
+    gsap.registerPlugin(SplitText);
+    const jouer = () => {
+      SplitText.create('#titre', { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (s) =>
+        gsap.from(s.lines, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .09 }) });
+    };
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { jouer(); o.disconnect(); } }, { threshold: .5 }).observe(document.getElementById('titre'));
+    document.getElementById('rejouer').addEventListener('click', () => {
+      const h = document.getElementById('titre');
+      h.innerHTML = 'On crée votre image. <em>On la fait vendre.</em>';
+      jouer();
+    });
+  }
+</script>
+</body>
+</html>
