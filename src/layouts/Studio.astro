@@ -54,6 +54,7 @@ const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
 <script type="application/ld+json" is:inline set:html={graphe}></script>
 <Analytique />
 <ClientRouter fallback="swap" />
+<script is:inline>(function(h){if(matchMedia('(prefers-reduced-motion: no-preference)').matches)h.classList.add('vivant');addEventListener('error',function(){h.classList.remove('vivant')});})(document.documentElement)</script>
 <slot name="head" />
 </head>
 <body>
@@ -100,15 +101,29 @@ const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   // Un seul moteur de défilement (Lenis), coupé sous « mouvement réduit ». Transitions entre pages par l'API View Transitions
   // (ClientRouter d'Astro) : la bannière d'un projet se transforme en haut de son étude de cas.
   import Lenis from 'lenis';
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
   const doux = matchMedia('(prefers-reduced-motion: no-preference)').matches;
   let lenis: Lenis | null = null;
   if (doux) {
+    // Lenis avance au rythme de GSAP : les scènes au défilement (ScrollTrigger) lisent la même position, sans décalage.
     lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -80 } });
-    const raf = (t: number) => { lenis!.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis!.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
     document.documentElement.classList.add('lenis');
     document.addEventListener('astro:after-swap', () => { if (!location.hash) lenis!.scrollTo(0, { immediate: true }); lenis!.resize(); });
   }
+  // Le ClientRouter recopie les attributs de <html> de la nouvelle page : on remet les classes du mouvement.
+  document.addEventListener('astro:after-swap', () => { if (doux) document.documentElement.classList.add('vivant', 'lenis'); });
+  // Les scènes d'une page meurent avec elle (transitions entre pages par le ClientRouter).
+  document.addEventListener('astro:before-swap', () => ScrollTrigger.getAll().forEach((t) => t.kill()));
+  // Hauteur réelle de l'en-tête (deux lignes sur iPhone) : les scènes épinglées se calent dessous.
+  const tete = document.querySelector('.tete') as HTMLElement | null;
+  const mesure = () => { const t = document.querySelector('.tete') as HTMLElement | null; if (t) document.documentElement.style.setProperty('--tete-h', t.offsetHeight + 'px'); };
+  if (tete && 'ResizeObserver' in window) new ResizeObserver(mesure).observe(tete);
+  document.addEventListener('astro:page-load', mesure);
 
   function anime() {
     // Apparitions douces au défilement, une seule fois par bloc.
@@ -140,7 +155,7 @@ const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     --cadre: min(1240px, 100% - 2 * clamp(20px, 5vw, 56px));
     --t-xs: .8125rem; --t-s: .9375rem; --t-m: 1.0625rem; --t-l: clamp(1.25rem, 1rem + 1vw, 1.5rem);
     --t-xl: clamp(2rem, 1.2rem + 3.4vw, 3.75rem); --t-xxl: clamp(2.75rem, 1.4rem + 6vw, 6.25rem);
-    --ease: cubic-bezier(.22, 1, .36, 1);
+    --ease: cubic-bezier(.22, 1, .36, 1); --tete-h: 72px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
