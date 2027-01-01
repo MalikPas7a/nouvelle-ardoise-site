@@ -1,0 +1,212 @@
+---
+// Labo 2 (01.01.2027) : six autres effets essayés sur nos vraies marques, à la suite de /labo/effets/.
+// Page cachée (noindex, hors plan du site). Mouvement réduit = images fixes, sans animation.
+import '@fontsource-variable/inter/opsz.css';
+import salle from '../../assets/projets/apb-salle.jpg';
+import enseigne from '../../assets/projets/pm-enseigne.jpg';
+import devanture from '../../assets/projets/apb-devanture-logo.jpg';
+import tente from '../../assets/projets/pm-tente.jpg';
+---
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Labo effets 2 · Nouvelle Ardoise</title>
+<style>
+  :root { --ardoise: #1D2226; --papier: #F4F1EA; --orange: #FF5A36; --gris: #6B6F72; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Inter Variable', system-ui, sans-serif; background: var(--papier); color: var(--ardoise); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .entete { padding: clamp(28px, 6vw, 72px) clamp(20px, 6vw, 72px) 0; max-width: 1200px; margin: 0 auto; }
+  .entete small { font-size: 13px; color: var(--gris); }
+  .entete h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1; letter-spacing: -.035em; font-weight: 650; margin: 14px 0 16px; max-width: 15ch; }
+  .entete p { font-size: 17px; line-height: 1.5; max-width: 52ch; color: #3a3f43; }
+  .bloc { max-width: 1200px; margin: 0 auto; padding: clamp(48px, 8vw, 112px) clamp(20px, 6vw, 72px); display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 72px); align-items: center; border-bottom: 1px solid #d9d4c8; }
+  .num { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--orange); font-weight: 600; }
+  .bloc h2 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.025em; font-weight: 620; margin: 10px 0 14px; }
+  .bloc p { font-size: 16px; line-height: 1.55; color: #3a3f43; max-width: 46ch; }
+  .verdict { margin-top: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+  .oui::before { content: 'Oui · '; color: #1a7f4b; font-weight: 650; }
+  .non::before { content: 'Jamais · '; color: #b3261e; font-weight: 650; }
+  .note { font-size: 12px; color: var(--gris); margin-top: 14px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .case { position: relative; border-radius: 4px; overflow: hidden; background: #121416; aspect-ratio: 1; }
+  .case--45 { aspect-ratio: 4 / 5; }
+  .case--large { aspect-ratio: 16 / 10; }
+  .case > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .case > img.logo { inset: 20%; width: 60%; height: 60%; object-fit: contain; }
+  .case span.etiquette { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #a9acae; z-index: 3; }
+  .case--clair span.etiquette { color: #6b6f72; }
+  .case .texte { position: absolute; inset: auto 0 0 0; z-index: 3; padding: clamp(18px, 3vw, 32px); color: var(--papier); }
+  .case .texte strong { display: block; font-size: clamp(26px, 3.4vw, 44px); letter-spacing: -.03em; line-height: 1; font-weight: 650; }
+  .case .texte small { font-size: 13px; opacity: .8; }
+  .pied { max-width: 1200px; margin: 0 auto; padding: 48px clamp(20px, 6vw, 72px) 72px; font-size: 14px; color: var(--gris); line-height: 1.6; }
+  @media (max-width: 820px) { .bloc { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <small>Labo Nouvelle Ardoise · 01.01.2027 · page cachée · suite de <a href="/labo/effets/">la première série</a></small>
+  <h1>Cinq autres effets, même règle.</h1>
+  <p>Toujours nos vraies photos et nos vrais logos. Aucun plat n'est retouché : les effets ne touchent que les logos, les lieux et les fonds.</p>
+</header>
+
+<section class="bloc">
+  <div>
+    <span class="num">05</span>
+    <h2>Le logo en verre fumé</h2>
+    <p>Une fumée douce tourne dans le logo, comme derrière une vitre. Plus calme que le métal.</p>
+    <div class="verdict">
+      <span class="oui">carte de vœux, signature animée d'un mail, bannière de profil, intro très courte.</span>
+      <span class="non">sur un logo fin ou écrit à la main trop petit : il faut une forme pleine.</span>
+    </div>
+    <p class="note">Paper Shaders « gem smoke ».</p>
+  </div>
+  <div class="duo">
+    <div class="case case--clair" style="background:#F4F1EA" data-shader="gem" data-image="/labo/apb-logo.png" data-fond="#F4F1EA" data-couleurs="#7F0F28,#D99125"><img class="logo" src="/labo/apb-logo.png" alt="Logo Atelier Paris Burger"><span class="etiquette">APB</span></div>
+    <div class="case" style="background:#B85A40" data-shader="gem" data-image="/labo/pm-logo.png" data-fond="#B85A40" data-couleurs="#fff1d6,#7a2f1f"><img class="logo" src="/labo/pm-logo.png" alt="Logo Pasta Mo'"><span class="etiquette" style="color:#f3d9c9">Pasta Mo'</span></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">06</span>
+    <h2>Le verre cannelé</h2>
+    <p>La photo de la salle passe derrière un verre strié, comme une porte de brasserie. Le texte posé dessus reste lisible sans voile noir.</p>
+    <div class="verdict">
+      <span class="oui">fond de la page Réserver, couverture de menu, story « on ouvre à 19h ».</span>
+      <span class="non">sur la photo principale d'un plat : on ne voit plus le produit.</span>
+    </div>
+    <p class="note">Paper Shaders « fluted glass », image fixe (aucun calcul en continu, rapide sur iPhone).</p>
+  </div>
+  <div class="case case--45" data-shader="verre" data-image={salle.src}>
+    <img src={salle.src} alt="Salle d'Atelier Paris Burger">
+    <div class="texte"><strong>Réserver une table</strong><small>Genève, bord du lac</small></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">07</span>
+    <h2>La trame d'imprimerie</h2>
+    <p>La photo devient des points, comme une affiche sérigraphiée, aux couleurs de la marque. Ça donne tout de suite une identité « print ».</p>
+    <div class="verdict">
+      <span class="oui">affiche d'événement, flyer, couverture de réel, fond de bannière (ici Pasta Mo' au stand). Sur la devanture APB, trop de détails : ça devient de la bouillie.</span>
+      <span class="non">sur la nourriture : un plat en points, ça ne donne pas faim.</span>
+    </div>
+    <p class="note">Paper Shaders « halftone dots », image fixe.</p>
+  </div>
+  <div>
+    <div class="case case--45" data-shader="trame" data-image={enseigne.src} data-avant="#fff1d6" data-fond="#B85A40"><img src={enseigne.src} alt="Enseigne lumineuse Pasta Mo' au stand"><span class="etiquette" style="color:#fff1d6">Pasta Mo' · terracotta</span></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">08</span>
+    <h2>Le fond grain de papier</h2>
+    <p>Un dégradé granuleux qui bouge à peine, dans nos deux couleurs. Remplace un aplat sans faire « fond d'écran IA ».</p>
+    <div class="verdict">
+      <span class="oui">slides de RDV, fond de devis vidéo, écran de fin d'un film Nouvelle Ardoise.</span>
+      <span class="non">violet, bleu électrique, arc-en-ciel : c'est exactement le cliché « IA ». Seulement les couleurs de la marque.</span>
+    </div>
+    <p class="note">Paper Shaders « grain gradient ».</p>
+  </div>
+  <div class="case case--large" data-shader="grain" style="background:#1D2226">
+    <div class="texte"><strong>Place à la mise en place.</strong><small>Nouvelle Ardoise</small></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <div>
+    <span class="num">09</span>
+    <h2>Deux autres entrées de photo</h2>
+    <p>À comparer avec la mise au point de la première série : à gauche la photo se tisse en fines lignes, à droite elle ondule puis se pose. Les deux finissent nettes.</p>
+    <div class="verdict">
+      <span class="oui">une grande photo de lieu par page. Ma préférence reste la mise au point, plus sobre.</span>
+      <span class="non">les trois sur la même page, ou sur un plat.</span>
+    </div>
+    <p class="note">VFX-JS « slitScanTransition » et « warpTransition ».</p>
+  </div>
+  <div class="duo">
+    <img class="vfx" data-effet="slitScanTransition" src={tente.src} width={tente.width} height={tente.height} alt="Tente Pasta Mo'" loading="lazy" style="width:100%;height:auto;border-radius:4px">
+    <img class="vfx" data-effet="warpTransition" src={devanture.src} width={devanture.width} height={devanture.height} alt="Devanture d'Atelier Paris Burger" loading="lazy" style="width:100%;height:auto;border-radius:4px">
+  </div>
+</section>
+
+<p class="pied">Essayés et écartés : la lueur « heatmap » sur nos logos (traits trop fins, le logo disparaît), l'ASCII, le glitch, la matrice et le tri de pixels (VFX-JS), les métaballes, rayons de lumière et panneaux colorés (Paper Shaders). Trop démonstratifs, et c'est ce qu'on voit sur tous les sites générés par IA.</p>
+
+<script>
+  import { ShaderMount, getShaderColorFromString as c, getShaderNoiseTexture, ShaderFitOptions as fit,
+    heatmapFragmentShader, toProcessedHeatmap, gemSmokeFragmentShader, toProcessedGemSmoke, GemSmokeShapes,
+    flutedGlassFragmentShader, GlassDistortionShapes, GlassGridShapes,
+    halftoneDotsFragmentShader, HalftoneDotsGrids, HalftoneDotsTypes,
+    grainGradientFragmentShader, GrainGradientShapes } from '@paper-design/shaders';
+  import { VFX } from '@vfx-js/core';
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const taille = (scale = 1, f = 'contain') => ({ u_fit: fit[f], u_scale: scale, u_rotation: 0, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0 });
+  const charger = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+  const pret = async (i) => { if (!i.complete || !i.naturalWidth) await i.decode(); return i; };
+  const depuis = async (blob) => charger(URL.createObjectURL(blob));
+
+  async function monter(box) {
+    const type = box.dataset.shader;
+    const d = box.dataset;
+    let shader, u, vitesse = calme ? 0 : 1, mip;
+    if (type === 'heatmap') {
+      if (calme) return;
+      const { blob } = await toProcessedHeatmap(d.image);
+      shader = heatmapFragmentShader; mip = ['u_image'];
+      const couleurs = ['#490917', '#7F0F28', '#C2412B', '#D99125', '#F3D08A', '#FFF4D6'];
+      u = { u_image: await depuis(blob), u_contour: .8, u_angle: 0, u_noise: .04, u_innerGlow: .7, u_outerGlow: .6,
+        u_colorBack: c('#121416'), u_colors: couleurs.map(c), u_colorsCount: couleurs.length, ...taille(.9) };
+      vitesse = .7;
+    } else if (type === 'gem') {
+      if (calme) return;
+      const { pngBlob } = await toProcessedGemSmoke(d.image);
+      shader = gemSmokeFragmentShader; mip = ['u_image'];
+      const couleurs = d.couleurs.split(',');
+      u = { u_image: await depuis(pngBlob), u_isImage: true, u_shape: GemSmokeShapes.none ?? 0,
+        u_colors: couleurs.map(c), u_colorsCount: couleurs.length, u_colorBack: c(d.fond), u_colorInner: c(d.fond),
+        u_innerDistortion: .8, u_outerDistortion: .5, u_outerGlow: .4, u_innerGlow: 1, u_offset: 0, u_angle: 0, u_size: .8, ...taille(.8) };
+      vitesse = .6;
+    } else if (type === 'verre') {
+      shader = flutedGlassFragmentShader; mip = ['u_image']; vitesse = 0;
+      u = { u_image: await charger(d.image), u_colorBack: c('#00000000'), u_colorShadow: c('#000000'), u_colorHighlight: c('#ffffff'),
+        u_shadows: .3, u_size: .45, u_angle: 0, u_distortion: .55, u_shift: 0, u_blur: .15, u_edges: .25, u_stretch: 0,
+        u_distortionShape: GlassDistortionShapes.prism, u_highlights: .12, u_shape: GlassGridShapes.lines,
+        u_marginLeft: 0, u_marginRight: 0, u_marginTop: 0, u_marginBottom: 0, u_grainMixer: 0, u_grainOverlay: .08, ...taille(1, 'cover') };
+    } else if (type === 'trame') {
+      shader = halftoneDotsFragmentShader; vitesse = 0;
+      u = { u_image: await charger(d.image), u_colorFront: c(d.avant), u_colorBack: c(d.fond), u_size: .35, u_radius: 1.25, u_contrast: .75,
+        u_originalColors: false, u_inverted: false, u_grainMixer: .15, u_grainOverlay: .12, u_grainSize: .5,
+        u_grid: HalftoneDotsGrids.hex, u_type: HalftoneDotsTypes.classic, ...taille(1, 'cover') };
+    } else if (type === 'grain') {
+      shader = grainGradientFragmentShader; vitesse = calme ? 0 : .35;
+      const couleurs = ['#FF5A36', '#c2412b', '#3a2a26'];
+      u = { u_colorBack: c('#1D2226'), u_colors: couleurs.map(c), u_colorsCount: couleurs.length, u_softness: .7, u_intensity: .6,
+        u_noise: .3, u_shape: GrainGradientShapes.wave, u_noiseTexture: await pret(getShaderNoiseTexture()), ...taille(1, 'none') };
+    }
+    const scene = document.createElement('div');
+    scene.style.cssText = 'position:absolute;inset:0;z-index:1';
+    box.prepend(scene);
+    box.querySelector(':scope > img')?.style.setProperty('opacity', '0');
+    new ShaderMount(scene, shader, u, undefined, vitesse, 0, 2, undefined, mip);
+  }
+
+  const vu = new IntersectionObserver((e) => e.forEach((x) => { if (x.isIntersecting) { vu.unobserve(x.target); monter(x.target); } }), { rootMargin: '200px' });
+  document.querySelectorAll('[data-shader]').forEach((b) => vu.observe(b));
+
+  if (!calme) {
+    const vfx = new VFX();
+    document.querySelectorAll('img.vfx').forEach((img) => {
+      const go = () => vfx.add(img, { shader: img.dataset.effet });
+      img.complete ? go() : img.addEventListener('load', go, { once: true });
+    });
+  }
+</script>
+</body>
+</html>
