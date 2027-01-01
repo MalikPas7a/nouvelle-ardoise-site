@@ -3,165 +3,404 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0D0C">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112A25">
 <title>L’Entrecôte genevoise · le projet</title>
+<meta name="description" content="Le projet L’Entrecôte genevoise, rue de Neuchâtel 18 à Genève : le logo, la façade, l’entrée, la salle et les emballages.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
 <meta property="og:title" content="L’Entrecôte genevoise · le projet">
-<meta property="og:image" content="img/facade-apres.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,700;112,800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:description" content="Le logo, la façade, l’entrée, la salle et les emballages. Rue de Neuchâtel 18, Genève.">
+<meta property="og:image" content="https://nouvelleardoise.ch/liste/entrecote-genevoise-92516675/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173A33'/%3E%3Crect x='6' y='11' width='20' height='4' fill='%23C9A45C'/%3E%3Crect x='6' y='19' width='20' height='1.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/facade-apres-900.webp 900w, img/facade-apres.webp 1760w" imagesizes="100vw">
 <style>
-:root{--k:#0E0D0C;--k2:#181614;--r:#C2261A;--c:#F2EBDF;--c2:#cfc6b8;--line:rgba(242,235,223,.14)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--vert:#173A33;--vert-nuit:#112A25;--creme:#F2EBDF;--creme-2:#E6DCCB;--papier:#FBF7F0;--or:#C9A45C;--laiton:#B08A4E;--rouge:#C2261A;--cuir:#8B5232;--encre:#1A1A17;--gris:#4A443B;
+--slab:"Alfa Slab One",Georgia,serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--w:1180px;--pad:clamp(20px,5vw,48px);--sec:clamp(64px,10vw,112px);--trait:rgba(201,164,92,.38)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--k);color:var(--c);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif}
-img{display:block;width:100%;height:auto}
+body{background:var(--vert);color:var(--creme);font:400 1.125rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hero{position:relative;display:flex;flex-direction:column;overflow:hidden}
-.hero>img{height:min(72svh,760px);object-fit:cover;object-position:50% 12%}
-.hero:after{content:"";position:absolute;left:0;right:0;top:calc(min(72svh,760px) - 140px);height:140px;background:linear-gradient(180deg,rgba(14,13,12,0),var(--k))}
-.hero .in{position:relative;z-index:1;padding:8px 24px 64px;max-width:1180px;margin:0 auto;width:100%}
-.hero .logo{width:min(560px,82vw);margin-bottom:22px}
-.kick{font:700 12px/1 Archivo;letter-spacing:.28em;text-transform:uppercase;color:var(--c2)}
-.hero p{max-width:540px;font-size:19px;margin:14px 0 0;color:var(--c)}
-section{padding:96px 0;border-top:1px solid var(--line)}
-h2{overflow-wrap:break-word;font:800 clamp(25px,4.6vw,52px)/1.02 Archivo;font-stretch:112%;letter-spacing:-.01em;margin:12px 0 18px;text-transform:uppercase}
-h2 em{font-style:normal;color:var(--r)}
-.lead{max-width:640px;color:var(--c2);font-size:18px;margin:0 0 36px}
-.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.logos figure{margin:0}.logos img{border-radius:6px;border:1px solid var(--line)}
-figcaption{font:600 12px/1.3 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#9a9186;margin-top:10px}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
-.notes div{border-top:2px solid var(--r);padding-top:14px}
-.notes b{display:block;font:700 15px/1.3 Archivo;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
-.notes span{color:var(--c2);font-size:15.5px}
-.ba{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;align-items:start}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--creme);color:var(--vert);padding:12px 16px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+figure{margin:0}
+
+/* le filet gras-maigre : un trait épais, puis un trait fin */
+.filet-gm{height:9px;border-top:4px solid var(--or);border-bottom:1px solid var(--or)}
+.filet-gm.court{width:64px;margin-bottom:20px}
+.creme .filet-gm{border-color:var(--vert)}
+
+.rep{display:flex;align-items:baseline;gap:.7em;font:500 1.0625rem/1.3 var(--serif);color:var(--or)}
+.rep b{font:400 1rem/1 var(--slab);letter-spacing:.03em}
+h1,h2,h3,h4{font-weight:400}
+h2{font:400 clamp(1.2rem,6.2vw,3.1rem)/1.06 var(--slab);letter-spacing:.01em;text-transform:uppercase;margin:.5em 0 .5em;text-wrap:balance;overflow-wrap:break-word}
+h2 em{font-style:normal;color:var(--or)}
+h2 .nb{white-space:nowrap}
+.lead{font-size:clamp(1.125rem,1.9vw,1.3rem);line-height:1.55;max-width:62ch}
+section{padding:var(--sec) 0}
+section[id]{scroll-margin-top:16px}
+.nuit{background:var(--vert-nuit)}
+.creme{background:var(--creme);color:var(--encre)}
+.creme .rep{color:var(--cuir)}
+.creme h2{color:var(--vert)}
+.creme h2 em{color:var(--cuir)}
+figcaption{margin-top:10px;font-size:.9375rem;line-height:1.45;color:var(--creme-2)}
+.creme figcaption{color:var(--gris)}
+
+/* ouverture */
+.tete .wrap{padding-top:clamp(36px,7vw,76px);padding-bottom:clamp(26px,4.4vw,44px)}
+.tete h1{line-height:0}
+.tete .logo{width:min(540px,86%)}
+.tete .filet-gm{margin:clamp(24px,3.6vw,40px) 0 clamp(18px,2.6vw,26px)}
+.tete .bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 48px}
+.tete .lead{max-width:46ch}
+.facade{position:relative;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:var(--vert-nuit)}
+.facade img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 6%}
+@media (min-width:700px){.facade img{aspect-ratio:16/9}}
+@media (min-width:1100px){.facade img{aspect-ratio:2/1;max-height:84vh}}
+
+/* étiquettes posées sur les images */
+.tag{position:absolute;left:12px;top:12px;background:rgba(26,26,23,.84);color:var(--creme);font:600 .8125rem/1 var(--serif);letter-spacing:.06em;padding:7px 10px}
+.tag.or{background:rgba(17,42,37,.94);border:1px solid rgba(201,164,92,.7)}
+.facade .tag{left:var(--pad);top:auto;bottom:16px}
+
+/* trois notes */
+.points{margin-top:40px;max-width:900px;border-top:1px solid var(--or)}
+.points div{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:4px 32px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--trait)}
+.points dt{font:400 1.125rem/1.25 var(--slab);text-transform:uppercase;letter-spacing:.02em}
+.points dd{margin:0;color:var(--creme-2);font-size:1.0625rem;line-height:1.5}
+
+/* le logo, trois versions */
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.tuile{aspect-ratio:3/2;display:grid;place-items:center;border:1px solid rgba(176,138,78,.6)}
+.tuile img{width:72%}
+.tuile.v{background:var(--vert)}
+.tuile.p{background:var(--papier)}
+.tuile.n{background:var(--vert-nuit)}
+
+/* aujourd'hui, demain */
+.ba{display:grid;gap:14px;align-items:start;margin-top:32px}
+.ba.large{grid-template-columns:1fr 1.69fr}
 .ba.tall{grid-template-columns:1fr 1fr}
-.ba figure{margin:0;position:relative}.ba img{border-radius:6px}
-.tag{position:absolute;left:12px;top:12px;background:rgba(14,13,12,.78);color:var(--c);font:700 11px/1 Archivo;letter-spacing:.22em;text-transform:uppercase;padding:8px 10px;border-radius:3px}
-.tag.r{background:var(--r)}
-ul.list{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;max-width:860px}
-ul.list li{padding-left:22px;position:relative;color:var(--c2)}
-ul.list li:before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--r)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border-top:1px solid var(--line)}
-.steps div{padding:22px 20px 6px 0}
-.steps small{font:700 12px/1 Archivo;letter-spacing:.2em;text-transform:uppercase;color:var(--r)}
-.steps b{display:block;font:700 19px/1.25 Archivo;margin:10px 0 6px}
-.steps span{color:var(--c2);font-size:15.5px}
-.todo{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.todo b{display:block;font:700 15px/1.3 Archivo;letter-spacing:.08em;text-transform:uppercase;border-top:2px solid var(--r);padding-top:14px}.todo ul.list{grid-template-columns:1fr;margin-top:16px}
-footer{padding:56px 0 64px;border-top:1px solid var(--line);color:#8d857a;font-size:14px}
-footer b{color:var(--c)}
-@media (max-width:820px){
- section{padding:68px 0}
- .logos,.notes,.ba,.ba.tall,.steps{grid-template-columns:1fr}
- ul.list{grid-template-columns:1fr}
- .todo{grid-template-columns:1fr}
- .hero p{font-size:17px}
- h2{font-size:24px;font-stretch:100%}
+.ba figure{position:relative}
+.ba img{width:100%;border:1px solid var(--trait)}
+.ba.tall img{aspect-ratio:3/4;object-fit:cover}
+.option{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:clamp(20px,4vw,44px);align-items:center;margin-top:32px;padding-top:32px;border-top:1px solid var(--trait)}
+.option figure{position:relative}
+.option img{width:100%;border:1px solid var(--trait)}
+.option h3,.sous{font:400 1.25rem/1.15 var(--slab);text-transform:uppercase;letter-spacing:.02em}
+.option h3{margin-bottom:8px}
+.sous{margin-top:clamp(44px,6.5vw,72px)}
+.texte{margin-top:8px;max-width:62ch;color:var(--creme-2)}
+
+/* les cadres, posés sur un mur crème */
+.mur{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,1.6vw,28px);margin-top:26px;padding:clamp(30px,5vw,60px) clamp(16px,3vw,48px) clamp(26px,4vw,46px);background:var(--creme);border:1px solid var(--trait)}
+.tab{display:flex;flex-direction:column;background:var(--papier);color:var(--encre);border:3px solid var(--laiton);box-shadow:0 12px 22px -16px rgba(26,26,23,.6);padding:16px 14px 14px;text-align:center}
+.tab.g{width:230px;aspect-ratio:7/10;order:3}
+.tab.m{width:168px;aspect-ratio:5/7}
+.tab.p{width:126px;aspect-ratio:3/4}
+.tab.cui{order:1}.tab.bri{order:2}.tab.adr{order:4}.tab.ges{order:5}
+.tab .ref{font:600 .75rem/1.2 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--cuir)}
+.tab h4{font:400 1.25rem/1.1 var(--slab);text-transform:uppercase;letter-spacing:.02em;color:var(--vert);margin:8px 0 10px}
+.tab .filet-gm{border-color:var(--vert);margin-bottom:6px}
+.tab ul{list-style:none;padding:0}
+.rec ul{margin-top:4px}
+.rec li{display:flex;gap:6px;padding:7px 0;border-bottom:1px dashed rgba(26,26,23,.2)}
+.bar{display:block;height:.6rem;background:var(--encre);border-radius:1px}
+.tampon{align-self:center;margin-top:auto;transform:rotate(-6deg);border:2px solid var(--rouge);outline:1px solid var(--rouge);outline-offset:2px;color:var(--rouge);font:400 .75rem/1 var(--slab);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px 6px}
+.cui ul{margin:auto 0;text-align:left}
+.cui li{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:.875rem;line-height:1.2}
+.cui i{flex:0 0 22px;height:22px}
+.vide{flex:1;display:grid;place-items:center;margin-top:10px;border:1px dashed rgba(139,82,50,.6);color:var(--gris);font-size:.75rem;line-height:1.35;padding:6px}
+.adr .num{margin:auto 0 0;font:400 3rem/1 var(--slab);color:var(--vert)}
+.adr .rue{margin:6px 0 auto;font-size:.75rem;line-height:1.35}
+
+/* à emporter */
+.emp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:36px}
+.emp>figure{position:relative}
+.emp>figure img{width:100%;border:1px solid var(--trait)}
+.etiquette{max-width:400px}
+.etiquette img{width:100%;transform:rotate(-1.6deg);box-shadow:0 22px 44px -24px rgba(0,0,0,.75)}
+.etiquette figcaption{margin-top:18px}
+.petit{margin-top:22px;font-size:1rem;line-height:1.5;color:var(--creme-2);max-width:44ch}
+
+/* la liste */
+.todo{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,40px);margin-top:36px;align-items:start}
+.todo h3{font:400 1.125rem/1.2 var(--slab);text-transform:uppercase;letter-spacing:.02em;color:var(--vert);border-top:1px solid var(--vert);padding-top:16px}
+.todo ul{list-style:none;padding:0;margin-top:12px}
+.todo li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid rgba(26,26,23,.13);font-size:1rem;line-height:1.45}
+.todo li::before{content:"";position:absolute;left:0;top:1.15em;width:10px;height:2px;background:var(--vert)}
+
+/* la suite */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1px solid var(--trait);counter-reset:etape}
+.steps li{padding:22px 24px 6px 0}
+.steps li::before{counter-increment:etape;content:counter(etape);display:block;font:400 2.25rem/1 var(--slab);color:var(--or)}
+.steps b{display:block;font:400 1.125rem/1.2 var(--slab);text-transform:uppercase;letter-spacing:.02em;margin:12px 0 6px}
+.steps span{color:var(--creme-2);font-size:1rem;line-height:1.5}
+
+footer{background:var(--vert-nuit);border-top:1px solid var(--trait);padding:44px 0 56px;font-size:.9375rem;line-height:1.55;color:var(--creme-2)}
+footer b{color:var(--creme);font-weight:600}
+footer p+p{margin-top:8px;max-width:78ch}
+
+@media (max-width:1040px){
+ .mur{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;justify-items:center;align-items:center}
+ .tab{order:0 !important}
+ .tab.g{grid-column:2;grid-row:1/3}
+ .tab.cui{grid-column:1;grid-row:1}
+ .tab.bri{grid-column:1;grid-row:2}
+ .tab.ges{grid-column:3;grid-row:1}
+ .tab.adr{grid-column:3;grid-row:2}
 }
+@media (max-width:820px){
+ .todo{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+ .emp,.option{grid-template-columns:1fr}
+ .mur{grid-template-columns:repeat(2,minmax(0,190px))}
+ .tab.g,.tab.cui,.tab.bri,.tab.ges,.tab.adr{grid-column:auto;grid-row:auto}
+ .tab.g{grid-column:1/-1;width:min(230px,100%)}
+ .tab.m{width:min(168px,100%)}
+ .tab.p{width:min(126px,100%)}
+}
+@media (max-width:600px){.logos,.ba.large,.ba.tall,.points div{grid-template-columns:1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.steps li{padding-right:0}}
+@media (max-width:400px){.tab{padding:14px 10px 12px}.tab .ref{letter-spacing:.12em}}
+@media (max-width:340px){.cui i{flex-basis:16px;height:16px}.cui li{gap:7px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-<header class="hero">
-  <img src="img/facade-apres.jpg" alt="La façade de la rue de Neuchâtel 18 de nuit, aux couleurs de L’Entrecôte genevoise" fetchpriority="high">
-  <div class="in">
-    <img class="logo" src="img/logo.svg" alt="L’Entrecôte genevoise">
-    <div class="kick">Rue de Neuchâtel 18 · Genève</div>
-    <p>L’entrecôte et sa sauce signée du chef, dans une brasserie de nuit noire et rouge. Voici le projet, du logo à la boîte à emporter.</p>
+<header class="tete">
+  <div class="wrap">
+    <h1><img class="logo" src="img/logo-vert.svg" alt="L’Entrecôte genevoise" width="540" height="190"></h1>
+    <div class="filet-gm"></div>
+    <div class="bas">
+      <p class="rep">Rue de Neuchâtel 18, Genève</p>
+      <p class="lead">L’entrecôte et sa sauce signée du chef, dans une brasserie vert bouteille et laiton. Voici le projet, du logo au pot de sauce.</p>
+    </div>
   </div>
+  <figure class="facade">
+    <picture>
+      <source srcset="img/facade-apres-900.webp 900w, img/facade-apres.webp 1760w" sizes="100vw" type="image/webp">
+      <img src="img/facade-apres.jpg" alt="La façade de la rue de Neuchâtel 18, le soir, aux couleurs de L’Entrecôte genevoise : bandeau vert bouteille, lettres dorées, lanternes" width="1760" height="1328" fetchpriority="high" decoding="async">
+    </picture>
+    <span class="tag or">Demain</span>
+  </figure>
 </header>
 
-<main>
-<section id="concept"><div class="wrap">
-  <div class="kick">01 · Le concept</div>
-  <h2>Une pièce. <em>Une sauce.</em> Une adresse.</h2>
+<main id="contenu">
+<section id="concept" aria-labelledby="t-concept"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>01</b>Le concept</p>
+  <h2 id="t-concept"><span class="nb">Une pièce.</span> <em class="nb">Une sauce.</em> <span class="nb">Une adresse.</span></h2>
   <p class="lead">Une carte courte, tenue par une seule promesse : l’entrecôte saisie et la sauce du chef, qui porte la signature de la maison. Le lieu garde ce qui fonctionne déjà, et change ce qui se voit.</p>
-  <div class="notes">
-    <div><b>Moderne et épuré</b><span>Noir mat, rouge braise, crème. Pas de vintage, pas de décor chargé.</span></div>
-    <div><b>Un lieu de viande</b><span>Une ambiance généreuse et chaleureuse, pensée pour le soir.</span></div>
-    <div><b>La sauce du chef</b><span>Le produit signature, servi à table et vendu à emporter.</span></div>
-  </div>
+  <dl class="points">
+    <div><dt>Sobre et épuré</dt><dd>Vert bouteille, laiton brossé, crème. Pas de décor chargé.</dd></div>
+    <div><dt>Un lieu de viande</dt><dd>Une ambiance généreuse et chaleureuse, pensée pour le soir.</dd></div>
+    <div><dt>La sauce du chef</dt><dd>Le produit signature. Chaque préparation porte son numéro, à table comme à emporter.</dd></div>
+  </dl>
 </div></section>
 
-<section id="logo"><div class="wrap">
-  <div class="kick">02 · Le logo</div>
-  <h2>L’Entrecôte, <em>Genevoise</em></h2>
-  <p class="lead">Des capitales franches pour le nom, une écriture rouge pour Genève. Redessiné en fichier vectoriel, il tient aussi bien sur l’enseigne que sur un pot de sauce.</p>
+<section id="logo" class="creme" aria-labelledby="t-logo"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>02</b>Le logo</p>
+  <h2 id="t-logo">L’Entrecôte, <em>Genevoise</em></h2>
+  <p class="lead">Des capitales franches pour le nom, une écriture pour Genève. Doré et crème sur le vert, vert et rouge sur le papier. Redessiné en fichier vectoriel, il tient aussi bien sur l’enseigne que sur un pot de sauce.</p>
   <div class="logos">
-    <figure><img src="img/logo-noir.png" alt="Logo sur fond noir" loading="lazy"><figcaption>Sur noir</figcaption></figure>
-    <figure><img src="img/logo-creme.png" alt="Logo sur fond crème" loading="lazy"><figcaption>Sur crème</figcaption></figure>
-    <figure><img src="img/logo-rouge.png" alt="Logo sur fond rouge" loading="lazy"><figcaption>Sur rouge braise</figcaption></figure>
+    <figure><div class="tuile v"><img src="img/logo-vert.svg" alt="Le logo sur fond vert bouteille : capitales dorées, écriture crème" width="540" height="190" loading="lazy"></div><figcaption>Sur le vert</figcaption></figure>
+    <figure><div class="tuile p"><img src="img/logo-creme.svg" alt="Le logo sur fond crème : capitales vertes, écriture rouge" width="540" height="190" loading="lazy"></div><figcaption>Sur le papier crème</figcaption></figure>
+    <figure><div class="tuile n"><img src="img/logo-mono.svg" alt="Le logo en une seule couleur, crème sur vert" width="540" height="190" loading="lazy"></div><figcaption>En une couleur</figcaption></figure>
   </div>
 </div></section>
 
-<section id="facade"><div class="wrap">
-  <div class="kick">03 · La façade</div>
-  <h2>La rue la voit <em>de loin</em></h2>
-  <p class="lead">Bandeau noir lumineux, enseigne drapeau, menuiseries passées en noir, arcs soulignés de rouge, lanternes traditionnelles sur la pierre et un écran dans la première vitrine. Les arches en pierre restent : elles font le charme de l’adresse.</p>
-  <div class="ba">
-    <figure><img src="img/facade-avant.jpg" alt="La façade aujourd’hui" loading="lazy"><span class="tag">Aujourd’hui</span></figure>
-    <figure><img src="img/facade-apres.jpg" alt="La façade de L’Entrecôte genevoise, de nuit" loading="lazy"><span class="tag r">Demain</span></figure>
+<section id="facade" class="nuit" aria-labelledby="t-facade"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>03</b>La façade</p>
+  <h2 id="t-facade"><span class="nb">La rue la voit</span> <em class="nb">de loin</em></h2>
+  <p class="lead">Bandeau vert bouteille aux lettres dorées, enseigne drapeau, arches éclairées, lanternes traditionnelles sur la pierre et porte-menu en laiton. Les menuiseries sont déjà vertes : on les garde, comme les arches en pierre, qui font le charme de l’adresse.</p>
+  <div class="ba large">
+    <figure>
+      <picture><source srcset="img/facade-avant.webp" type="image/webp"><img src="img/facade-avant.jpg" alt="La façade aujourd’hui, avec les enseignes Sajna" width="1098" height="1398" loading="lazy" decoding="async"></picture>
+      <span class="tag">Aujourd’hui</span>
+    </figure>
+    <figure>
+      <picture><source srcset="img/facade-apres-900.webp 900w, img/facade-apres.webp 1760w" sizes="(max-width:820px) 100vw, 720px" type="image/webp"><img src="img/facade-apres.jpg" alt="La façade de L’Entrecôte genevoise, le soir : bandeau vert aux lettres dorées, enseigne drapeau, arches éclairées, lanternes et porte-menu en laiton" width="1760" height="1328" loading="lazy" decoding="async"></picture>
+      <span class="tag or">Demain</span>
+    </figure>
   </div>
-  <div class="ba tall" style="margin-top:14px">
-    <figure><img src="img/salle-apres-2.jpg" alt="La même salle vue depuis l’entrée : banquette rouge, cadres, néon au fond, tasseaux aux fenêtres" loading="lazy"><span class="tag r">Demain, autre vue</span></figure>
-    <figure><img src="img/cadres.jpg" alt="Les cinq cadres : la recette, la cuisson, la brigade, le geste, l’adresse" loading="lazy"><span class="tag r">Les cadres</span></figure>
+  <div class="option">
+    <figure>
+      <picture><source srcset="img/facade-ecran.webp" type="image/webp"><img src="img/facade-ecran.jpg" alt="La même façade avec un écran vertical dans la première vitrine, au logo de la maison" width="1200" height="905" loading="lazy" decoding="async"></picture>
+      <span class="tag or">En option</span>
+    </figure>
+    <div>
+      <h3>L’écran en vitrine</h3>
+      <p class="texte">Un écran dans la première vitrine peut s’ajouter ensuite, quand le film du plat sera tourné. D’ici là, le porte-menu en laiton présente la carte.</p>
+    </div>
   </div>
-  <p class="lead" style="margin-top:22px">Les cadres parlent tous la même langue : papier crème, encre noire, rouge braise. Au centre la recette de la sauce, tenue secrète ; autour la cuisson, la brigade, le geste et l’adresse. Après le shooting, on pourra ajouter de vraies photos noir et blanc des cuisiniers au travail.</p>
 </div></section>
 
-<section id="salle"><div class="wrap">
-  <div class="kick">04 · La salle</div>
-  <h2>Un rafraîchissement, <em>pas un chantier</em></h2>
-  <p class="lead">On garde le sol, les tables et les chaises. Plafond refait sans boiseries, murs noirs, banquette rouge, le logo en néon au fond et des cadres sur l’entrecôte, la cuisson, la sauce et la brigade.</p>
+<section id="salle" aria-labelledby="t-salle"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>04</b>L’entrée et la salle</p>
+  <h2 id="t-salle"><span class="nb">Un rafraîchissement,</span> <em class="nb">pas un chantier</em></h2>
+  <p class="lead">On garde le sol, les tables et les chaises de la salle, regarnies en cuir tabac. Murs crème, soubassement vert bouteille, tables nues et petites lampes en laiton. Le plafond est refait en lisse, sans les boiseries.</p>
+
+  <h3 class="sous">Dès la porte</h3>
+  <p class="texte">En ouvrant la porte, on est face au logo en néon, sur un mur vert bouteille.</p>
   <div class="ba tall">
-    <figure><img src="img/salle-avant.jpg" alt="La salle aujourd’hui, avec la fresque et les murs violets" loading="lazy"><span class="tag">Aujourd’hui</span></figure>
-    <figure><img src="img/salle-apres.jpg" alt="La même salle : plafond et murs noirs, banquette rouge, cadres et logo en néon au fond" loading="lazy"><span class="tag r">Demain</span></figure>
+    <figure>
+      <picture><source srcset="img/entree-avant.webp" type="image/webp"><img src="img/entree-avant.jpg" alt="L’entrée aujourd’hui : une arche sculptée, un miroir et un lustre en face de la porte" width="1200" height="1600" loading="lazy" decoding="async"></picture>
+      <span class="tag">Aujourd’hui</span>
+    </figure>
+    <figure>
+      <picture><source srcset="img/entree-apres.webp" type="image/webp"><img src="img/entree-apres.jpg" alt="L’entrée demain : le logo en néon sur un mur vert bouteille, tables nues avec une petite lampe en laiton, chaises en bois courbé" width="1200" height="1590" loading="lazy" decoding="async"></picture>
+      <span class="tag or">Demain</span>
+    </figure>
   </div>
-  <div class="ba tall" style="margin-top:14px">
-    <figure><img src="img/salle-apres-2.jpg" alt="La même salle vue depuis l’entrée : banquette rouge, cadres, néon au fond, tasseaux aux fenêtres" loading="lazy"><span class="tag r">Demain, autre vue</span></figure>
-    <figure><img src="img/cadres.jpg" alt="Les cinq cadres : la recette, la cuisson, la brigade, le geste, l’adresse" loading="lazy"><span class="tag r">Les cadres</span></figure>
+
+  <h3 class="sous">La salle</h3>
+  <p class="texte">Le nom en lettres dorées sur le mur du fond, entre des tasseaux de bois. Banquette en cuir tabac, suspensions en laiton, plantes.</p>
+  <div class="ba tall">
+    <figure>
+      <picture><source srcset="img/salle-avant.webp" type="image/webp"><img src="img/salle-avant.jpg" alt="La salle aujourd’hui, avec la fresque et les murs violets" width="1200" height="1600" loading="lazy" decoding="async"></picture>
+      <span class="tag">Aujourd’hui</span>
+    </figure>
+    <figure>
+      <picture><source srcset="img/salle-apres.webp" type="image/webp"><img src="img/salle-apres.jpg" alt="La salle demain : le nom en lettres dorées sur un mur vert bouteille, banquette en cuir tabac, tables nues, suspensions en laiton, plafond clair et lisse" width="1200" height="1590" loading="lazy" decoding="async"></picture>
+      <span class="tag or">Demain</span>
+    </figure>
   </div>
-  <p class="lead" style="margin-top:22px">Les cadres parlent tous la même langue : papier crème, encre noire, rouge braise. Au centre la recette de la sauce, tenue secrète ; autour la cuisson, la brigade, le geste et l’adresse. Après le shooting, on pourra ajouter de vraies photos noir et blanc des cuisiniers au travail.</p>
+
+  <h3 class="sous">Les cadres</h3>
+  <p class="texte">Les cadres parlent tous la même langue : papier crème, cadre fin en laiton, trois tailles. Au centre la recette de la sauce, tenue secrète ; autour les cuissons, la brigade, l’adresse et le geste. La brigade et le geste seront de vraies photos, faites au shooting.</p>
+  <div class="mur">
+    <div class="tab g rec">
+      <p class="ref">La recette</p>
+      <h4>Sauce du chef</h4>
+      <div class="filet-gm"></div>
+      <p class="sr">La recette est masquée en entier, ligne après ligne.</p>
+      <ul aria-hidden="true">
+        <li><span class="bar" style="width:78%"></span></li>
+        <li><span class="bar" style="width:46%"></span><span class="bar" style="width:22%"></span></li>
+        <li><span class="bar" style="width:64%"></span></li>
+        <li><span class="bar" style="width:38%"></span></li>
+        <li><span class="bar" style="width:82%"></span></li>
+        <li><span class="bar" style="width:30%"></span><span class="bar" style="width:34%"></span></li>
+      </ul>
+      <p class="tampon">Reste en cuisine</p>
+    </div>
+    <div class="tab m cui">
+      <p class="ref">Les cuissons</p>
+      <ul>
+        <li><i style="background:#7A1414"></i>Bleue</li>
+        <li><i style="background:#A8262A"></i>Saignante</li>
+        <li><i style="background:#C2664F"></i>À point</li>
+        <li><i style="background:#7A5440"></i>Bien cuite</li>
+      </ul>
+    </div>
+    <div class="tab m ges">
+      <p class="ref">Le geste</p>
+      <p class="vide">Photo de cuisine, au shooting</p>
+    </div>
+    <div class="tab p bri">
+      <p class="ref">La brigade</p>
+      <p class="vide">Photo de l’équipe, au shooting</p>
+    </div>
+    <div class="tab p adr">
+      <p class="ref">L’adresse</p>
+      <p class="num">18</p>
+      <p class="rue">Rue de Neuchâtel<br>Genève</p>
+    </div>
+  </div>
 </div></section>
 
-<section id="emporter"><div class="wrap">
-  <div class="kick">05 · À emporter</div>
-  <h2>La maison <em>se partage</em></h2>
-  <p class="lead">Une boîte noire, un pot pour la sauce du chef, un sac à poignées. Le logo voyage avec chaque commande.</p>
-  <figure style="margin:0"><img src="img/emporter.jpg" alt="Boîte, pot de sauce et sac noirs au logo de L’Entrecôte genevoise" loading="lazy" style="border-radius:6px"></figure>
+<section id="emporter" class="nuit" aria-labelledby="t-emporter"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>05</b>À emporter</p>
+  <h2 id="t-emporter"><span class="nb">La maison</span> <em class="nb">se partage</em></h2>
+  <p class="lead">Un sac et une boîte vert bouteille, et le pot de la sauce du chef. Le logo voyage avec chaque commande.</p>
+  <div class="emp">
+    <figure>
+      <picture><source srcset="img/emporter.webp" type="image/webp"><img src="img/emporter.jpg" alt="Le sac, la boîte et le pot de sauce vert bouteille à filets dorés ; le pot porte une étiquette crème numérotée" width="1600" height="1207" loading="lazy" decoding="async"></picture>
+      <span class="tag or">Demain</span>
+    </figure>
+    <div>
+      <figure class="etiquette">
+        <picture><source srcset="img/etiquette-pot.webp" type="image/webp"><img src="img/etiquette-pot.png" alt="L’étiquette crème du pot : le logo, « Sauce du chef », un numéro et une date tamponnés en rouge" width="1000" height="600" loading="lazy" decoding="async"></picture>
+        <figcaption>L’étiquette du pot. Chaque préparation de sauce reçoit un numéro, tamponné à la main avec la date. Ceux de l’image sont un exemple.</figcaption>
+      </figure>
+      <p class="petit">Pour démarrer : des emballages du commerce, l’étiquette et deux tampons. L’impression sur mesure, montrée ici, vient avec les volumes.</p>
+    </div>
+  </div>
 </div></section>
 
-<section id="travaux"><div class="wrap">
-  <div class="kick">06 · Ce qu’on refait</div>
-  <h2>La liste, <em>pièce par pièce</em></h2>
+<section id="travaux" class="creme" aria-labelledby="t-travaux"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>06</b>Ce qu’on refait</p>
+  <h2 id="t-travaux"><span class="nb">La liste,</span> <em class="nb">pièce par pièce</em></h2>
   <p class="lead">Ce qui change, et ce qu’on garde. Chaque point sera chiffré après la visite technique.</p>
   <div class="todo">
-    <div><b>La façade</b><ul class="list">
-      <li>Bandeau lumineux au logo</li><li>Enseigne drapeau éclairée</li><li>Menuiseries repeintes en noir</li><li>Néons rouges dans les arcs</li><li>Lanternes traditionnelles sur les piliers en pierre</li><li>Écran vertical dans la première vitrine</li><li>Enseignes Sajna retirées</li></ul></div>
-    <div><b>La salle</b><ul class="list">
-      <li>Plafond refait en noir, boiseries retirées</li><li>Murs en noir mat</li><li>Logo en néon au fond de la salle</li><li>Cinq cadres : recette, cuisson, brigade, geste, adresse</li><li>Banquette rouge sur la longueur</li><li>Tasseaux de bois aux fenêtres</li><li>Suspensions noires au-dessus des tables</li><li>Fresque, arche sculptée, violet, lustre et bouteilles du bar retirés</li><li>On garde le sol, les tables, les chaises et le bar</li></ul></div>
-    <div><b>L’image</b><ul class="list">
-      <li>Logo et fichiers pour tous les supports</li><li>Carte et menus de table</li><li>Boîte, pot de sauce et sac à emporter</li><li>Photos par un photographe</li><li>Site, fiche Google et réseaux</li></ul></div>
+    <div><h3>La façade</h3><ul>
+      <li>Bandeau vert bouteille, lettres dorées</li>
+      <li>Enseigne drapeau, sur les deux faces</li>
+      <li>Arches éclairées en blanc chaud</li>
+      <li>Lanternes traditionnelles sur les piliers en pierre</li>
+      <li>Porte-menu en laiton, éclairé</li>
+      <li>Menuiseries vertes gardées</li>
+      <li>Enseignes Sajna retirées</li>
+      <li>En option : un écran dans la première vitrine</li></ul></div>
+    <div><h3>L’entrée et la salle</h3><ul>
+      <li>Mur face à la porte en vert bouteille, logo en néon</li>
+      <li>Mur du fond en vert, le nom en lettres dorées, tasseaux de bois</li>
+      <li>Murs crème, soubassement vert bouteille</li>
+      <li>Plafond refait en lisse, sans les boiseries</li>
+      <li>Climatisation gardée à sa place</li>
+      <li>Banquette et assises en cuir tabac</li>
+      <li>Tables nues, une petite lampe en laiton par table</li>
+      <li>Suspensions et appliques en laiton</li>
+      <li>Plantes : une jardinière et deux arbres en pot</li>
+      <li>Cinq cadres : recette, cuissons, geste, brigade, adresse</li>
+      <li>Bar encadré de vert, façade en tasseaux</li>
+      <li>À l’entrée, des chaises bistrot à la place des chaises sculptées</li>
+      <li>Fresque, arche sculptée, violet et lustre retirés</li>
+      <li>On garde le sol, les tables et les chaises de la salle</li></ul></div>
+    <div><h3>L’image</h3><ul>
+      <li>Logo et fichiers pour tous les supports</li>
+      <li>Carte, menus et sets de table</li>
+      <li>Pot de sauce numéroté, sac et boîte à emporter</li>
+      <li>Photos par un photographe</li>
+      <li>Site, fiche Google et réseaux</li></ul></div>
   </div>
 </div></section>
 
-<section id="suite"><div class="wrap">
-  <div class="kick">07 · La suite</div>
-  <h2>Les <em>prochaines étapes</em></h2>
-  <div class="steps">
-    <div><small>Étape 1</small><b>Valider le projet</b><span>Le nom, le logo et l’esprit du lieu.</span></div>
-    <div><small>Étape 2</small><b>Visite technique</b><span>Façade, salle, électricité : le chiffrage se fait sur place.</span></div>
-    <div><small>Étape 3</small><b>Soirées test</b><span>L’entrecôte et la sauce testées avant les travaux.</span></div>
-    <div><small>Étape 4</small><b>Ouverture</b><span>Objectif : printemps 2027.</span></div>
-  </div>
+<section id="suite" aria-labelledby="t-suite"><div class="wrap">
+  <div class="filet-gm court"></div>
+  <p class="rep"><b>07</b>La suite</p>
+  <h2 id="t-suite">Les <em>prochaines étapes</em></h2>
+  <ol class="steps">
+    <li><b>Valider le projet</b><span>Le nom, le logo et l’esprit du lieu.</span></li>
+    <li><b>Visite technique</b><span>Façade, salle, plafond, électricité : le chiffrage se fait sur place.</span></li>
+    <li><b>Soirées test</b><span>L’entrecôte et la sauce testées avant les travaux.</span></li>
+    <li><b>Ouverture</b><span>Objectif : printemps 2027.</span></li>
+  </ol>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <b>Nouvelle Ardoise</b> · Projet préparé pour L’Entrecôte genevoise, décembre 2026.<br>
-  Les images « Demain » et l’emballage sont des projections : le rendu final dépendra des matériaux et des fournisseurs choisis.
+  <p><b>Nouvelle Ardoise</b> · Projet préparé pour L’Entrecôte genevoise, décembre 2026.</p>
+  <p>Les images « Demain » et l’emballage sont des projections : le rendu final dépendra des matériaux et des fournisseurs choisis.</p>
 </div></footer>
 </body>
 </html>

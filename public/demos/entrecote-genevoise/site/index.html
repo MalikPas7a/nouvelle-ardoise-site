@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L’Entrecôte genevoise · Entrecôte et sauce du chef à Genève</title>
+<meta name="description" content="L’Entrecôte genevoise, rue de Neuchâtel 18 à Genève, à quelques minutes à pied de Cornavin. Une entrecôte, la sauce du chef, sur place ou à emporter.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="L’Entrecôte genevoise">
+<meta property="og:description" content="Une entrecôte, la sauce du chef. Rue de Neuchâtel 18, Genève.">
+<meta property="og:image" content="https://nouvelleardoise.ch/demos/entrecote-genevoise/site/img/og.jpg">
+<link rel="canonical" href="https://nouvelleardoise.ch/demos/entrecote-genevoise/site/">
+<meta name="theme-color" content="#112A25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23173A33'/%3E%3Crect x='6' y='11' width='20' height='4' fill='%23C9A45C'/%3E%3Crect x='6' y='19' width='20' height='1.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/facade-900.webp 900w, img/facade.webp 1760w" imagesizes="100vw">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"L’Entrecôte genevoise","servesCuisine":"Entrecôte","address":{"@type":"PostalAddress","streetAddress":"Rue de Neuchâtel 18","postalCode":"1201","addressLocality":"Genève","addressCountry":"CH"}}
+</script>
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{--vert:#173A33;--vert-nuit:#112A25;--creme:#F2EBDF;--creme-2:#E6DCCB;--papier:#FBF7F0;--or:#C9A45C;--laiton:#B08A4E;--rouge:#C2261A;--rouge-2:#A61F15;--cuir:#8B5232;--encre:#1A1A17;
+--slab:"Alfa Slab One",Georgia,serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--w:1180px;--pad:clamp(20px,5vw,48px);--sec:clamp(72px,11vw,128px);--trait:rgba(201,164,92,.38)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--vert);color:var(--creme);font:400 1.125rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.creme :focus-visible{outline-color:var(--vert)}
+section[id]{scroll-margin-top:72px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--creme);color:var(--vert);padding:12px 16px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+
+/* le filet gras-maigre : un trait épais, puis un trait fin */
+.filet-gm{height:9px;border-top:4px solid var(--or);border-bottom:1px solid var(--or)}
+.creme .filet-gm{border-color:var(--vert)}
+
+.sur{font:600 .8125rem/1.2 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.filet-gm.court{width:64px}
+h1,h2,h3{font-weight:400}
+h2{font:400 clamp(1.9rem,4.6vw,3.3rem)/1.04 var(--slab);letter-spacing:.01em;text-transform:uppercase;margin:.62em 0 .5em;text-wrap:balance}
+h2 em{display:block;font:italic 500 clamp(1.125rem,2.67vw,1.9rem)/1.18 var(--serif);text-transform:none;letter-spacing:0;color:var(--or);margin-top:.5rem}
+p+p{margin-top:.9em}
+.lead{font-size:clamp(1.25rem,2.1vw,1.4rem);line-height:1.5;max-width:36ch}
+.creme{background:var(--creme);color:var(--encre)}
+.creme .sur{color:var(--cuir)}
+.creme h2{color:var(--vert)}
+.creme h2 em{color:var(--cuir)}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--creme);background:var(--creme);color:var(--vert);font:600 1rem/1 var(--serif);letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:transparent;color:var(--creme);border-color:var(--or)}
+.btn.ligne{background:transparent;color:var(--creme);border-color:rgba(242,235,223,.55)}
+.btn.ligne:hover{border-color:var(--or);color:var(--or)}
+.btn.rouge{background:var(--rouge);border-color:var(--rouge);color:var(--creme)}
+.btn.rouge:hover{background:var(--rouge-2);border-color:var(--rouge-2);color:var(--creme)}
+
+/* bandeau maquette */
+.maquette{background:var(--encre);color:var(--creme-2);font:500 .8125rem/1.35 var(--serif);text-align:center;padding:8px 16px}
+
+/* navigation */
+header.nav{position:sticky;top:0;z-index:20;background:var(--vert-nuit);border-bottom:1px solid var(--trait)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav .mark{display:block;width:148px}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:.9375rem}
+.nav ul a{display:inline-block;padding:10px 0;text-decoration:none}
+.nav ul a:hover{color:var(--or)}
+.nav .btn{min-height:44px;padding:0 16px;font-size:.9375rem}
+@media (max-width:820px){.nav ul{display:none}.nav .mark{width:128px}}
+
+/* ouverture */
+.hero{background:var(--vert)}
+.hero .wrap{padding-top:clamp(30px,6vw,60px);padding-bottom:clamp(30px,5vw,48px)}
+.titre{font:400 clamp(1.6rem,8.2vw,5.6rem)/1.02 var(--slab);text-transform:uppercase;letter-spacing:.005em}
+.titre span{display:block}
+.titre .or{color:var(--or)}
+.hero .filet-gm{margin:clamp(22px,3.4vw,38px) 0 clamp(20px,3vw,30px)}
+.hero .bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.infos{font-size:.9375rem;line-height:1.45;max-width:46ch}
+@media (min-width:761px){.infos{text-align:right}}
+.cadre{position:relative}
+.tag{position:absolute;left:12px;bottom:12px;background:rgba(17,42,37,.92);color:var(--creme);border:1px solid rgba(201,164,92,.6);font:600 .8125rem/1 var(--serif);padding:7px 10px}
+.facade{margin:0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:var(--vert-nuit)}
+.facade img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 6%}
+.facade .tag{left:var(--pad);bottom:16px}
+@media (min-width:700px){.facade img{aspect-ratio:16/9}}
+@media (min-width:1100px){.facade img{aspect-ratio:2/1;max-height:84vh}}
+
+/* la promesse */
+.promesse{padding:var(--sec) 0}
+.promesse ol{list-style:none;padding:0;margin-top:36px;border-top:1px solid var(--trait)}
+.promesse li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:6px 40px;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(201,164,92,.25)}
+.promesse h3{font:400 1.5rem/1.1 var(--slab);text-transform:uppercase;letter-spacing:.01em}
+.promesse li p{max-width:58ch}
+@media (max-width:760px){.promesse li{grid-template-columns:1fr;padding:20px 0}}
+
+/* la sauce : une archive */
+.sauce{background:var(--vert-nuit);padding:var(--sec) 0}
+.sauce .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px);align-items:center}
+.etiquette{margin:34px 0 0;max-width:430px}
+.etiquette img{width:100%;transform:rotate(-1.6deg);box-shadow:0 22px 44px -24px rgba(0,0,0,.75)}
+.etiquette figcaption,figcaption{margin-top:14px;font-size:.9375rem;color:var(--creme-2)}
+.allerg{margin-top:22px;font-size:.9375rem;color:var(--creme-2);max-width:40ch}
+.fiche{position:relative;background:var(--papier);color:var(--encre);border:1px solid var(--laiton);padding:34px 34px 30px;box-shadow:0 26px 60px -30px rgba(0,0,0,.8)}
+.fiche::before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,138,78,.45);pointer-events:none}
+.fiche .ref{font:600 .8125rem/1.2 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--cuir)}
+.fiche h3{font:400 1.5rem/1.1 var(--slab);text-transform:uppercase;letter-spacing:.02em;color:var(--vert);margin:10px 0 14px}
+.fiche .filet-gm{border-color:var(--vert);margin-bottom:8px}
+.fiche ul{list-style:none;padding:0}
+.fiche li{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed rgba(26,26,23,.2)}
+.fiche li span:first-child{flex:0 0 2.2em;font:600 .8125rem/1 var(--serif);letter-spacing:.08em;color:var(--cuir)}
+.bar{display:block;height:.92rem;background:var(--encre);border-radius:1px}
+.fiche .sig{margin-top:20px;font:italic 500 1.125rem/1.3 var(--serif);color:var(--cuir)}
+.tampon{position:absolute;right:26px;bottom:74px;transform:rotate(-7deg);border:3px solid var(--rouge);outline:1px solid var(--rouge);outline-offset:3px;color:var(--rouge);background:var(--papier);font:400 1rem/1 var(--slab);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px 9px}
+@media (max-width:860px){.sauce .grid{grid-template-columns:1fr}.fiche{padding:28px 24px 26px}}
+
+/* la cuisson */
+.cuisson{padding:var(--sec) 0}
+.nuancier{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nuancier li{background:var(--papier);border:1px solid var(--laiton);padding:0 18px 20px}
+.nuancier i{display:block;height:12px;margin:0 -18px 20px}
+.nuancier b{display:block;font:400 1.125rem/1.1 var(--slab);text-transform:uppercase;color:var(--vert);margin-bottom:8px}
+.nuancier span{display:block;font-size:1rem;line-height:1.45}
+@media (max-width:860px){.nuancier{grid-template-columns:repeat(2,1fr)}}
+
+/* la maison */
+.maison{padding:var(--sec) 0}
+.maison .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,36px);margin-top:36px}
+figure{margin:0}
+.cadre img{width:100%;border:1px solid var(--trait)}
+.maison .cadre img{aspect-ratio:4/5;object-fit:cover}
+@media (max-width:760px){.maison .grid{grid-template-columns:1fr}}
+
+/* à emporter */
+.emporter{background:var(--vert-nuit);padding:var(--sec) 0}
+.emporter .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.emporter .apres{margin-top:22px;font-size:.9375rem;color:var(--creme-2)}
+@media (max-width:860px){.emporter .grid{grid-template-columns:1fr}}
+
+/* adresse */
+.adresse{padding:clamp(64px,9vw,104px) 0}
+.adresse .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,72px);align-items:end}
+.adresse address{font-style:normal;font-size:1.25rem;line-height:1.45;margin-bottom:26px}
+.logo-creme{width:min(260px,70%);margin-bottom:26px}
+.pratique{border-top:1px solid var(--laiton)}
+.pratique div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(176,138,78,.55)}
+.pratique dt{font:600 .9375rem/1.6 var(--serif);color:var(--cuir)}
+.pratique dd{margin:0;text-align:right}
+.aconf{display:inline-block;border:1px dashed var(--cuir);color:var(--cuir);font-size:.8125rem;line-height:1;padding:5px 8px}
+@media (max-width:760px){.adresse .grid{grid-template-columns:1fr;align-items:start}}
+
+/* note de maquette */
+.note{background:var(--encre);color:var(--creme-2);padding:36px 0;font-size:.9375rem}
+.note p+p{margin-top:8px;max-width:78ch}
+
+footer{background:var(--vert-nuit);padding:40px 0 48px;font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer img{width:140px}
+
+/* apparitions, seulement si le script tourne */
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .fiche .tampon{opacity:0}
+.js .fiche.in .tampon{animation:tampon .42s cubic-bezier(.2,.9,.3,1.25) .5s both}
+@keyframes tampon{from{opacity:0;transform:rotate(-7deg) scale(1.35)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js .fiche .tampon,.js .fiche.in .tampon{opacity:1;animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="maquette">Maquette de travail Nouvelle Ardoise. Les visuels sont des rendus du projet, pas encore des photos.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#contenu" aria-label="L’Entrecôte genevoise, haut de page"><img class="mark" src="img/logo-vert.svg" alt="L’Entrecôte genevoise" width="148" height="52"></a>
+    <nav aria-label="Navigation principale"><ul>
+      <li><a href="#sauce">La sauce</a></li>
+      <li><a href="#cuisson">La cuisson</a></li>
+      <li><a href="#maison">La maison</a></li>
+      <li><a href="#emporter">À emporter</a></li>
+    </ul></nav>
+    <a class="btn" href="#adresse">Réserver</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" aria-label="Ouverture">
+    <div class="wrap">
+      <h1 class="titre"><span class="sr">L’Entrecôte genevoise. </span><span>Une entrecôte.</span> <span>Une sauce</span> <span class="or">numérotée.</span></h1>
+      <div class="filet-gm"></div>
+      <div class="bas">
+        <div class="actions">
+          <a class="btn" href="#adresse">Réserver une table</a>
+          <a class="btn ligne" href="#emporter">À emporter</a>
+        </div>
+        <p class="infos">Rue de Neuchâtel 18, à quelques minutes à pied de Cornavin. Sur place et à emporter.</p>
+      </div>
+    </div>
+    <figure class="facade">
+      <div class="cadre">
+        <picture>
+          <source srcset="img/facade-900.webp 900w, img/facade.webp 1760w" sizes="100vw" type="image/webp">
+          <img src="img/facade.jpg" alt="Projet de façade, rue de Neuchâtel 18 : bandeau vert bouteille aux lettres dorées, arches éclairées, lanternes et porte-menu en laiton" width="1760" height="1328" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="tag">Projet de façade</span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="promesse" aria-labelledby="t-promesse">
+    <div class="wrap">
+      <div class="filet-gm court rv"></div>
+      <h2 id="t-promesse" class="rv">On ne change<em>ni l’une ni l’autre.</em></h2>
+      <ol>
+        <li class="rv"><h3>L’entrecôte</h3><p>C’est écrit sur la façade, c’est ce qu’on sert. À la cuisson que vous dites.</p></li>
+        <li class="rv"><h3>La sauce</h3><p>Celle du chef. La recette reste en cuisine. Le pot repart avec vous, numéroté.</p></li>
+        <li class="rv"><h3>La maison</h3><p>Du vert bouteille, des murs crème, du laiton. Une brasserie de quartier, à quelques minutes de la gare.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sauce" id="sauce" aria-labelledby="t-sauce">
+    <div class="wrap grid">
+      <div>
+        <div class="filet-gm court rv"></div>
+        <h2 id="t-sauce" class="rv">La recette&nbsp;?<em>Elle reste en cuisine.</em></h2>
+        <p class="lead rv">Chaque fois que le chef refait la sauce, le numéro avance. Il est tamponné à la main, en rouge, avec la date.</p>
+        <figure class="etiquette rv">
+          <picture>
+            <source srcset="img/etiquette-pot.webp" type="image/webp">
+            <img src="img/etiquette-pot.png" alt="Étiquette crème du pot : le logo, « Sauce du chef », un numéro et une date tamponnés en rouge" width="1000" height="600" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>L’étiquette du pot. Le numéro et la date sont ici un exemple.</figcaption>
+        </figure>
+        <p class="allerg rv">Allergènes&nbsp;: la liste écrite est disponible sur demande.</p>
+      </div>
+      <article class="fiche rv" aria-labelledby="t-fiche">
+        <p class="ref">Fiche de cuisine</p>
+        <h3 id="t-fiche">Sauce du chef</h3>
+        <div class="filet-gm"></div>
+        <p class="sr">La recette est masquée en entier, ligne après ligne.</p>
+        <ul aria-hidden="true">
+          <li><span>01</span><span class="bar" style="width:72%"></span></li>
+          <li><span>02</span><span class="bar" style="width:44%"></span><span class="bar" style="width:20%"></span></li>
+          <li><span>03</span><span class="bar" style="width:63%"></span></li>
+          <li><span>04</span><span class="bar" style="width:36%"></span></li>
+          <li><span>05</span><span class="bar" style="width:78%"></span></li>
+          <li><span>06</span><span class="bar" style="width:28%"></span><span class="bar" style="width:33%"></span></li>
+          <li><span>07</span><span class="bar" style="width:56%"></span></li>
+          <li><span>08</span><span class="bar" style="width:42%"></span></li>
+        </ul>
+        <p class="sig">Ne demandez pas la recette.</p>
+        <p class="tampon">Reste en cuisine</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cuisson creme" id="cuisson" aria-labelledby="t-cuisson">
+    <div class="wrap">
+      <div class="filet-gm court rv"></div>
+      <h2 id="t-cuisson" class="rv">Dites la cuisson.<em>On s’occupe du reste.</em></h2>
+      <ul class="nuancier rv">
+        <li><i style="background:#7A1414"></i><b>Bleue</b><span>Saisie vive, le cœur reste cru.</span></li>
+        <li><i style="background:#A8262A"></i><b>Saignante</b><span>Le cœur rouge et chaud.</span></li>
+        <li><i style="background:#C2664F"></i><b>À point</b><span>Le cœur rosé.</span></li>
+        <li><i style="background:#7A5440"></i><b>Bien cuite</b><span>Cuite à cœur.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="maison" id="maison" aria-labelledby="t-maison">
+    <div class="wrap">
+      <div class="filet-gm court rv"></div>
+      <h2 id="t-maison" class="rv">Rue de Neuchâtel,<em>version brasserie.</em></h2>
+      <p class="lead rv">Du vert bouteille, des murs crème, du laiton brossé. Et le néon, en face de la porte.</p>
+      <div class="grid">
+        <figure class="rv">
+          <div class="cadre">
+            <picture><source srcset="img/entree.webp" type="image/webp"><img src="img/entree.jpg" alt="Projet d’entrée : en face de la porte, le logo en néon sur un mur vert bouteille, tables nues avec une petite lampe en laiton, chaises en bois courbé" width="1200" height="1590" loading="lazy" decoding="async"></picture>
+            <span class="tag">Projet</span>
+          </div>
+          <figcaption>En ouvrant la porte&nbsp;: le néon, en face.</figcaption>
+        </figure>
+        <figure class="rv">
+          <div class="cadre">
+            <picture><source srcset="img/salle.webp" type="image/webp"><img src="img/salle.jpg" alt="Projet de salle : le nom en lettres dorées sur un mur vert bouteille, banquette en cuir tabac, tables nues avec une petite lampe en laiton, suspensions en laiton sous un plafond clair et lisse" width="1200" height="1590" loading="lazy" decoding="async"></picture>
+            <span class="tag">Projet</span>
+          </div>
+          <figcaption>La salle&nbsp;: le nom au mur, des tables nues, une lumière chaude.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="emporter" id="emporter" aria-labelledby="t-emporter">
+    <div class="wrap grid">
+      <figure class="rv">
+        <div class="cadre">
+          <picture><source srcset="img/emporter.webp" type="image/webp"><img src="img/emporter.jpg" alt="Projet d’emballages : le sac, la boîte et le pot de sauce verts à filets dorés, le pot porte son étiquette crème numérotée" width="1600" height="1207" loading="lazy" decoding="async"></picture>
+          <span class="tag">Projet</span>
+        </div>
+      </figure>
+      <div>
+        <div class="filet-gm court rv"></div>
+        <h2 id="t-emporter" class="rv">Le pot part avec vous.<em>Le secret reste ici.</em></h2>
+        <p class="lead rv">L’entrecôte dans sa boîte, la sauce dans son pot, numéroté et daté au tampon.</p>
+        <p class="apres rv">La commande à emporter démarre à l’ouverture du restaurant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- « Ils en parlent » : section à ajouter ici avec les premiers vrais avis, après les soirées test. -->
+
+  <section class="adresse creme" id="adresse" aria-labelledby="t-adresse">
+    <div class="wrap grid">
+      <div>
+        <div class="filet-gm court rv"></div>
+        <h2 id="t-adresse" class="rv">À quelques minutes de Cornavin,<em>on prend le temps de s’asseoir.</em></h2>
+        <address class="rv">Rue de Neuchâtel 18<br>1201 Genève</address>
+        <p class="rv"><a class="btn rouge" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+de+Neuch%C3%A2tel+18%2C+1201+Gen%C3%A8ve" target="_blank" rel="noopener">Itinéraire<span class="sr"> (nouvel onglet)</span></a></p>
+      </div>
+      <div class="rv">
+        <img class="logo-creme" src="img/logo-creme.svg" alt="" width="260" height="92" loading="lazy">
+        <dl class="pratique">
+          <div><dt>Ouverture</dt><dd>Prévue au printemps 2027</dd></div>
+          <div><dt>Horaires</dt><dd><span class="aconf">à confirmer</span></dd></div>
+          <div><dt>Téléphone</dt><dd><span class="aconf">à confirmer</span></dd></div>
+          <div><dt>Réservation</dt><dd>Dès l’ouverture</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="note" aria-label="Note de maquette">
+  <div class="wrap">
+    <p class="sur">Note de maquette</p>
+    <p>Avant la mise en ligne, il manque&nbsp;: les vraies photos du lieu et du plat, la carte écrite avec le chef, le nom de la sauce et sa signature, les horaires, le téléphone, la réservation et les mentions légales. La section «&nbsp;Ils en parlent&nbsp;» arrive avec les premiers vrais avis.</p>
+  </div>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-vert.svg" alt="L’Entrecôte genevoise" width="140" height="49" loading="lazy">
+    <span>Rue de Neuchâtel 18, 1201 Genève</span>
+    <span>Maquette Nouvelle Ardoise</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
